@@ -82,6 +82,18 @@ function FitHeat({ heat }: { heat: HeatPayload }) {
   return null;
 }
 
+/** Flies back to the whole-city view each time `signal` changes. */
+function GoHome({ signal }: { signal: number }) {
+  const map = useMap();
+  useEffect(() => {
+    if (signal === 0) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) map.setView(SEATTLE, 12);
+    else map.flyTo(SEATTLE, 12, { duration: 0.9 });
+  }, [map, signal]);
+  return null;
+}
+
 function ClickToPin({ onPick }: { onPick: (lat: number, lon: number) => void }) {
   useMapEvents({ click: (e) => onPick(e.latlng.lat, e.latlng.lng) });
   return null;
@@ -152,6 +164,8 @@ export interface MapViewProps {
   running: boolean;
   /** The city heat map to draw, or null when it is hidden. */
   heat: HeatPayload | null;
+  /** Goes up by one each time the app is reset, which sends the map back to the city view. */
+  home: number;
   /** True once the list of nearby shops has arrived (it may be empty). */
   searched: boolean;
 }
@@ -167,6 +181,7 @@ export default function MapView({
   onReveal,
   running,
   heat,
+  home,
   searched,
 }: MapViewProps) {
   const heatUrl = useMemo(() => (heat ? heatImage(heat) : ""), [heat]);
@@ -266,6 +281,7 @@ export default function MapView({
         maxZoom={19}
       />
       <ClickToPin onPick={onPick} />
+      <GoHome signal={home} />
 
       {heat && heatUrl && (
         <>

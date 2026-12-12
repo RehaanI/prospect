@@ -54,7 +54,7 @@ const LEGEND = [
 ];
 
 export default function Home() {
-  const { state, analyze } = useAnalysis();
+  const { state, analyze, reset } = useAnalysis();
   const [address, setAddress] = useState("");
   const [businessType, setBusinessType] = useState("coffee shop");
   const [formError, setFormError] = useState<string | null>(null);
@@ -75,6 +75,22 @@ export default function Home() {
     if (wasRunning.current && state.status === "done" && state.verdict) chime();
     wasRunning.current = state.status === "running";
   }, [state.status, state.verdict]);
+
+  const [home, setHome] = useState(0);
+
+  /** The logo is the way home: clear everything and show the whole city again. */
+  function startOver() {
+    reset();
+    setAddress("");
+    setBusinessType("coffee shop");
+    setFormError(null);
+    setLocating(false);
+    setSelectedId(null);
+    setHeat(null);
+    setHeatShown(false);
+    setHeatError(null);
+    setHome((n) => n + 1);
+  }
 
   const running = state.status === "running";
   const type = businessType.trim();
@@ -169,14 +185,22 @@ export default function Home() {
     <main className="flex min-h-dvh flex-col md:h-dvh md:flex-row">
       <aside className="order-2 w-full shrink-0 bg-paper md:order-1 md:w-[432px] md:overflow-y-auto">
         <div className="stack space-y-3 p-4">
-          <header className="rise flex items-center gap-3 px-2 pb-1 pt-2">
-            <span className="bob">
-              <Submarine size={52} />
-            </span>
-            <div>
-              <h1 className="text-[28px] font-extrabold leading-none tracking-[-0.03em]">SpotScore</h1>
-              <p className="mt-1 text-[15px] leading-snug text-muted">Find a great spot for your shop.</p>
-            </div>
+          <header className="rise px-2 pb-1 pt-2">
+            <button
+              type="button"
+              onClick={startOver}
+              title="Start over"
+              aria-label="SpotScore. Start over"
+              className="row-tap flex items-center gap-3 rounded-2xl text-left"
+            >
+              <span className="bob">
+                <Submarine size={52} />
+              </span>
+              <span>
+                <h1 className="text-[28px] font-extrabold leading-none tracking-[-0.03em]">SpotScore</h1>
+                <span className="mt-1 block text-[15px] leading-snug text-muted">Find a great spot for your shop.</span>
+              </span>
+            </button>
           </header>
 
           <form onSubmit={onSubmit} className="card rise space-y-4" noValidate>
@@ -338,6 +362,7 @@ export default function Home() {
           onReveal={setRevealed}
           running={running}
           heat={heatShown ? heat : null}
+          home={home}
           searched={Boolean(state.competitors)}
         />
 

@@ -41,12 +41,15 @@ type Action =
   | { type: "start"; pin: { lat: number; lon: number } }
   | { type: "event"; event: string; data: unknown }
   | { type: "fail"; message: string }
+  | { type: "reset" }
   | { type: "end" };
 
 function reducer(state: AnalysisState, action: Action): AnalysisState {
   switch (action.type) {
     case "start":
       return { ...initial, status: "running", pin: action.pin };
+    case "reset":
+      return initial;
     case "fail":
       return { ...state, status: "done", error: action.message };
     case "end":
@@ -130,5 +133,12 @@ export function useAnalysis() {
     }
   }, []);
 
-  return { state, analyze };
+  /** Stops any scan and clears the result, back to the empty start screen. */
+  const reset = useCallback(() => {
+    controller.current?.abort();
+    controller.current = null;
+    dispatch({ type: "reset" });
+  }, []);
+
+  return { state, analyze, reset };
 }
