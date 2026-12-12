@@ -703,10 +703,7 @@ export function BestSpots({
   onToggle,
   onScan,
   busy,
-  ready,
 }: {
-  /** Per area: is its full result ready to open, still being worked out, or did it fail? */
-  ready: ("loading" | "ready" | "failed")[];
   heat: HeatPayload;
   shown: boolean;
   onToggle: () => void;
@@ -723,7 +720,7 @@ export function BestSpots({
             <li key={`${t.lat},${t.lon}`} className="rise">
               <button
                 type="button"
-                disabled={busy || ready[i] === "loading"}
+                disabled={busy}
                 onClick={() => onScan(t.lat, t.lon)}
                 className="row-tap flex min-h-16 w-full items-center gap-3 rounded-2xl px-2 py-2 text-left hover:bg-paper disabled:opacity-60"
               >
@@ -738,19 +735,9 @@ export function BestSpots({
                 </span>
                 <span className="tnum flex shrink-0 flex-col items-end gap-1">
                   <span className="text-[20px] font-extrabold leading-none">{t.score}</span>
-                  {ready[i] === "ready" ? (
-                    <span className="pop flex items-center gap-1 text-[12px] font-semibold text-accent-deep">
-                      <CheckIcon size={14} /> Ready
-                    </span>
-                  ) : ready[i] === "loading" ? (
-                    <span className="flex items-center gap-1.5 text-[12px] font-medium text-muted">
-                      Getting ready <Dots />
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-[12px] font-semibold text-accent-deep">
-                      <SonarIcon size={14} /> Scan
-                    </span>
-                  )}
+                  <span className="flex items-center gap-1 text-[12px] font-semibold text-accent-deep">
+                    <SonarIcon size={14} /> Scan
+                  </span>
                 </span>
               </button>
             </li>
@@ -770,8 +757,7 @@ export function BestSpots({
           A quick guess from the map alone. Seattle is cut into 400 m squares. Each square gets a Busy street score
           (what is mapped within 400 m) and a Space from rivals score (the {heat.rivalsInCity} places of this kind on
           the map, each counted at an average strength of 50). They are combined with the same weights as a full scan:
-          0.35 and 0.30. No reviews or news are read for the heat map itself. The three picks then get a full scan
-          in the background, so tapping one opens the finished result. Each pick has at least 5
+          0.35 and 0.30. No reviews or news are read, so tap an area to scan it properly. Each pick has at least 5
           shops or places to eat nearby, and the three are at least 1.5 km apart.
         </p>
       </Disclosure>
