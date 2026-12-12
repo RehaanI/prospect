@@ -56,6 +56,12 @@ const formatResults = (results: WebResult[]) =>
 // ---------- Step D: one competitor ----------
 
 const CompetitorSchema = z.object({
+  identified_by: z
+    .string()
+    .nullable()
+    .describe(
+      'The second identifier that confirms which business this is, copied as it appears in a result or the page: a street address ("310 E Pike St"), its own domain ("victrolacoffee.com") or the neighbourhood. Null if you cannot tell it apart from another business of the same name',
+    ),
   useful_results: z.number().describe("How many of the results are about this exact business"),
   sentiment: z.number().describe("0-100. Overall customer sentiment in the results; 50 is mixed or unknown"),
   rating: z.number().nullable().describe("Star rating out of 5 exactly as stated in a result, otherwise null"),
@@ -74,7 +80,12 @@ export type CompetitorRead = z.infer<typeof CompetitorSchema>;
 
 const COMPETITOR_SYSTEM = `You help someone who is about to open a small business judge how strong one nearby competitor is. They will see your output next to source links and will decide where to sign a lease partly on it, so an unsupported claim is worse than no claim.
 
-You are given web search results for one business. Work only from those results:
+You are given web search results for one business, and sometimes the text of its own website. Work only from that material.
+
+Identify the business before anything else. A name is not an identity: other shops share names, and chains have many branches. You have the right one only when a second identifier agrees with the name: its street address, its own website domain, or its neighbourhood, as stated in a result or on the page. The user message lists the identifiers already known from the map. Put the one that matched in identified_by. If the material mixes two businesses and you cannot tell which is this one, return null for identified_by and 0 for useful_results: a profile that mixes two businesses is worse than none.
+
+Then fill the profile:
+- For facts the business publishes about itself (hours, what it sells), its own website comes first. Reviews and write-ups are the source for how customers feel.
 - Use only results that are clearly about this business at this location. Other branches, businesses with a similar name, and generic listicles that do not discuss it do not count. Report how many results you used in useful_results.
 - sentiment is your 0-100 read of how customers feel about it in these results.
 - rating is a star rating out of 5 only if a result states one. If none does, return null. Never estimate one.
@@ -91,19 +102,20 @@ export function readCompetitor(input: {
   results: WebResult[];
   images: { description: string }[];
   extracted: { url: string; text: string } | null;
+  known: { street?: string; website?: string };
   timeoutMs: number;
 }): Promise<CompetitorRead> {
   const images = input.images.length
     ? `\n\nImages found with the search (index: description):\n${input.images.map((im, i) => `${i}: ${im.description}`).join("\n")}`
     : "";
   const extracted = input.extracted
-    ? `\n\nFuller text of ${input.extracted.url} (may be cut off):\n<page>\n${input.extracted.text}\n</page>`
+    ? `\n\nText of the business's own website, ${input.extracted.url} (may be cut off):\n<page>\n${input.extracted.text}\n</page>`
     : "";
   return ask({
     model: FAST_MODEL,
     schema: CompetitorSchema,
     system: COMPETITOR_SYSTEM,
-    user: `Business: ${input.name}\nLocation: ${input.neighborhood || "Seattle"}, Seattle, WA\nThe user wants to open: ${input.businessType}, ${input.distance} m away.\n\nSearch results:\n${formatResults(input.results)}${extracted}${images}`,
+    user: `Business: ${input.name}\nLocation: ${input.neighborhood || "Seattle"}, Seattle, WA\nKnown from the map: street address ${input.known.street ?? "not mapped"}; website ${input.known.website ?? "not mapped"}.\nThe user wants to open: ${input.businessType}, ${input.distance} m away.\n\nSearch results:\n${formatResults(input.results)}${extracted}${images}`,
     timeoutMs: input.timeoutMs,
   });
 }
@@ -119,6 +131,9 @@ const MomentumSchema = z.object({
     }),
   ),
   momentum: z.number().describe("0-100. 50 means nothing notable; above 50 the area is improving for this business"),
+  wants: z
+    .array(z.object({ text: z.string().describe("One plain sentence on what people say is missing"), url: z.string() }))
+    .describe("Up to 3 things residents say this neighbourhood lacks or wants. Empty when the results say nothing clear"),
 });
 export type MomentumRead = z.infer<typeof MomentumSchema>;
 
@@ -130,19 +145,73 @@ Work only from the news results provided:
 - The user message gives today's date. Skip one-off events that are already over (a parade or closure last summer tells the user nothing now); keep changes that are still in effect or still to come.
 - Tag each bullet good, bad or neutral for this particular business. A competitor closing is good; a long street closure is bad.
 - Each bullet's url is copied exactly from the result it came from.
-- momentum is 50 when nothing notable is happening. Move it up or down only as far as the bullets justify.`;
+- momentum is 50 when nothing notable is happening. Move it up or down only as far as the bullets justify. It comes from the news bullets alone.
+- You may also be given a second set of results: what residents and local writers say the neighbourhood lacks. From those, return up to 3 wants that matter to someone opening this business (for example "nowhere to get coffee after 6pm"). Each is one plain sentence with the url copied exactly from the result it came from. Only report what a result actually says about this neighbourhood, not a different one; return an empty list when nothing is clear.`;
 
 export function readMomentum(input: {
   businessType: string;
   neighborhood: string;
   results: WebResult[];
+  residentResults: WebResult[];
   timeoutMs: number;
 }): Promise<MomentumRead> {
   return ask({
     model: FAST_MODEL,
     schema: MomentumSchema,
     system: MOMENTUM_SYSTEM,
-    user: `Today: ${new Date().toISOString().slice(0, 10)}\nNew business: ${input.businessType}\nNeighbourhood: ${input.neighborhood || "Seattle"}, Seattle, WA\n\nNews results:\n${formatResults(input.results)}`,
+    user: `Today: ${new Date().toISOString().slice(0, 10)}\nNew business: ${input.businessType}\nNeighbourhood: ${input.neighborhood || "Seattle"}, Seattle, WA\n\nNews results:\n${input.results.length ? formatResults(input.results) : "None found."}\n\nWhat residents say the area lacks:\n${input.residentResults.length ? formatResults(input.residentResults) : "None found."}`,
+    timeoutMs: input.timeoutMs,
+  });
+}
+
+// ---------- List: businesses that opened, are opening, or closed ----------
+
+const OpeningsSchema = z.object({
+  rows: z.array(
+    z.object({
+      name: z.string().describe("The business name alone, as the page writes it. No address or note in brackets"),
+      status: z.enum(["opened", "opening", "closed"]),
+      date: z.string().nullable().describe('When, as the page states it ("March 2026", "early 2027"). Null if no page says'),
+      address: z.string().nullable().describe("Street address as the page states it. Null if no page gives one"),
+      url: z.string().describe("Copied exactly from the result or page this row came from"),
+    }),
+  ),
+});
+export type OpeningsRead = z.infer<typeof OpeningsSchema>;
+
+const OPENINGS_SYSTEM = `You build a table of local businesses from web search results, for someone deciding whether to open a business of the same kind nearby. Each row is shown to them with a link to the page it came from.
+
+The inclusion rule is in the user message. A business gets a row only when it matches every part of it: the right kind of business, in or directly next to the named neighbourhood, and opened, announced or closed within the dates given.
+
+- Pull every matching name off pages that are themselves lists (opening and closing round-ups).
+- One row per business. If two results describe the same business, write one row and keep the fuller details.
+- status is "opened" if it is already open, "opening" if it is announced or under construction, "closed" if it has closed or announced its closing.
+- name, date and address are what a page states. Leave date or address null when no page states it. Never guess an address from a neighbourhood.
+- url is copied exactly from the result or page the row came from. Rows without one are discarded.
+- A row needs a sign of when: a date inside the range, or wording such as "new", "just opened", "coming soon" or "has closed" on a page published inside it. A business with a page but no sign that it opened or closed in the range does not get a row.
+- Long-established businesses with no opening or closing news do not belong. Neither do businesses of another kind, or ones in other parts of the city.
+- Return at most the number of rows asked for, the most relevant first. An empty table is a valid answer: it is not complete either way, only what these results show.`;
+
+export function readOpenings(input: {
+  businessType: string;
+  neighborhood: string;
+  cap: number;
+  results: WebResult[];
+  pages: { url: string; text: string }[];
+  timeoutMs: number;
+}): Promise<OpeningsRead> {
+  const today = new Date();
+  const since = new Date(today);
+  since.setFullYear(today.getFullYear() - 1);
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const pages = input.pages
+    .map((p) => `<page>\n<url>${p.url}</url>\n<text>${p.text}</text>\n</page>`)
+    .join("\n");
+  return ask({
+    model: FAST_MODEL,
+    schema: OpeningsSchema,
+    system: OPENINGS_SYSTEM,
+    user: `Today: ${iso(today)}\nInclusion rule: a ${input.businessType}, or a business that competes directly with one, in or directly next to ${input.neighborhood || "this part of Seattle"}, Seattle, WA, that opened on or after ${iso(since)}, is announced to open, or closed on or after ${iso(since)}.\nAt most ${input.cap} rows.\n\nSearch results:\n${formatResults(input.results)}${pages ? `\n\nFuller text of the best list pages (may be cut off):\n${pages}` : ""}`,
     timeoutMs: input.timeoutMs,
   });
 }
@@ -164,11 +233,13 @@ const VerdictSchema = z.object({
 });
 export type VerdictRead = z.infer<typeof VerdictSchema>;
 
-const VERDICT_SYSTEM = `You advise someone who is about to sign a lease for a small business at a specific spot in Seattle. You are given structured findings: nearby competitors with strengths and weaknesses drawn from live reviews, an estimate of how exposed the spot is to passers-by, and recent local news. The final location score is computed separately in code; your part is the gap score, the verdict and the advice.
+const VERDICT_SYSTEM = `You advise someone who is about to sign a lease for a small business at a specific spot in Seattle. You are given structured findings: nearby competitors with strengths and weaknesses drawn from live reviews, an estimate of how exposed the spot is to passers-by, recent local news, a table of similar businesses that recently opened, are about to open or closed nearby, and what residents say the area lacks. The final location score is computed separately in code; your part is the gap score, the verdict and the advice.
 
 - gap (0-100) is how much room the existing competitors leave. Many strong, well-liked competitors with few weaknesses means a low gap. Few competitors, weak ones, or clear things nobody nearby does well means a high gap. No competitors at all is a high gap only if the surroundings suggest demand exists.
 - verdict is two plain sentences a first-time owner would understand: what this spot is like, and whether it is worth pursuing.
 - Give 3 "how to win here" moves. Each one answers a specific weakness of a named competitor from the input, or a pattern across several (hours, price, seating, speed, quality). The weakness you quote must be the one the move actually answers, and the competitor must be one that has that weakness in the input: a move about staying open late cites a competitor's closing time, not its slow service. Use only weaknesses and facts that appear in the input; do not add outside knowledge about these businesses. If the input has fewer than 3 usable weaknesses, give fewer moves rather than inventing one.
+- A similar business about to open nearby narrows the gap; one that closed may mean an opening or a warning, so say which only if the input supports it. What residents say is missing can widen the gap when it matches this business.
+- Competitors marked "not_profiled" were not researched; like those with no data, they tell you nothing about quality.
 - Give 2 risks grounded in the input.
 - Competitors marked as having no data tell you nothing about quality. Do not describe them as weak or strong.
 Write plainly. No hype.`;

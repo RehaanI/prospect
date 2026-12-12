@@ -1,8 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BUZZ_POINTS, threatLevel } from "@/lib/scoring";
-import type { Competitor, CompetitorScore, ExposurePayload, HeatPayload, MomentumPayload, VerdictPayload } from "@/lib/types";
+import type {
+  Competitor,
+  CompetitorScore,
+  ExposurePayload,
+  HeatPayload,
+  MomentumPayload,
+  OpeningsPayload,
+  Site,
+  VerdictPayload,
+} from "@/lib/types";
 import type { AnalysisState } from "@/lib/useAnalysis";
 import {
   BagIcon,
@@ -16,6 +25,9 @@ import {
   FlameIcon,
   SonarIcon,
   HomeIcon,
+  IdIcon,
+  ListIcon,
+  ReportIcon,
   NewsIcon,
   PeopleIcon,
   ShopIcon,
@@ -24,51 +36,67 @@ import {
   TrophyIcon,
   WarningIcon,
 } from "./icons";
-import { Card, Disclosure, Dots, Meter, SourceLink, host, useCountUp } from "./ui";
+import { Card, Disclosure, Dots, Markdown, Meter, SkillBadge, SourceLink, host, useCountUp } from "./ui";
 
 const THREAT_VAR = { high: "var(--color-threat-high)", mid: "var(--color-threat-mid)", low: "var(--color-threat-low)" };
 const RIVAL_WORD = { high: "Tough rival", mid: "Medium rival", low: "Easy rival" };
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-// ---------- Live steps: four badges that fill in ----------
+// ---------- Live steps: the four Tavily skills behind a scan ----------
 
 export function Steps({ state }: { state: AnalysisState }) {
-  const total = state.competitors?.items.length ?? 0;
-  const read = Object.keys(state.scores).length;
+  const items = state.competitors?.items ?? [];
+  const all = Object.values(state.scores);
+  const skipped = all.filter((s) => s.skipped).length;
+  const total = Math.max(0, items.length - skipped);
+  const read = all.length - skipped;
+  const mapped = Boolean(state.competitors);
   const steps = [
-    { icon: <ShopIcon />, label: "Finding shops nearby", done: Boolean(state.competitors) },
     {
-      icon: <StarIcon />,
-      label: total ? `Reading reviews, ${read} of ${total}` : "Reading reviews",
-      done: Boolean(state.competitors) && read >= total,
+      skill: "Entity",
+      icon: <IdIcon />,
+      label: total ? `Building rival profiles, ${Math.min(read, total)} of ${total}` : "Building rival profiles",
+      done: mapped && all.length >= items.length,
     },
-    { icon: <NewsIcon />, label: "Checking the local news", done: Boolean(state.momentum) },
-    { icon: <BulbIcon />, label: "Working out the answer", done: Boolean(state.verdict) },
+    { skill: "List", icon: <ListIcon />, label: "Listing what opened and closed", done: Boolean(state.openings) },
+    { skill: "Search", icon: <NewsIcon />, label: "Reading local news and what people want", done: Boolean(state.momentum) },
   ];
-  const active = Math.max(0, steps.findIndex((s) => !s.done));
+  // The three run side by side once the shops are on the map.
+  const waiting = steps.filter((s) => !s.done);
+  const label = !mapped ? "Finding shops on the map" : waiting.length ? waiting.map((s) => s.label).join(". ") : "Working out the answer";
   return (
     <section className="card rise" aria-live="polite">
-      <ol className="flex items-center justify-between">
-        {steps.map((s, i) => (
-          <li key={i} className="flex flex-1 items-center last:flex-none">
+      <ol className="grid grid-cols-4 gap-2 text-center">
+        {steps.map((s) => (
+          <li key={s.skill} className="flex flex-col items-center gap-1.5">
             <span
               className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${
                 s.done
                   ? "border-accent bg-accent text-paper"
-                  : i === active
+                  : mapped
                     ? "wiggle border-accent bg-accent-soft text-accent-deep"
                     : "border-line bg-surface text-faint"
               }`}
             >
               {s.done ? <CheckIcon /> : s.icon}
             </span>
-            {i < steps.length - 1 && <span className={`mx-1.5 h-1 flex-1 rounded-full ${s.done ? "bg-accent" : "bg-line"}`} />}
+            <span className="text-[12px] font-semibold leading-tight">{s.skill}</span>
           </li>
         ))}
+        <li className="flex flex-col items-center gap-1.5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-line bg-surface text-faint">
+            <ReportIcon />
+          </span>
+          <span className="text-[12px] font-semibold leading-tight">
+            Research
+            <span className="block font-medium text-muted">on request</span>
+          </span>
+        </li>
       </ol>
-      <p className="tnum mt-3 flex items-center gap-2 text-[15px] font-medium">
-        {steps[active].label} <Dots />
+      <p className="tnum mt-3 text-[14px] font-medium leading-snug">
+        {label} <Dots />
       </p>
+      <p className="mt-1 text-[12px] text-muted">Each step is a Tavily skill. Research writes the deep report when you ask for it.</p>
     </section>
   );
 }
@@ -281,6 +309,7 @@ export function CompetitorList({
     <Card
       icon={<ShopIcon />}
       title="Who's nearby"
+      skill="Entity"
       aside={scanning ? `${found.length} of ${competitors.length} found` : `${competitors.length} within ${radius} m`}
     >
       {widened && (
@@ -293,6 +322,12 @@ export function CompetitorList({
       {totalFound > competitors.length && !scanning && (
         <p className="mb-2 text-[13px] text-muted">
           {totalFound} are on the map. We looked closely at the {competitors.length} closest.
+        </p>
+      )}
+      {!scanning && competitors.some((c) => scores[c.id]?.skipped) && (
+        <p className="mb-2 text-[13px] text-muted">
+          A full profile is built for the 5 with the highest starting threat, which is the 5 closest. The rest count at an
+          average strength of 50.
         </p>
       )}
       {scanning && (
@@ -328,10 +363,12 @@ export function CompetitorList({
                 <span className="tnum shrink-0 text-right text-[13px]">
                   {!s && running ? (
                     <span className="flex items-center gap-1.5 text-muted">
-                      Reading <Dots />
+                      Profiling <Dots />
                     </span>
                   ) : !s ? (
                     <span className="text-muted">Not checked</span>
+                  ) : s.skipped ? (
+                    <span className="text-muted">Not profiled</span>
                   ) : !level ? (
                     <span className="text-muted">Not enough info</span>
                   ) : (
@@ -388,19 +425,22 @@ export function CompetitorCard({
       <div className="p-5">
         <h3 className="pr-12 text-[20px] font-bold leading-tight tracking-[-0.02em]">{competitor.name}</h3>
         <p className="tnum text-[14px] text-muted">{competitor.distance} m from your pin</p>
+        <div className="mt-2">
+          <SkillBadge skill="Entity" />
+        </div>
 
         {!s && running ? (
           <p className="mt-4 flex items-center gap-2 text-muted">
-            Reading reviews <Dots />
+            Building its profile <Dots />
           </p>
         ) : !s ? (
           <p className="mt-4 text-muted">Not checked. This scan stopped before the reviews were read.</p>
         ) : s.status === "no_data" ? (
           <div className="mt-4 text-[14px] text-muted">
-            <p className="text-[15px] font-semibold text-ink">Not enough info</p>
+            <p className="text-[15px] font-semibold text-ink">{s.skipped ? "Not profiled" : "Not enough info"}</p>
             <p className="mt-1">
-              {s.reason}. No rating is shown because none could be found. For the spot score it is counted at an assumed
-              average strength of 50, giving a threat of {s.threat}.
+              {s.reason}. No rating is shown because none was looked up or found. For the spot score it is counted at an
+              assumed average strength of 50, giving a threat of {s.threat}.
             </p>
           </div>
         ) : (
@@ -431,6 +471,32 @@ export function CompetitorCard({
               </div>
             </div>
             {low && <p className="mt-2 text-[14px] font-semibold">Not enough info: treat these as a rough guess.</p>}
+            {(s.identifiedBy || s.website) && (
+              <p className="mt-3 flex items-start gap-2 text-[13px] leading-snug text-muted">
+                <span className="mt-0.5 shrink-0">
+                  <IdIcon size={16} />
+                </span>
+                <span>
+                  {s.identifiedBy ? (
+                    <>
+                      Matched by name and <span className="font-semibold text-ink">{s.identifiedBy}</span>.
+                    </>
+                  ) : (
+                    "Could not be matched by a second detail, so treat this as a rough guess."
+                  )}
+                  {s.website && (
+                    <>
+                      {" "}
+                      Own site read:{" "}
+                      <a href={s.website} target="_blank" rel="noreferrer noopener" className="font-medium text-accent-deep underline-offset-2 hover:underline">
+                        {host(s.website)}
+                      </a>
+                      .
+                    </>
+                  )}
+                </span>
+              </p>
+            )}
 
             <Points icon={<ThumbIcon size={18} />} tone="good" title="Good at" items={s.strengths} empty="Nothing we could back up with a source." />
             <Points icon={<ThumbIcon size={18} down />} tone="bad" title="Not so good at" items={s.weaknesses} empty="Nothing we could back up with a source." />
@@ -620,7 +686,7 @@ export function ExposureBlock({ exposure }: { exposure: ExposurePayload }) {
   );
 }
 
-// ---------- What's changing nearby ----------
+// ---------- What's coming: news, what people want, and what opened or closed ----------
 
 const TAG = {
   good: { color: "var(--color-threat-low)", label: "Good for you", icon: <ThumbIcon size={16} /> },
@@ -628,9 +694,31 @@ const TAG = {
   neutral: { color: "var(--color-faint)", label: "Could go either way", icon: <NewsIcon size={16} /> },
 };
 
-export function MomentumBlock({ momentum }: { momentum: MomentumPayload | null }) {
+const STATUS = {
+  opened: { label: "Opened", color: "var(--color-threat-low)" },
+  opening: { label: "Opening", color: "var(--color-accent)" },
+  closed: { label: "Closed", color: "var(--color-faint)" },
+};
+
+const Blank = () => (
+  <span className="text-faint">
+    <span aria-hidden="true">–</span>
+    <span className="sr-only">not stated</span>
+  </span>
+);
+
+export function MomentumBlock({
+  momentum,
+  openings,
+  running,
+}: {
+  momentum: MomentumPayload | null;
+  openings: OpeningsPayload | null;
+  running: boolean;
+}) {
+  const wants = momentum?.wants ?? [];
   return (
-    <Card icon={<NewsIcon />} title="What's changing nearby" aside={momentum ? `${momentum.score} out of 100` : undefined}>
+    <Card icon={<NewsIcon />} title="What's coming" skill="Search" aside={momentum ? `${momentum.score} out of 100` : undefined}>
       {!momentum ? (
         <p className="flex items-center gap-2 text-muted">
           Checking the local news <Dots />
@@ -659,6 +747,241 @@ export function MomentumBlock({ momentum }: { momentum: MomentumPayload | null }
           ))}
         </ul>
       )}
+
+      {wants.length > 0 && (
+        <div className="mt-5">
+          <h3 className="text-[15px] font-bold leading-tight">What people say is missing</h3>
+          <ul className="stack mt-2 space-y-2 text-[14px] leading-snug">
+            {wants.map((w, i) => (
+              <li key={i} className="rise flex gap-3">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-deep">
+                  <PeopleIcon size={16} />
+                </span>
+                <span>
+                  {w.claim}
+                  <SourceLink url={w.url} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {(openings || running) && (
+        <div className="mt-5 border-t-2 border-line pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-[15px] font-bold leading-tight">Opened, opening and closed</h3>
+            <SkillBadge skill="List" />
+          </div>
+          {!openings ? (
+            <p className="mt-2 flex items-center gap-2 text-[14px] text-muted">
+              Building the list <Dots />
+            </p>
+          ) : openings.unavailable ? (
+            <p className="mt-2 text-[14px] text-muted">The list could not be built this time.</p>
+          ) : openings.rows.length === 0 ? (
+            <p className="mt-2 text-[14px] text-muted">
+              {plural(openings.angles.length, "search", "searches")} turned up no similar business that opened, was announced or
+              closed near here in the last 12 months. That is what the searches returned, not proof there are none.
+            </p>
+          ) : (
+            <>
+              <div className="mt-2 overflow-x-auto">
+                <table className="w-full table-fixed text-left text-[13px] leading-snug">
+                  <colgroup>
+                    <col className="w-[26%]" />
+                    <col className="w-[21%]" />
+                    <col className="w-[14%]" />
+                    <col className="w-[19%]" />
+                    <col className="w-[20%]" />
+                  </colgroup>
+                  <caption className="sr-only">Similar businesses that opened, are opening or closed nearby in the last 12 months</caption>
+                  <thead className="text-[12px] text-muted">
+                    <tr>
+                      <th scope="col" className="py-1 pr-2 font-medium">Name</th>
+                      <th scope="col" className="py-1 pr-2 font-medium">Status</th>
+                      <th scope="col" className="py-1 pr-2 font-medium">Date</th>
+                      <th scope="col" className="py-1 pr-2 font-medium">Address</th>
+                      <th scope="col" className="py-1 font-medium">Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {openings.rows.map((r) => (
+                      <tr key={`${r.name}|${r.url}`} className="rise border-t-2 border-line align-top">
+                        <th scope="row" className="py-2 pr-2 font-semibold [overflow-wrap:anywhere]">
+                          {r.name}
+                        </th>
+                        <td className="py-2 pr-2">
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <span
+                              className="h-2.5 w-2.5 rounded-full border-2 border-dashed"
+                              style={{ borderColor: STATUS[r.status].color }}
+                            />
+                            {STATUS[r.status].label}
+                          </span>
+                        </td>
+                        <td className="tnum py-2 pr-2 text-muted">{r.date ?? <Blank />}</td>
+                        <td className="py-2 pr-2 text-muted">{r.address ?? <Blank />}</td>
+                        <td className="py-2">
+                          <a
+                            href={r.url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            aria-label={`Source: ${host(r.url)} (opens in a new tab)`}
+                            className="font-medium text-accent-deep underline-offset-2 [overflow-wrap:anywhere] hover:underline"
+                          >
+                            {host(r.url)
+                              .split(".")
+                              .map((part, k) => (
+                                <span key={k}>
+                                  {k > 0 && (
+                                    <>
+                                      <wbr />.
+                                    </>
+                                  )}
+                                  {part}
+                                </span>
+                              ))}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-[12px] leading-snug text-muted">
+                Not a complete list: it is what {plural(openings.angles.length, "search", "searches")} returned
+                {openings.stop === "cap" ? `, cut off at ${openings.cap} rows` : ""}
+                {openings.merged > 0 ? `, with ${plural(openings.merged, "duplicate")} merged` : ""}.
+                {openings.rows.some((r) => r.lat != null) ? " Rows with an address near here have a dashed pin on the map." : ""}
+              </p>
+            </>
+          )}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+// ---------- Deep report: a long cited write-up, only when asked for ----------
+
+type ReportState =
+  | { step: "idle" }
+  | { step: "working"; since: number }
+  | { step: "done"; content: string; sources: { title: string; url: string }[] }
+  | { step: "error"; message: string };
+
+export function DeepReport({ site, rivals }: { site: Site; rivals: string[] }) {
+  const [report, setReport] = useState<ReportState>({ step: "idle" });
+  const [seconds, setSeconds] = useState(0);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (report.step !== "working") return;
+    const t = setInterval(() => setSeconds(Math.round((Date.now() - report.since) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [report]);
+
+  async function write() {
+    setSeconds(0);
+    setReport({ step: "working", since: Date.now() });
+    const fail = (message: string) => alive.current && setReport({ step: "error", message });
+    type Reply = { status?: string; id?: string; key?: string; content?: string; sources?: { title: string; url: string }[]; error?: string };
+    const finish = (r: Reply) => {
+      if (!alive.current) return;
+      // A report without sources is not shown: every claim needs a page behind it.
+      if (!r.content || !r.sources?.length) return fail("The report came back without sources, so it is not shown. Try again.");
+      setReport({ step: "done", content: r.content, sources: r.sources });
+    };
+    try {
+      const start = (await fetch("/api/research", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lat: site.lat,
+          lon: site.lon,
+          businessType: site.businessType,
+          address: site.address,
+          neighborhood: site.neighborhood,
+          rivals,
+        }),
+      }).then((r) => r.json())) as Reply;
+      if (start.error) return fail(start.error);
+      if (start.status === "completed") return finish(start);
+      if (!start.id) return fail("The report could not be started. Try again.");
+      // Research takes a minute or more: check on it every few seconds, for up to five minutes.
+      for (let n = 0; n < 75 && alive.current; n += 1) {
+        await new Promise((r) => setTimeout(r, 4000));
+        const poll = (await fetch(
+          `/api/research?id=${encodeURIComponent(start.id)}&key=${encodeURIComponent(start.key ?? "")}`,
+        ).then((r) => r.json())) as Reply;
+        if (poll.error || poll.status === "failed") return fail(poll.error ?? "The research did not finish. Try again.");
+        if (poll.status === "completed") return finish(poll);
+      }
+      fail("The report is taking too long. Try again in a minute.");
+    } catch {
+      fail("The connection dropped. Try again.");
+    }
+  }
+
+  return (
+    <Card icon={<ReportIcon />} title="Deep report" skill="Research">
+      {report.step === "done" ? (
+        <>
+          <Markdown text={report.content} sources={report.sources} />
+          <ol className="tnum mt-4 space-y-1 border-t-2 border-line pt-3 text-[13px]">
+            {report.sources.map((s, i) => (
+              <li key={s.url} className="flex gap-2">
+                <span className="w-5 shrink-0 text-right text-muted">{i + 1}</span>
+                <span className="min-w-0 truncate">
+                  <a href={s.url} target="_blank" rel="noreferrer noopener" className="font-medium text-accent-deep underline-offset-2 hover:underline">
+                    {host(s.url)}
+                  </a>
+                  <span className="text-muted"> {s.title}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-[12px] leading-snug text-muted">
+            Written by Tavily research from {plural(report.sources.length, "source")}. It is separate from the score above, which
+            is worked out in code.
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="text-[14px] leading-snug text-muted">
+            A longer write-up of this spot for a {site.businessType}: rivals, demand, what is changing, rents and risks, with
+            a source for every claim. It takes a minute or two, so it only runs when you ask.
+          </p>
+          {report.step === "error" && (
+            <p role="alert" className="mt-3 flex items-start gap-2 text-[14px] leading-snug">
+              <WarningIcon size={18} className="mt-0.5 shrink-0 text-threat-mid" />
+              {report.message}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={write}
+            disabled={report.step === "working"}
+            className="btn-toy mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold text-paper disabled:opacity-70"
+          >
+            {report.step === "working" ? (
+              <span className="tnum flex items-center gap-2" aria-live="polite">
+                Researching, {seconds} s <Dots />
+              </span>
+            ) : (
+              <>
+                <ReportIcon size={18} /> {report.step === "error" ? "Try the deep report again" : "Write the deep report"}
+              </>
+            )}
+          </button>
+        </>
+      )}
     </Card>
   );
 }
@@ -669,6 +992,8 @@ export function SourcesBlock({ state }: { state: AnalysisState }) {
   const seen = new Map<string, string>();
   for (const s of Object.values(state.scores)) for (const src of s.sources ?? []) seen.set(src.url, src.title);
   for (const b of state.momentum?.bullets ?? []) if (!seen.has(b.url)) seen.set(b.url, b.text);
+  for (const w of state.momentum?.wants ?? []) if (!seen.has(w.url)) seen.set(w.url, w.claim);
+  for (const r of state.openings?.rows ?? []) if (!seen.has(r.url)) seen.set(r.url, `${r.name}: ${r.status}`);
   if (seen.size === 0) return null;
   return (
     <details className="card rise">

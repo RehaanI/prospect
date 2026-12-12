@@ -17,6 +17,9 @@ export interface Competitor {
   lon: number;
   /** metres from the pin */
   distance: number;
+  /** Street address and website as mapped in OpenStreetMap: the identifiers used to tell it apart. */
+  street?: string;
+  website?: string;
 }
 
 export interface CompetitorsPayload {
@@ -74,6 +77,12 @@ export interface CompetitorScore {
   evidence?: Evidence[];
   confidence?: Confidence;
   sources?: SourceLink[];
+  /** The second identifier that matched the name (an address, its own domain, its neighbourhood). */
+  identifiedBy?: string | null;
+  /** The business's own site, when one was found and read. */
+  website?: string | null;
+  /** true when it fell outside the rivals that get a full profile */
+  skipped?: boolean;
   /** A web photo Claude judged to show this business. Null when none clearly does. */
   photo?: { url: string; description: string } | null;
 }
@@ -84,9 +93,38 @@ export interface MomentumBullet {
   url: string;
 }
 
+export type OpeningStatus = "opened" | "opening" | "closed";
+
+/** One row of the openings and closings table. Every row has the page it came from. */
+export interface OpeningRow {
+  name: string;
+  status: OpeningStatus;
+  /** As the page states it; null when no page gives one */
+  date: string | null;
+  address: string | null;
+  url: string;
+  /** Set when the address could be placed on the map near the pin */
+  lat?: number;
+  lon?: number;
+}
+
+export interface OpeningsPayload {
+  rows: OpeningRow[];
+  cap: number;
+  /** Why the search stopped. Neither means the table is complete. */
+  stop: "cap" | "exhausted";
+  /** The search angles that were tried */
+  angles: string[];
+  /** Duplicate rows folded into another */
+  merged: number;
+  unavailable: boolean;
+}
+
 export interface MomentumPayload {
   score: number;
   bullets: MomentumBullet[];
+  /** What residents and local writers say the area lacks. Each has its source. */
+  wants?: Evidence[];
   /** true when the news step failed and 50 is a neutral placeholder */
   unavailable: boolean;
 }

@@ -6,6 +6,7 @@ import type {
   CompetitorsPayload,
   ExposurePayload,
   MomentumPayload,
+  OpeningsPayload,
   Site,
   VerdictPayload,
 } from "./types";
@@ -19,6 +20,8 @@ export interface AnalysisState {
   scores: Record<string, CompetitorScore>;
   exposure: ExposurePayload | null;
   momentum: MomentumPayload | null;
+  /** Similar businesses that opened, are opening, or closed nearby */
+  openings: OpeningsPayload | null;
   verdict: VerdictPayload | null;
   error: string | null;
   savedAt: string | null;
@@ -32,6 +35,7 @@ const initial: AnalysisState = {
   scores: {},
   exposure: null,
   momentum: null,
+  openings: null,
   verdict: null,
   error: null,
   savedAt: null,
@@ -69,6 +73,8 @@ function reducer(state: AnalysisState, action: Action): AnalysisState {
           const s = d as CompetitorScore;
           return { ...state, scores: { ...state.scores, [s.id]: s } };
         }
+        case "openings":
+          return { ...state, openings: d as OpeningsPayload };
         case "momentum":
           return { ...state, momentum: d as MomentumPayload };
         case "verdict":

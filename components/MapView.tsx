@@ -5,7 +5,7 @@ import L from "leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Circle, ImageOverlay, MapContainer, Marker, SVGOverlay, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import { threatLevel } from "@/lib/scoring";
-import type { Competitor, CompetitorScore, HeatPayload } from "@/lib/types";
+import type { Competitor, CompetitorScore, HeatPayload, OpeningRow } from "@/lib/types";
 
 const SEATTLE: [number, number] = [47.6062, -122.3321];
 const SWEEP_MS = 7000; // one full, unhurried turn of the sonar
@@ -71,6 +71,18 @@ const spotIcon = (n: number) =>
     html: `<div class="heat-spot">${n}</div>`,
   });
 const SPOT_ICONS = [1, 2, 3].map(spotIcon);
+
+// A dashed ring: something that is not a current rival, but opened, is coming, or has gone.
+const OPENING_MARK = { opened: "+", opening: "+", closed: "×" };
+const OPENING_WORD = { opened: "opened", opening: "opening", closed: "closed" };
+const openingIcon = (status: OpeningRow["status"]) =>
+  L.divIcon({
+    className: "",
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    html: `<div class="open-pin open-pin-${status}">${OPENING_MARK[status]}</div>`,
+  });
+const OPENING_ICONS = { opened: openingIcon("opened"), opening: openingIcon("opening"), closed: openingIcon("closed") };
 
 function FitHeat({ heat }: { heat: HeatPayload }) {
   const map = useMap();
@@ -164,6 +176,8 @@ export interface MapViewProps {
   running: boolean;
   /** The city heat map to draw, or null when it is hidden. */
   heat: HeatPayload | null;
+  /** Similar businesses that opened, are opening or closed. Only rows with a position get a pin. */
+  openings: OpeningRow[];
   /** Goes up by one each time the app is reset, which sends the map back to the city view. */
   home: number;
   /** True once the list of nearby shops has arrived (it may be empty). */
@@ -181,6 +195,7 @@ export default function MapView({
   onReveal,
   running,
   heat,
+  openings,
   home,
   searched,
 }: MapViewProps) {
@@ -330,6 +345,28 @@ export default function MapView({
           )}
           <Marker position={[pin.lat, pin.lon]} icon={sitePin} interactive={false} keyboard={false} zIndexOffset={-200} />
         </>
+      )}
+
+      {openings.map((r) =>
+        r.lat != null && r.lon != null ? (
+          <Marker
+            key={`${r.name}|${r.url}`}
+            position={[r.lat, r.lon]}
+            icon={OPENING_ICONS[r.status]}
+            alt={`${r.name}, ${OPENING_WORD[r.status]}`}
+            zIndexOffset={-100}
+            eventHandlers={{ click: () => window.open(r.url, "_blank", "noopener,noreferrer") }}
+          >
+            <Tooltip direction="top" offset={[0, -16]}>
+              {r.name}
+              <span className="text-muted">
+                {" "}
+                {OPENING_WORD[r.status]}
+                {r.date ? `, ${r.date}` : ""}
+              </span>
+            </Tooltip>
+          </Marker>
+        ) : null,
       )}
 
       {ordered.map((c, i) => {

@@ -1,7 +1,7 @@
 // The analysis run behind POST /api/analyze. Emits events as results arrive.
 // One failed call never fails the run: that item is marked "no data" and the rest continues.
-import { isAuthError, readCompetitor, readMomentum, suggestOsmTags, writeVerdict } from "./claude";
-import { reverseGeocode } from "./geo";
+import { isAuthError, readCompetitor, readMomentum, readOpenings, suggestOsmTags, writeVerdict } from "./claude";
+import { forwardGeocode, haversine, reverseGeocode } from "./geo";
 import { fetchArea, isSafeTag, tagsForType, EXPOSURE_RADIUS, type OsmTag } from "./overpass";
 import {
   ASSUMED_STRENGTH,
@@ -12,19 +12,25 @@ import {
   strengthScore,
   threatScore,
 } from "./scoring";
-import { extractPage, hasTavilyKey, searchNews, searchReviews, withTimeout } from "./tavily";
+import { extractPages, hasTavilyKey, search, searchNews, withTimeout, type WebResult } from "./tavily";
 import type {
   Competitor,
   CompetitorScore,
   CompetitorsPayload,
   ExposurePayload,
   MomentumPayload,
+  OpeningRow,
+  OpeningsPayload,
   Site,
   VerdictPayload,
 } from "./types";
 
 const BUDGET_MS = 58_000;
 const VERDICT_RESERVE_MS = 14_000;
+/** Only the highest-threat rivals get a full profile. */
+const PROFILE_CAP = 5;
+/** Most rows the openings and closings table will hold. */
+const LIST_CAP = 8;
 
 type Send = (event: string, data: unknown) => void;
 
@@ -37,6 +43,31 @@ const hostTitle = (url: string) => {
     return url;
   }
 };
+
+// Sites that write about many businesses. A result on one of these is a lead, never the business's own page.
+const DIRECTORIES =
+  /(^|\.)(yelp|tripadvisor|facebook|instagram|google|doordash|ubereats|grubhub|postmates|seamless|foursquare|reddit|eater|seattlemet|thestranger|seattletimes|opentable|resy|mapquest|yellowpages|restaurantji|wanderlog|toasttab|linkedin|tiktok|twitter|x|youtube|wikipedia|nextdoor|menupix|allmenus|untappd|pinterest|medium|substack|blogspot|wordpress|theinfatuation|timeout|thrillist|king5|komonews|kuow|capitolhillseattle|myballard|westseattleblog|patch|bbb|chamberofcommerce|classpass|mindbodyonline|booksy|vagaro|groupon|apple|bing|waze|zomato|beanhunter|roadtrippers|atlasobscura|visitseattle|seattle)\.[a-z.]+$/i;
+const GENERIC_WORDS = new Set(
+  "the and of a at coffee cafe caffe espresso roasters roasting bakery bakehouse bar pub tavern grill kitchen restaurant shop store salon barber studio gym fitness seattle company co".split(" "),
+);
+
+/** The business's own website among the results: a host that carries its name and is not a directory. */
+function ownSite(name: string, results: WebResult[]): string | undefined {
+  const words = name.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length >= 4 && !GENERIC_WORDS.has(w));
+  if (words.length === 0) return undefined;
+  const key = words.sort((a, b) => b.length - a.length)[0];
+  for (const r of [...results].sort((a, b) => b.score - a.score)) {
+    try {
+      const u = new URL(r.url);
+      const host = u.hostname.replace(/^www\./, "");
+      if (DIRECTORIES.test(host)) continue;
+      if (host.split(".")[0].replace(/[^a-z0-9]/g, "").includes(key)) return `${u.protocol}//${u.hostname}/`;
+    } catch {
+      // Not a URL we can read; skip it.
+    }
+  }
+  return undefined;
+}
 
 export async function resolveTags(businessType: string): Promise<OsmTag[]> {
   const known = tagsForType(businessType);
@@ -120,25 +151,31 @@ export async function runPipeline(
     return false;
   }
 
-  // ---- Step D: competitor intel, all in parallel ----
+  // ---- Step D (tavily-entity): a profile for each of the highest-threat rivals ----
+  // Strength is unknown until a profile exists, so the starting threat is the assumed
+  // average strength times proximity. The top of that ranking gets profiled.
   const scores = new Map<string, CompetitorScore>();
   let authFailed = false;
+  const hood = neighborhood || "";
 
-  const scoreOne = async (c: Competitor, deep: boolean): Promise<CompetitorScore> => {
+  const profileOne = async (c: Competitor): Promise<CompetitorScore> => {
     try {
-      const { results, images } = await searchReviews(c.name, neighborhood);
-      if (results.length === 0) return noData(c, "No web results found");
-
-      let extracted: { url: string; text: string } | null = null;
-      if (deep) {
-        const best = [...results].sort((a, b) => b.score - a.score)[0];
-        try {
-          const text = await extractPage(best.url);
-          if (text) extracted = { url: best.url, text };
-        } catch {
-          // Search snippets are enough to go on.
-        }
-      }
+      // 1. Identify the business: search the name with where it is and what it is.
+      const first = await search(`"${c.name}" ${hood} Seattle ${businessType}`, { images: true, label: "Entity search" });
+      const site = c.website ?? ownSite(c.name, first.results);
+      // 2. Every later search carries a stable identifier, and the business's own page is read in full.
+      const identifier = c.street ?? (site ? hostTitle(site) : hood);
+      const [more, page] = await Promise.allSettled([
+        search(`"${c.name}" ${identifier} Seattle reviews`, { label: "Review search" }),
+        site ? extractPages([site]) : Promise.resolve([]),
+      ]);
+      const seenUrls = new Set<string>();
+      const results = [...first.results, ...(more.status === "fulfilled" ? more.value.results : [])].filter((r) =>
+        seenUrls.has(r.url) ? false : (seenUrls.add(r.url), true),
+      );
+      const extracted = page.status === "fulfilled" && page.value[0] ? page.value[0] : null;
+      if (results.length === 0 && !extracted) return noData(c, "No web results found");
+      const images = first.images;
 
       const read = await readCompetitor({
         name: c.name,
@@ -148,15 +185,27 @@ export async function runPipeline(
         results,
         images,
         extracted,
+        known: { street: c.street, website: c.website },
         timeoutMs: Math.min(30_000, left() - VERDICT_RESERVE_MS),
       });
 
       // Keep only evidence that points at a page we actually gave Claude.
       const known = new Map(results.map((r) => [r.url, r.title]));
+      if (extracted) known.set(extracted.url, `${c.name}: own website`);
       const evidence = read.evidence.filter((e) => known.has(e.url));
-      if (read.useful_results < 1) return noData(c, "Search results were not about this business");
+      if (!read.identified_by || read.useful_results < 1)
+        return noData(c, "Could not tell this business apart from others with the same name");
 
-      const confidence = read.useful_results < 2 || evidence.length === 0 ? "low" : read.confidence;
+      // The identifier has to appear in what was read, or in what the map already says.
+      const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const material = flat(
+        [...results.flatMap((r) => [r.title, r.url, r.content]), extracted?.url, extracted?.text, c.street, c.website, neighborhood]
+          .filter(Boolean)
+          .join(" "),
+      );
+      const identified = material.includes(flat(read.identified_by));
+
+      const confidence = !identified || read.useful_results < 2 || evidence.length === 0 ? "low" : read.confidence;
       const sentiment = Math.round(clamp(read.sentiment));
       const rating = read.rating != null && read.rating >= 1 && read.rating <= 5 ? read.rating : null;
       const strength = strengthScore({ sentiment, rating, buzz: read.buzz });
@@ -192,56 +241,174 @@ export async function runPipeline(
         hoursNote: read.hours_note,
         evidence,
         confidence,
-        sources: results
-          .filter((r) => cited.has(r.url))
-          .map((r) => ({ title: r.title || hostTitle(r.url), url: r.url })),
+        identifiedBy: identified ? read.identified_by : null,
+        website: extracted?.url ?? null,
+        sources: [...known].filter(([url]) => cited.has(url)).map(([url, title]) => ({ title: title || hostTitle(url), url })),
       };
     } catch (err) {
       if (isAuthError(err)) authFailed = true;
-      return noData(c, "Could not read reviews for this one");
+      return noData(c, "Could not read about this one");
     }
   };
 
-  const competitorTasks = competitors.map((c, i) =>
-    scoreOne(c, i < 3).then((s) => {
-      if (scores.has(c.id)) return;
-      scores.set(c.id, s);
-      send("competitor_score", s);
-    }),
+  const ranked = [...competitors].sort(
+    (a, b) => threatScore(ASSUMED_STRENGTH, b.distance) - threatScore(ASSUMED_STRENGTH, a.distance) || a.distance - b.distance,
   );
+  const profiled = new Set(ranked.slice(0, PROFILE_CAP).map((c) => c.id));
+  for (const c of competitors) {
+    if (profiled.has(c.id)) continue;
+    const s: CompetitorScore = {
+      ...noData(c, `Not profiled: only the ${PROFILE_CAP} highest-threat rivals get a full profile`),
+      skipped: true,
+    };
+    scores.set(c.id, s);
+    send("competitor_score", s);
+  }
 
-  // ---- Step E: momentum, alongside step D ----
-  let momentum: MomentumPayload | null = null;
+  const competitorTasks = competitors
+    .filter((c) => profiled.has(c.id))
+    .map((c) =>
+      profileOne(c).then((s) => {
+        if (scores.has(c.id)) return;
+        scores.set(c.id, s);
+        send("competitor_score", s);
+      }),
+    );
+
+  // ---- Step L (tavily-list): what opened, is opening, or closed nearby ----
+  let openings: OpeningsPayload | null = null;
+  let listClosed = false;
+  const emitOpenings = (o: OpeningsPayload) => {
+    if (listClosed) return;
+    openings = o;
+    send("openings", o);
+  };
   const place = neighborhood || "Seattle";
+  const listTask = (async () => {
+    // Several angles: the category, closings, announcements, and round-up pages that are themselves lists.
+    const angles = [
+      `new ${businessType} opening ${place} Seattle`,
+      `${businessType} closed OR closing ${place} Seattle`,
+      `${place} Seattle ${businessType} "coming soon" OR "now open" OR "grand opening"`,
+      `Seattle ${businessType} openings and closings ${new Date().getFullYear()} ${place} list`,
+    ];
+    const found = await Promise.allSettled(
+      angles.map((q) => search(q, { timeRange: "year", maxResults: 8, label: "List search" })),
+    );
+    if (found.every((f) => f.status === "rejected")) throw (found[0] as PromiseRejectedResult).reason;
+    const seenUrls = new Set<string>();
+    const results = found
+      .flatMap((f) => (f.status === "fulfilled" ? f.value.results : []))
+      .filter((r) => (seenUrls.has(r.url) ? false : (seenUrls.add(r.url), true)));
+    const base = { cap: LIST_CAP, angles, unavailable: false };
+    if (results.length === 0) return emitOpenings({ ...base, rows: [], stop: "exhausted", merged: 0 });
+
+    // Pull names off pages that are themselves lists: read the two best in full.
+    let pages: { url: string; text: string }[] = [];
+    try {
+      pages = await extractPages([...results].sort((a, b) => b.score - a.score).slice(0, 2).map((r) => r.url));
+    } catch {
+      // The search passages are enough to go on.
+    }
+    const read = await readOpenings({
+      businessType,
+      neighborhood,
+      cap: LIST_CAP,
+      results,
+      pages,
+      timeoutMs: Math.min(30_000, left() - VERDICT_RESERVE_MS),
+    });
+
+    // One row per business: merge by name and keep the fuller row. A row needs its source page.
+    const urls = new Set([...results.map((r) => r.url), ...pages.map((p) => p.url)]);
+    const byName = new Map<string, OpeningRow>();
+    let merged = 0;
+    const filled = (r: OpeningRow) => Number(Boolean(r.date)) + Number(Boolean(r.address));
+    for (const r of read.rows) {
+      const name = r.name.trim();
+      if (!name || !urls.has(r.url)) continue;
+      const row: OpeningRow = {
+        name: name.slice(0, 80),
+        status: r.status,
+        date: r.date?.trim().slice(0, 40) || null,
+        address: r.address?.trim().slice(0, 120) || null,
+        url: r.url,
+      };
+      const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const kept = byName.get(key);
+      if (!kept) byName.set(key, row);
+      else {
+        merged += 1;
+        const [full, other] = filled(row) > filled(kept) ? [row, kept] : [kept, row];
+        byName.set(key, { ...full, date: full.date ?? other.date, address: full.address ?? other.address });
+      }
+    }
+    const rows = [...byName.values()].slice(0, LIST_CAP);
+    const payload: OpeningsPayload = { ...base, rows, stop: byName.size >= LIST_CAP ? "cap" : "exhausted", merged };
+    emitOpenings(payload);
+
+    // A row with an address gets a pin, if the address really is near this spot.
+    let pinned = false;
+    for (const row of rows) {
+      if (!row.address || listClosed || left() < VERDICT_RESERVE_MS + 2500) continue;
+      try {
+        const hit = await forwardGeocode(row.address);
+        if (hit && haversine(lat, lon, hit.lat, hit.lon) <= 3000) {
+          row.lat = hit.lat;
+          row.lon = hit.lon;
+          pinned = true;
+        }
+      } catch {
+        // No pin for this row; it stays in the table.
+      }
+    }
+    if (pinned) emitOpenings({ ...payload, rows: [...rows] });
+  })().catch((err) => {
+    if (isAuthError(err)) authFailed = true;
+    if (!openings) emitOpenings({ rows: [], cap: LIST_CAP, stop: "exhausted", angles: [], merged: 0, unavailable: true });
+  });
+
+  // ---- Step E (tavily-search): local news, and what residents say is missing ----
+  let momentum: MomentumPayload | null = null;
   const momentumTask = (async () => {
-    const [dev, biz] = await Promise.allSettled([
+    const [dev, biz, lacks] = await Promise.allSettled([
       searchNews(`${place} Seattle new development OR apartments OR construction OR light rail`),
       searchNews(`${place} Seattle ${businessType} opening OR closing`),
+      search(`${place} Seattle neighborhood needs OR lacks OR "wish there was" ${businessType}`, {
+        timeRange: "year", // an old complaint may long since have been answered
+        label: "Residents search",
+      }),
     ]);
     const seen = new Set<string>();
     const results = [dev, biz]
       .flatMap((r) => (r.status === "fulfilled" ? r.value : []))
       .filter((r) => (seen.has(r.url) ? false : (seen.add(r.url), true)));
-    if (dev.status === "rejected" && biz.status === "rejected") throw dev.reason;
-    if (results.length === 0) return { score: 50, bullets: [], unavailable: false } satisfies MomentumPayload;
+    const residentResults = lacks.status === "fulfilled" ? lacks.value.results : [];
+    if (dev.status === "rejected" && biz.status === "rejected" && lacks.status === "rejected") throw dev.reason;
+    if (results.length === 0 && residentResults.length === 0)
+      return { score: 50, bullets: [], wants: [], unavailable: false } satisfies MomentumPayload;
 
     const read = await readMomentum({
       businessType,
       neighborhood,
       results,
+      residentResults,
       timeoutMs: Math.min(30_000, left() - VERDICT_RESERVE_MS),
     });
     const urls = new Set(results.map((r) => r.url));
+    const residentUrls = new Set(residentResults.map((r) => r.url));
     const bullets = read.bullets.filter((b) => urls.has(b.url)).slice(0, 4);
     return {
       score: bullets.length === 0 ? 50 : Math.round(clamp(read.momentum)),
       bullets,
-      unavailable: false,
+      // A want is only shown with the page that says it.
+      wants: read.wants.filter((w) => residentUrls.has(w.url)).slice(0, 3).map((w) => ({ claim: w.text, url: w.url })),
+      unavailable: dev.status === "rejected" && biz.status === "rejected",
     } satisfies MomentumPayload;
   })()
     .catch((err): MomentumPayload => {
       if (isAuthError(err)) authFailed = true;
-      return { score: 50, bullets: [], unavailable: true };
+      return { score: 50, bullets: [], wants: [], unavailable: true };
     })
     .then((m) => {
       if (momentum) return;
@@ -249,7 +416,10 @@ export async function runPipeline(
       send("momentum", m);
     });
 
-  await Promise.race([Promise.allSettled([...competitorTasks, momentumTask]), sleep(left() - VERDICT_RESERVE_MS)]);
+  await Promise.race([
+    Promise.allSettled([...competitorTasks, momentumTask, listTask]),
+    sleep(left() - VERDICT_RESERVE_MS),
+  ]);
 
   // Anything still running is out of time: report what we have.
   for (const c of competitors) {
@@ -259,10 +429,13 @@ export async function runPipeline(
     send("competitor_score", s);
   }
   if (!momentum) {
-    momentum = { score: 50, bullets: [], unavailable: true };
+    momentum = { score: 50, bullets: [], wants: [], unavailable: true };
     send("momentum", momentum);
   }
+  if (!openings) emitOpenings({ rows: [], cap: LIST_CAP, stop: "exhausted", angles: [], merged: 0, unavailable: true });
+  listClosed = true;
   const finalMomentum: MomentumPayload = momentum;
+  const finalOpenings = openings as OpeningsPayload | null;
 
   // ---- Step F: verdict ----
   const all = competitors.map((c) => ({ c, s: scores.get(c.id)! }));
@@ -293,11 +466,17 @@ export async function runPipeline(
                     strengths: s.strengths?.map((p) => p.claim),
                     weaknesses: s.weaknesses?.map((p) => p.claim),
                   }
-                : { name: c.name, distance_m: c.distance, data: "none" },
+                : { name: c.name, distance_m: c.distance, data: s.skipped ? "not_profiled" : "none" },
             ),
             more_competitors_not_analysed: Math.max(0, area.totalFound - competitors.length),
             exposure_estimate: { score: exposure.score, within_m: exposure.radius, counts: exposure.counts },
             whats_coming: finalMomentum.bullets.map((b) => ({ text: b.text, effect: b.tag })),
+            similar_businesses_opened_opening_or_closed: (finalOpenings?.rows ?? []).map((r) => ({
+              name: r.name,
+              status: r.status,
+              date: r.date,
+            })),
+            residents_say_missing: (finalMomentum.wants ?? []).map((w) => w.claim),
           },
         }),
         timeoutMs,

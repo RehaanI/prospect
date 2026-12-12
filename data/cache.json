@@ -3186,7 +3186,7 @@
   ]
  },
  "47.6666,-122.3831,coffee shop": {
-  "savedAt": "2026-12-12T19:02:24.229Z",
+  "savedAt": "2026-12-12T20:05:57.326Z",
   "events": [
    {
     "event": "site",
@@ -3207,56 +3207,71 @@
        "name": "Anchored Ship",
        "lat": 47.6667214,
        "lon": -122.3833153,
-       "distance": 22
+       "distance": 22,
+       "street": "5308 Ballard Avenue Northwest"
       },
       {
        "id": "node/2138396731",
        "name": "Sabine",
        "lat": 47.66655,
        "lon": -122.3836103,
-       "distance": 43
+       "distance": 43,
+       "street": "5307 Ballard Avenue Northwest",
+       "website": "https://www.sabineseattle.com/"
       },
       {
        "id": "node/735983893",
        "name": "Valentina's Café",
        "lat": 47.6669699,
        "lon": -122.3827493,
-       "distance": 44
+       "distance": 44,
+       "street": "5405 Leary Avenue Northwest",
+       "website": "https://www.valentinascafe.com"
       },
       {
        "id": "node/2138396795",
        "name": "Biscuit & Bean",
        "lat": 47.6672738,
        "lon": -122.3825173,
-       "distance": 82
+       "distance": 82,
+       "street": "5404 Leary Avenue Northwest",
+       "website": "https://www.thebiscuitandbean.com/"
       },
       {
        "id": "node/2138389809",
        "name": "Homage Coffee",
        "lat": 47.6656029,
        "lon": -122.3819747,
-       "distance": 140
+       "distance": 140,
+       "street": "5000 20th Avenue Northwest",
+       "website": "https://www.homage-coffee.com/"
       },
       {
        "id": "node/4103262365",
        "name": "Yaygit",
        "lat": 47.6669347,
        "lon": -122.3849664,
-       "distance": 147
+       "distance": 147,
+       "street": "5309 22nd Avenue Northwest",
+       "website": "https://yaygit.com"
       },
       {
        "id": "node/2437185436",
        "name": "Miro Tea",
        "lat": 47.6675124,
        "lon": -122.3849363,
-       "distance": 172
+       "distance": 172,
+       "street": "5405 Ballard Avenue Northwest",
+       "website": "https://mirotea.com/"
       },
       {
        "id": "node/2422371794",
        "name": "Caffè Umbria",
        "lat": 47.6675718,
        "lon": -122.3850091,
-       "distance": 180
+       "distance": 180,
+       "street": "5407 Ballard Avenue Northwest",
+       "website": "https://caffeumbria.com/"
       }
      ],
      "radius": 800,
@@ -3288,183 +3303,146 @@
     }
    },
    {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/4103262365",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9462857142857143,
+     "threat": 47,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2437185436",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9177142857142857,
+     "threat": 46,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2422371794",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9085714285714286,
+     "threat": 45,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
     "event": "momentum",
     "data": {
-     "score": 58,
+     "score": 56,
      "bullets": [
       {
-       "text": "Sound Transit released a draft environmental report for the Ballard light rail extension and opened a public comment period; construction would not begin until about 2032, so the effect on foot traffic is years away.",
+       "text": "Sound Transit released the Draft Environmental Impact Statement for the Ballard light rail extension, opening a public comment period through February 9, 2027, with construction funding for Ballard still unsecured.",
        "tag": "neutral",
        "url": "https://www.capitolhillseattle.com/2026/12/with-2042-goals-public-comment-period-opens-for-ballard-link-light-rail-environmental-review"
       },
       {
-       "text": "King County is considering designating Ballard a regional growth center, which would bring more housing and investment to the area, though the light rail funding gap remains.",
+       "text": "Sound Transit's preferred light rail route could displace up to 113 businesses to make room for tracks, which means disruption and possible closures in the area.",
+       "tag": "bad",
+       "url": "https://www.king5.com/article/money/business/ballard-light-rail-extension-could-displace-113-seattle-businesses/281-d27281b9-d8fe-474f-8ee3-6f0d16f66d9b"
+      },
+      {
+       "text": "King County advanced a plan that could make Ballard a regional growth center, which could bring grant funding for infrastructure tied to future growth, though light rail to Ballard remains years away.",
        "tag": "good",
-       "url": "https://www.king5.com/article/money/economy/king-county-could-make-ballard-regional-growth-center-latest-in-seattle-since-2007/281-eead1984-9e17-44d5-8592-426e7146ede4"
+       "url": "https://hoodline.com/2026/12/ballard-could-become-seattle-s-first-new-growth-center-since-2007"
+      }
+     ],
+     "wants": [
+      {
+       "claim": "Residents want more walkable, reliable transit and better road access, since the planned Ballard light rail is years away and traffic and parking are seen as problems.",
+       "url": "https://www.youtube.com/watch?v=0TwLFbjg1hk"
+      },
+      {
+       "claim": "Coffee shops in Ballard are often small and fill up on weekends, so some people want more roomy spaces to sit and work.",
+       "url": "https://www.seattleknow.com/2026/seattle-coffee-shops-to-sit-and-stay"
       }
      ],
      "unavailable": false
     }
    },
    {
-    "event": "competitor_score",
+    "event": "openings",
     "data": {
-     "photo": {
-      "url": "https://images.happycow.net/venues/1024/36/32/hcmp363271_2367038.jpeg",
-      "description": "The Yaygit Ballard coffee shop's storefront is visible, with its name displayed in white lowercase letters on the glass, flanked by open black-framed doors revealing a cozy interior with wooden tables and chairs."
-     },
-     "id": "node/4103262365",
-     "status": "scored",
-     "strength": 86,
-     "proximity": 0.9462857142857143,
-     "threat": 81,
-     "assumed": false,
-     "sentiment": 85,
-     "rating": null,
-     "buzz": "high",
-     "strengths": [
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Ballard Seattle",
+      "coffee shop closed OR closing Ballard Seattle",
+      "Ballard Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Ballard list"
+     ],
+     "unavailable": false,
+     "rows": [
       {
-       "claim": "friendly owner",
-       "url": "https://www.yelp.com/biz/yaygit-seattle"
+       "name": "Starbucks (999 NW Leary Way)",
+       "status": "closed",
+       "date": null,
+       "address": "999 NW Leary Way",
+       "url": "https://www.myballard.com/2026/09/28/starbucks-closes-leary-way-cafe-eight-months-after-opening",
+       "lat": 47.6631982,
+       "lon": -122.3700949
       },
       {
-       "claim": "delicious smoothies and sandwiches",
-       "url": "https://yaygit.menustic.com"
+       "name": "Caffe Ladro (NW Market St cafe)",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.myballard.com/2026/03/03/caffe-ladro-opens-ballard-cafe-on-nw-market-st"
       },
       {
-       "claim": "allergen friendly food",
-       "url": "https://yaygit.menustic.com"
+       "name": "Blue Ridge Coffee House",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://melparsonshomes.com/blog/ballard-in-late-summer-2026-what-actually-changed-on-the-ave"
+      },
+      {
+       "name": "Highland Espresso",
+       "status": "opened",
+       "date": "May 1",
+       "address": "4013 NW Leary Way",
+       "url": "https://theshutesteam.com/blog/ballards-storefronts-changed-owners-this-year-and-mostly-kept-their-jobs",
+       "lat": 47.66377,
+       "lon": -122.3784812
+      },
+      {
+       "name": "Cycle & Coffee",
+       "status": "closed",
+       "date": null,
+       "address": null,
+       "url": "https://www.myballard.com/2026/01/22/business-closures-draw-attention-but-ballard-data-points-to-steady-turnover"
+      },
+      {
+       "name": "Yoka Tea (Ballard second cafe)",
+       "status": "opening",
+       "date": null,
+       "address": null,
+       "url": "https://www.instagram.com/reel/Dc_YjGwhiZj"
+      },
+      {
+       "name": "Barometer Coffee",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.facebook.com/myballard/posts/theres-a-new-coffee-roaster-in-ballard-barometer-coffee-brewed-just-off-the-burk/1581635567341964"
       }
      ],
-     "weaknesses": [
-      {
-       "claim": "pricey",
-       "url": "https://yaygit.menustic.com"
-      },
-      {
-       "claim": "small sitting area",
-       "url": "https://yaygit.menustic.com"
-      }
-     ],
-     "hoursNote": null,
-     "evidence": [
-      {
-       "claim": "friendly owner",
-       "url": "https://www.yelp.com/biz/yaygit-seattle"
-      },
-      {
-       "claim": "delicious smoothies and sandwiches",
-       "url": "https://yaygit.menustic.com"
-      },
-      {
-       "claim": "allergen friendly food",
-       "url": "https://yaygit.menustic.com"
-      },
-      {
-       "claim": "pricey",
-       "url": "https://yaygit.menustic.com"
-      },
-      {
-       "claim": "small sitting area",
-       "url": "https://yaygit.menustic.com"
-      }
-     ],
-     "confidence": "high",
-     "sources": [
-      {
-       "title": "Yaygit: Flavorful Vegan Delights in Ballard, Seattle",
-       "url": "https://yaygit.menustic.com"
-      },
-      {
-       "title": "Yaygit - Seattle, WA - Yelp",
-       "url": "https://www.yelp.com/biz/yaygit-seattle"
-      }
-     ]
-    }
-   },
-   {
-    "event": "competitor_score",
-    "data": {
-     "photo": null,
-     "id": "node/2138389809",
-     "status": "scored",
-     "strength": 81,
-     "proximity": 0.9542857142857143,
-     "threat": 77,
-     "assumed": false,
-     "sentiment": 80,
-     "rating": 4.8,
-     "buzz": "medium",
-     "strengths": [
-      {
-       "claim": "exceptional pour-over coffee",
-       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
-      },
-      {
-       "claim": "distinctive handmade ceramics",
-       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
-      },
-      {
-       "claim": "nut free cafe",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      }
-     ],
-     "weaknesses": [
-      {
-       "claim": "gets surprisingly busy fast",
-       "url": "https://www.yelp.com/biz/homage-coffee-seattle"
-      },
-      {
-       "claim": "seating isn't the most comfortable",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      },
-      {
-       "claim": "line was long on a Sunday during the farmers market",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      }
-     ],
-     "hoursNote": "Closed Mon-Tue; closes 4pm Wed-Fri and 3pm Sat-Sun",
-     "evidence": [
-      {
-       "claim": "exceptional pour-over coffee",
-       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
-      },
-      {
-       "claim": "distinctive handmade ceramics",
-       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
-      },
-      {
-       "claim": "nut free cafe",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      },
-      {
-       "claim": "gets surprisingly busy fast",
-       "url": "https://www.yelp.com/biz/homage-coffee-seattle"
-      },
-      {
-       "claim": "seating isn't the most comfortable",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      },
-      {
-       "claim": "line was long on a Sunday during the farmers market",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      }
-     ],
-     "confidence": "medium",
-     "sources": [
-      {
-       "title": "Homage Coffee, 5000 20th Ave NW, Seattle, WA 98107, US - MapQuest",
-       "url": "https://www.mapquest.com/us/washington/homage-coffee-776446139"
-      },
-      {
-       "title": "Local Coffee Shops & Neighborhood Cafes in Ballard, WA - Great Places to Eat",
-       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
-      },
-      {
-       "title": "HOMAGE COFFEE - Updated December 2026 - 37 Reviews - Yelp",
-       "url": "https://www.yelp.com/biz/homage-coffee-seattle"
-      }
-     ]
+     "stop": "exhausted",
+     "merged": 0
     }
    },
    {
@@ -3476,204 +3454,127 @@
      },
      "id": "node/735983893",
      "status": "scored",
-     "strength": 77,
+     "strength": 82,
      "proximity": 1,
-     "threat": 77,
+     "threat": 82,
      "assumed": false,
-     "sentiment": 80,
-     "rating": 4.3,
-     "buzz": "medium",
+     "sentiment": 75,
+     "rating": 4.5,
+     "buzz": "high",
      "strengths": [
       {
-       "claim": "ethereal interiors",
-       "url": "https://seattlerefined.com/eat-drink/restaurants-bars/valentinas-cafe-ballard-coffee-shop-seattle-asadero-mexico-city-paris-latte-flight-valencia-tulum-pnw"
+       "claim": "creative lattes",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
+      },
+      {
+       "claim": "house-made pastries",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
       }
      ],
      "weaknesses": [
       {
-       "claim": "parking",
-       "url": "https://www.yelp.com/search?find_desc=Coffee+Shop&find_loc=Ballard%2C+Seattle%2C+WA"
+       "claim": "poor service",
+       "url": "https://wanderboat.ai/restaurants/united-states/seattle/valentinas-cafe/30ARuHOWR1qGStujfQTqtA"
       }
      ],
-     "hoursNote": "open daily 7 a.m. to 8:30 p.m.",
+     "hoursNote": null,
      "evidence": [
       {
-       "claim": "staff was friendly",
-       "url": "https://maps.apple.com/place?place-id=IFB3E23B671F1555C"
+       "claim": "creative lattes",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
       },
       {
-       "claim": "The coffee was delicious",
-       "url": "https://maps.apple.com/place?place-id=IFB3E23B671F1555C"
+       "claim": "house-made pastries",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
       },
       {
-       "claim": "striking, ethereal interiors",
-       "url": "https://seattlerefined.com/eat-drink/restaurants-bars/valentinas-cafe-ballard-coffee-shop-seattle-asadero-mexico-city-paris-latte-flight-valencia-tulum-pnw"
-      },
-      {
-       "claim": "The only downside is parking",
-       "url": "https://www.yelp.com/search?find_desc=Coffee+Shop&find_loc=Ballard%2C+Seattle%2C+WA"
-      },
-      {
-       "claim": "the middle was runny",
-       "url": "https://maps.apple.com/place?place-id=IFB3E23B671F1555C"
+       "claim": "poor service",
+       "url": "https://wanderboat.ai/restaurants/united-states/seattle/valentinas-cafe/30ARuHOWR1qGStujfQTqtA"
       }
      ],
      "confidence": "high",
+     "identifiedBy": "5405 Leary Ave NW",
+     "website": "https://www.valentinascafe.com",
      "sources": [
       {
-       "title": "Valentina's Café: The Ballard coffee shop that'll make you do a double-take",
-       "url": "https://seattlerefined.com/eat-drink/restaurants-bars/valentinas-cafe-ballard-coffee-shop-seattle-asadero-mexico-city-paris-latte-flight-valencia-tulum-pnw"
+       "title": "Local Coffee Shops & Neighborhood Cafes in Ballard, WA - Great Places to Eat",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
       },
       {
-       "title": "Coffee Shop Ballard, Seattle, WA - Last Updated December 2026 - Yelp",
-       "url": "https://www.yelp.com/search?find_desc=Coffee+Shop&find_loc=Ballard%2C+Seattle%2C+WA"
-      },
-      {
-       "title": "Valentina’s Cafe in Seattle, WA United States - Apple Maps",
-       "url": "https://maps.apple.com/place?place-id=IFB3E23B671F1555C"
+       "title": "Valentinas Cafe - 5405 Leary Ave NW, Seattle, WA 98107",
+       "url": "https://wanderboat.ai/restaurants/united-states/seattle/valentinas-cafe/30ARuHOWR1qGStujfQTqtA"
       }
      ]
     }
    },
    {
-    "event": "competitor_score",
+    "event": "openings",
     "data": {
-     "photo": {
-      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/d1/9c/73/morsel-and-bean.jpg?w=500&h=-1&s=1",
-      "description": "The Biscuit & Bean cafe in Ballard, Seattle, features a brown exterior with yellow trim, outdoor seating, and a sign indicating it's a casual eatery with a menu that includes beans and possibly biscuits."
-     },
-     "id": "node/2138396795",
-     "status": "scored",
-     "strength": 90,
-     "proximity": 1,
-     "threat": 90,
-     "assumed": false,
-     "sentiment": 88,
-     "rating": 4.7,
-     "buzz": "high",
-     "strengths": [
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Ballard Seattle",
+      "coffee shop closed OR closing Ballard Seattle",
+      "Ballard Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Ballard list"
+     ],
+     "unavailable": false,
+     "rows": [
       {
-       "claim": "fresh biscuits",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
+       "name": "Starbucks (999 NW Leary Way)",
+       "status": "closed",
+       "date": null,
+       "address": "999 NW Leary Way",
+       "url": "https://www.myballard.com/2026/09/28/starbucks-closes-leary-way-cafe-eight-months-after-opening",
+       "lat": 47.6631982,
+       "lon": -122.3700949
       },
       {
-       "claim": "good coffee",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
+       "name": "Caffe Ladro (NW Market St cafe)",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.myballard.com/2026/03/03/caffe-ladro-opens-ballard-cafe-on-nw-market-st"
       },
       {
-       "claim": "friendly staff",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
+       "name": "Blue Ridge Coffee House",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://melparsonshomes.com/blog/ballard-in-late-summer-2026-what-actually-changed-on-the-ave"
+      },
+      {
+       "name": "Highland Espresso",
+       "status": "opened",
+       "date": "May 1",
+       "address": "4013 NW Leary Way",
+       "url": "https://theshutesteam.com/blog/ballards-storefronts-changed-owners-this-year-and-mostly-kept-their-jobs",
+       "lat": 47.66377,
+       "lon": -122.3784812
+      },
+      {
+       "name": "Cycle & Coffee",
+       "status": "closed",
+       "date": null,
+       "address": null,
+       "url": "https://www.myballard.com/2026/01/22/business-closures-draw-attention-but-ballard-data-points-to-steady-turnover"
+      },
+      {
+       "name": "Yoka Tea (Ballard second cafe)",
+       "status": "opening",
+       "date": null,
+       "address": null,
+       "url": "https://www.instagram.com/reel/Dc_YjGwhiZj"
+      },
+      {
+       "name": "Barometer Coffee",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.facebook.com/myballard/posts/theres-a-new-coffee-roaster-in-ballard-barometer-coffee-brewed-just-off-the-burk/1581635567341964"
       }
      ],
-     "weaknesses": [
-      {
-       "claim": "long lines",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
-      },
-      {
-       "claim": "limited seating",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
-      }
-     ],
-     "hoursNote": "Sunday hours listed as 7:00 AM - 3:00 PM",
-     "evidence": [
-      {
-       "claim": "fresh biscuits",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
-      },
-      {
-       "claim": "good coffee",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
-      },
-      {
-       "claim": "friendly staff",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
-      },
-      {
-       "claim": "long lines",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
-      },
-      {
-       "claim": "limited seating",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
-      }
-     ],
-     "confidence": "high",
-     "sources": [
-      {
-       "title": "BISCUIT & BEAN, Seattle - Ballard - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
-      },
-      {
-       "title": "Biscuit And Bean Restaurant in Seattle - American Menu, Reviews, Photos",
-       "url": "https://www.sluurpy.com/en/seattle/restaurant/3739375/biscuit-and-bean"
-      }
-     ]
-    }
-   },
-   {
-    "event": "competitor_score",
-    "data": {
-     "photo": null,
-     "id": "node/2138396731",
-     "status": "scored",
-     "strength": 74,
-     "proximity": 1,
-     "threat": 74,
-     "assumed": false,
-     "sentiment": 72,
-     "rating": 3.7,
-     "buzz": "high",
-     "strengths": [
-      {
-       "claim": "outdoor seating",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "claim": "friendly staff",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      }
-     ],
-     "weaknesses": [
-      {
-       "claim": "busy at the counter",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "claim": "a bit pricey",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      }
-     ],
-     "hoursNote": "Open 8:00 AM to 3:00 PM Sunday and Monday, and until 9-10 PM Tuesday to Saturday",
-     "evidence": [
-      {
-       "claim": "outdoor seating",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "claim": "friendly staff",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "claim": "busy at the counter",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "claim": "a bit pricey",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      }
-     ],
-     "confidence": "high",
-     "sources": [
-      {
-       "title": "SABINE, Seattle - Ballard - Menu, Prices, Restaurant Reviews & Reservations - Tripadvisor",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      },
-      {
-       "title": "SABINE, Seattle - Ballard - Menu, Prices & Restaurant Reviews - Tripadvisor",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
-      }
-     ]
+     "stop": "exhausted",
+     "merged": 0
     }
    },
    {
@@ -3685,57 +3586,67 @@
      },
      "id": "node/2138396730",
      "status": "scored",
-     "strength": 60,
+     "strength": 78,
      "proximity": 1,
-     "threat": 60,
+     "threat": 78,
      "assumed": false,
-     "sentiment": 60,
-     "rating": null,
-     "buzz": "medium",
+     "sentiment": 75,
+     "rating": 4,
+     "buzz": "high",
      "strengths": [
       {
-       "claim": "helpful barista",
+       "claim": "friendly baristas",
        "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
       },
       {
-       "claim": "plenty of space to sit",
-       "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+       "claim": "micro-loft seating",
+       "url": "https://theinfatuation.com/seattle/reviews/anchored-ship-coffee-bar"
       }
      ],
      "weaknesses": [
       {
-       "claim": "watered down milk",
-       "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+       "claim": "crowded on Sunday farmers market",
+       "url": "https://seattleunexplored.com/anchored-ship-coffee-seattle-review"
       },
       {
-       "claim": "extremely small cup",
+       "claim": "tiny 6oz drinks at $5",
        "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
       }
      ],
-     "hoursNote": "closes 3pm Sundays, 5pm Monday to Thursday",
+     "hoursNote": "closes 3pm Sundays",
      "evidence": [
       {
-       "claim": "Nice and helpful barista",
+       "claim": "friendly baristas",
        "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
       },
       {
-       "claim": "plenty of space to sit",
-       "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+       "claim": "micro-loft seating",
+       "url": "https://theinfatuation.com/seattle/reviews/anchored-ship-coffee-bar"
       },
       {
-       "claim": "watered down milk",
-       "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+       "claim": "crowded on Sunday farmers market",
+       "url": "https://seattleunexplored.com/anchored-ship-coffee-seattle-review"
       },
       {
-       "claim": "extremely small cup",
+       "claim": "tiny 6oz drinks at $5",
        "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
       }
      ],
-     "confidence": "medium",
+     "confidence": "high",
+     "identifiedBy": "5308 Ballard Ave NW",
+     "website": null,
      "sources": [
       {
        "title": "ANCHORED SHIP COFFEE BAR - Updated December 2026 - 181 Reviews - 173 Photos - 5308 Ballard Ave NW, Seattle, Washington - Coffee & Tea - Phone Number - Yelp",
        "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+      },
+      {
+       "title": "Anchored Ship Coffee Bar - Review - Ballard - Seattle - The Infatuation",
+       "url": "https://theinfatuation.com/seattle/reviews/anchored-ship-coffee-bar"
+      },
+      {
+       "title": "Anchored Ship Coffee - Seattle Unexplored",
+       "url": "https://seattleunexplored.com/anchored-ship-coffee-seattle-review"
       }
      ]
     }
@@ -3744,82 +3655,68 @@
     "event": "competitor_score",
     "data": {
      "photo": {
-      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/e7/ed/16/miro-tea.jpg?w=500&h=-1&s=1",
-      "description": "Miro Tea in Ballard, Seattle, features a red brick exterior with a bright red sign, white metal chairs, and wooden tables set outside under large windows that reveal warm interior lighting."
+      "url": "https://uploads.visitseattle.org/simpleview/image/upload/f_webp/dpr_auto/q_auto:good/w_720/crm/seattle/Sabine_Terrace_1_BB5B64C5-218F-4F57-960C711CE8E9FA56_7a9ebc89-09d6-4133-8134644efb264613.jpg",
+      "description": "Sabine Ballard is standing in front of a cozy Seattle coffee shop with outdoor seating, green leafy decorations, and a charming atmosphere."
      },
-     "id": "node/2437185436",
+     "id": "node/2138396731",
      "status": "scored",
-     "strength": 80,
-     "proximity": 0.9177142857142857,
-     "threat": 73,
+     "strength": 82,
+     "proximity": 1,
+     "threat": 82,
      "assumed": false,
-     "sentiment": 85,
-     "rating": null,
-     "buzz": "medium",
+     "sentiment": 80,
+     "rating": 4.2,
+     "buzz": "high",
      "strengths": [
       {
-       "claim": "extensive tea selection",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "excellent coffee",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
       },
       {
-       "claim": "friendly staff",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "lovely outdoor seating",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
       },
       {
-       "claim": "cozy ambiance",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "one of the best espresso martinis in town",
+       "url": "https://www.theinfatuation.com/seattle/reviews/sabine-cafe-and-market"
       }
      ],
      "weaknesses": [
       {
-       "claim": "parking challenges",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
-      },
-      {
-       "claim": "more food options wanted",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
-      },
-      {
-       "claim": "no coffee on the menu",
-       "url": "https://www.theinfatuation.com/seattle/reviews/miro-tea"
+       "claim": "good luck getting a table",
+       "url": "https://www.theinfatuation.com/seattle/reviews/sabine-cafe-and-market"
       }
      ],
-     "hoursNote": "Open Mon-Sat 8am-10pm, Sun 8am-8pm",
+     "hoursNote": "closes 3pm Sun-Mon",
      "evidence": [
       {
-       "claim": "extensive tea selection",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "Excellent coffee",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
       },
       {
-       "claim": "friendly staff",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "Delicious breakfast and lovely outdoor seating",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
       },
       {
-       "claim": "cozy ambiance",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "claim": "one of the best espresso martinis in town",
+       "url": "https://www.theinfatuation.com/seattle/reviews/sabine-cafe-and-market"
       },
       {
-       "claim": "parking challenges",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
-      },
-      {
-       "claim": "more food options wanted",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
-      },
-      {
-       "claim": "no coffee on the menu",
-       "url": "https://www.theinfatuation.com/seattle/reviews/miro-tea"
+       "claim": "good luck getting a table",
+       "url": "https://www.theinfatuation.com/seattle/reviews/sabine-cafe-and-market"
       }
      ],
      "confidence": "high",
+     "identifiedBy": "5307 Ballard Ave NW",
+     "website": "https://www.sabineseattle.com/",
      "sources": [
       {
-       "title": "Miro Tea: Cozy Seattle Café in Ballard with Premium Teas & Bites",
-       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/miro-tea-fceaf3"
+       "title": "Sabine Café & Bar - Review - Ballard - Seattle - The Infatuation",
+       "url": "https://www.theinfatuation.com/seattle/reviews/sabine-cafe-and-market"
       },
       {
-       "title": "Miro Tea - Review - Ballard - Seattle - The Infatuation",
-       "url": "https://www.theinfatuation.com/seattle/reviews/miro-tea"
+       "title": "SABINE, Seattle - Ballard - Menu, Prices, Restaurant Reviews & Reservations - Tripadvisor",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d23550544-Reviews-Sabine-Seattle_Washington.html"
       }
      ]
     }
@@ -3828,82 +3725,170 @@
     "event": "competitor_score",
     "data": {
      "photo": {
-      "url": "https://seattleunexplored.com/wp-content/uploads/2019/07/IMG_1164.jpg",
-      "description": "Outside the Caffè Umbria in Ballard, Seattle, patrons enjoy the sunny day at sidewalk tables while a man in a blue shirt sips coffee near a parked white car, all beneath the red brick facade of the historic building."
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/60/5e/f8/caption.jpg?w=800&h=800&s=1",
+      "description": "Homage Coffee in Ballard, Seattle, features a dark blue facade with large windows revealing patrons inside, a wooden door marked “5000,” and lush green plants both inside and out."
      },
-     "id": "node/2422371794",
+     "id": "node/2138389809",
      "status": "scored",
-     "strength": 74,
-     "proximity": 0.9085714285714286,
-     "threat": 67,
+     "strength": 87,
+     "proximity": 0.9542857142857143,
+     "threat": 83,
      "assumed": false,
-     "sentiment": 75,
-     "rating": 4.2,
-     "buzz": "medium",
+     "sentiment": 80,
+     "rating": 4.8,
+     "buzz": "high",
      "strengths": [
+      {
+       "claim": "exceptional pour-over coffee",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
+      },
+      {
+       "claim": "friendly service",
+       "url": "https://foodeist.com/place/homage-coffee-llc"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "seating fills up fast",
+       "url": "https://cremaapp.com/shop/ecc661b4-3a07-4fea-afbb-7238f1590dfb"
+      },
+      {
+       "claim": "Long wait times",
+       "url": "https://foodeist.com/place/homage-coffee-llc"
+      }
+     ],
+     "hoursNote": "closed Mon-Tue",
+     "evidence": [
+      {
+       "claim": "exceptional pour-over coffee",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
+      },
+      {
+       "claim": "Friendly service",
+       "url": "https://foodeist.com/place/homage-coffee-llc"
+      },
+      {
+       "claim": "seating fills up fast",
+       "url": "https://cremaapp.com/shop/ecc661b4-3a07-4fea-afbb-7238f1590dfb"
+      },
+      {
+       "claim": "Long wait times",
+       "url": "https://foodeist.com/place/homage-coffee-llc"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "5000 20th Ave NW",
+     "website": "https://www.homage-coffee.com/",
+     "sources": [
+      {
+       "title": "Local Coffee Shops & Neighborhood Cafes in Ballard, WA - Great Places to Eat",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
+      },
+      {
+       "title": "Homage Coffee — Specialty Coffee in Seattle, WA | Crema",
+       "url": "https://cremaapp.com/shop/ecc661b4-3a07-4fea-afbb-7238f1590dfb"
+      },
+      {
+       "title": "Homage Coffee Llc - Seattle, WA | Menu & Reviews | Foodeist",
+       "url": "https://foodeist.com/place/homage-coffee-llc"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/d1/9c/73/morsel-and-bean.jpg?w=900&h=500&s=1",
+      "description": "The Biscuit & Bean coffee shop in Ballard, Seattle, features a dark gray exterior with yellow trim, multiple doors, and outdoor seating areas, creating an inviting atmosphere for customers to enjoy their beverages and pastries."
+     },
+     "id": "node/2138396795",
+     "status": "scored",
+     "strength": 86,
+     "proximity": 1,
+     "threat": 86,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.7,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "quality biscuits",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/biscuit-bean-2459ed"
+      },
+      {
+       "claim": "friendly and welcoming staff",
+       "url": "https://seattlesecrets.org/best-biscuits-in-seattle"
+      },
       {
        "claim": "good coffee",
-       "url": "https://maps.apple.com/place?place-id=I44423A858755A582"
-      },
-      {
-       "claim": "friendly staff",
-       "url": "https://joe.coffee/locations/wa/seattle/caffe-umbria-5407-ballard-ave-nw-seattle"
-      },
-      {
-       "claim": "outdoor seats",
-       "url": "https://seattleunexplored.com/caffe-umbria-ballard-seattle-review"
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-or15-BIscuit_and_Bean-Seattle_Washington.html"
       }
      ],
      "weaknesses": [
       {
-       "claim": "mediocre service",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d10626341-Reviews-Caffe_Umbria-Seattle_Washington.html"
+       "claim": "limited indoor seating",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/biscuit-bean-2459ed"
       },
       {
-       "claim": "drinks may take awhile",
-       "url": "https://seattleunexplored.com/caffe-umbria-ballard-seattle-review"
+       "claim": "lines are sometimes long",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
+      },
+      {
+       "claim": "asks for tips at checkout",
+       "url": "https://joe.coffee/locations/wa/seattle/biscuit-bean-seattle"
       }
      ],
-     "hoursNote": "Open 7:00AM to 6:00PM every day",
+     "hoursNote": null,
      "evidence": [
       {
-       "claim": "good coffee and a nice atmosphere",
-       "url": "https://maps.apple.com/place?place-id=I44423A858755A582"
+       "claim": "Biscuit & Bean is well-regarded for its quality biscuits",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/biscuit-bean-2459ed"
       },
       {
-       "claim": "very friendly staff",
-       "url": "https://joe.coffee/locations/wa/seattle/caffe-umbria-5407-ballard-ave-nw-seattle"
+       "claim": "Friendly and welcoming staff",
+       "url": "https://seattlesecrets.org/best-biscuits-in-seattle"
       },
       {
-       "claim": "a few outdoor seats",
-       "url": "https://seattleunexplored.com/caffe-umbria-ballard-seattle-review"
+       "claim": "Good coffee and great biscuits.",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-or15-BIscuit_and_Bean-Seattle_Washington.html"
       },
       {
-       "claim": "Good coffee, mediocre service",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d10626341-Reviews-Caffe_Umbria-Seattle_Washington.html"
+       "claim": "the restaurant's current remodeling phase has led to limited indoor seating",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/biscuit-bean-2459ed"
       },
       {
-       "claim": "drinks may take awhile",
-       "url": "https://seattleunexplored.com/caffe-umbria-ballard-seattle-review"
+       "claim": "Lines are sometimes long",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
+      },
+      {
+       "claim": "asks for tips at checkout",
+       "url": "https://joe.coffee/locations/wa/seattle/biscuit-bean-seattle"
       }
      ],
-     "confidence": "high",
+     "confidence": "medium",
+     "identifiedBy": "5404 Leary Ave NW",
+     "website": null,
      "sources": [
       {
-       "title": "CAFFE UMBRIA, Seattle - 5407 Ballard Ave NW, Ballard - Restaurant Reviews & Phone Number - Tripadvisor",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d10626341-Reviews-Caffe_Umbria-Seattle_Washington.html"
+       "title": "BISCUIT & BEAN, Seattle - Ballard - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
       },
       {
-       "title": "Caffè Umbria in Seattle, WA United States - Apple Maps",
-       "url": "https://maps.apple.com/place?place-id=I44423A858755A582"
+       "title": "BISCUIT & BEAN, Seattle - Ballard - Restaurant Reviews, Photos & ...",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-or15-BIscuit_and_Bean-Seattle_Washington.html"
       },
       {
-       "title": "Caffe Umbria - Seattle, WA | joe coffee",
-       "url": "https://joe.coffee/locations/wa/seattle/caffe-umbria-5407-ballard-ave-nw-seattle"
+       "title": "Biscuit & Bean - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/biscuit-bean-seattle"
       },
       {
-       "title": "Caffe Umbria - Ballard - Seattle Unexplored",
-       "url": "https://seattleunexplored.com/caffe-umbria-ballard-seattle-review"
+       "title": "Best Biscuits in Seattle: Complete Guide",
+       "url": "https://seattlesecrets.org/best-biscuits-in-seattle"
+      },
+      {
+       "title": "Biscuit & Bean in Seattle's 98107 - Cozy Breakfast Spot",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/biscuit-bean-2459ed"
       }
      ]
     }
@@ -3911,43 +3896,43 @@
    {
     "event": "verdict",
     "data": {
-     "gap": 35,
+     "gap": 38,
      "gapAssumed": false,
      "gapReasons": [
-      "Eight analysed coffee and tea competitors sit within 180 m, several rated 4.2 to 4.8, plus 22 more nearby that were not analysed.",
-      "Common weaknesses are long lines, small or limited seating, and early closing times at several places.",
-      "Foot traffic is high (exposure 77), so demand exists, but it is already well served."
+      "Five profiled competitors within 150m are well rated (4.0 to 4.8), and 22 more cafes nearby were not analysed.",
+      "Several competitors share the same weaknesses: seating that fills up, long waits and lines, and early Sunday/Monday closings.",
+      "Residents say Ballard coffee shops are small and crowded, which leaves room for a roomier place to sit and work."
      ],
-     "verdict": "This is a busy, crowded block with strong, well-liked coffee shops right next door, so a newcomer would be fighting for every customer. It is only worth pursuing if you can clearly beat them on something they do poorly, such as seating, speed or later hours.",
+     "verdict": "This is a busy, high-traffic block with many strong, well-liked coffee shops right beside it, so a new shop would be entering a crowded field. It is only worth pursuing if you offer something the nearby shops visibly lack, mainly more seating, faster service and longer hours.",
      "moves": [
       {
-       "move": "Offer plenty of comfortable seating and a fast ordering system so people who give up on crowded shops have somewhere to go.",
-       "competitor": "Biscuit & Bean",
-       "weakness": "limited seating"
+       "move": "Lease or lay out the space with plenty of indoor seating and work-friendly tables so people are not turned away at the door.",
+       "competitor": "Sabine",
+       "weakness": "good luck getting a table"
       },
       {
-       "move": "Stay open into the afternoon and evening on Sundays and Mondays, when some nearby shops close early or are closed.",
+       "move": "Staff and set up the counter for fast ordering so lines stay short, and promote that speed to people who give up on waiting nearby.",
        "competitor": "Homage Coffee",
-       "weakness": "Closed Mon-Tue; closes 4pm Wed-Fri and 3pm Sat-Sun"
+       "weakness": "Long wait times"
       },
       {
-       "move": "Make drinks quickly and consistently, and promote short wait times to customers who are tired of slow service.",
-       "competitor": "Caffè Umbria",
-       "weakness": "drinks may take awhile"
+       "move": "Stay open past 3pm on Sundays and Mondays to catch customers when nearby shops have closed for the day.",
+       "competitor": "Sabine",
+       "weakness": "closes 3pm Sun-Mon"
       }
      ],
      "risks": [
-      "Biscuit & Bean (4.7) and Homage Coffee (4.8) are highly rated and already draw crowds, so winning customers away from them will be hard.",
-      "With 8 analysed competitors within 180 m and 22 more nearby, the area is crowded, and the light rail benefit is years away (about 2032) so it will not help soon."
+      "Sound Transit's preferred light rail route could displace up to 113 businesses in the area, which could cause disruption or closures, and construction funding is still unsecured.",
+      "Many cafes opened nearby recently and another (Yoka Tea) is opening, so competition for the same customers keeps growing."
      ],
      "competition": {
-      "score": 25,
-      "sumThreats": 599,
+      "score": 31,
+      "sumThreats": 549,
       "count": 8,
-      "assumedCount": 0
+      "assumedCount": 3
      },
      "location": {
-      "score": 50,
+      "score": 52,
       "label": "Risky",
       "parts": [
        {
@@ -3960,23 +3945,23 @@
        {
         "key": "competition",
         "label": "Competition",
-        "score": 25,
+        "score": 31,
         "weight": 0.3,
-        "points": 7.5
+        "points": 9.3
        },
        {
         "key": "gap",
         "label": "Gap in the market",
-        "score": 35,
+        "score": 38,
         "weight": 0.2,
-        "points": 7
+        "points": 7.6
        },
        {
         "key": "momentum",
         "label": "Momentum",
-        "score": 58,
+        "score": 56,
         "weight": 0.15,
-        "points": 8.7
+        "points": 8.4
        }
       ]
      }
@@ -3986,7 +3971,7 @@
     "event": "done",
     "data": {
      "complete": true,
-     "ms": 29031
+     "ms": 36996
     }
    }
   ]
@@ -12498,6 +12483,2231 @@
     "data": {
      "complete": true,
      "ms": 30255
+    }
+   }
+  ]
+ },
+ "47.6148,-122.3200,coffee shop": {
+  "savedAt": "2026-12-12T20:04:32.474Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.6148,
+     "lon": -122.32,
+     "address": "1521 10th Avenue, Madison Valley, Seattle",
+     "neighborhood": "Madison Valley",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/6341713485",
+       "name": "Little Oddfellows",
+       "lat": 47.6147526,
+       "lon": -122.319957,
+       "distance": 6,
+       "street": "1521 10th Avenue",
+       "website": "https://www.oddfellowscafe.com/little-oddfellows"
+      },
+      {
+       "id": "node/12109460170",
+       "name": "Sunright Tea Studio",
+       "lat": 47.6147996,
+       "lon": -122.321,
+       "distance": 75,
+       "street": "1523 Broadway",
+       "website": "https://www.snrtea.com/"
+      },
+      {
+       "id": "node/2158750791",
+       "name": "Comebuytea",
+       "lat": 47.6142237,
+       "lon": -122.3209901,
+       "distance": 98,
+       "street": "824 East Pike Street",
+       "website": "https://comebuytea-usa.com/"
+      },
+      {
+       "id": "way/206624488",
+       "name": "Caffe Vita",
+       "lat": 47.613867,
+       "lon": -122.3190513,
+       "distance": 126,
+       "street": "1005 East Pike Street",
+       "website": "https://www.caffevita.com/"
+      },
+      {
+       "id": "node/2939936001",
+       "name": "Sweet Caffeine Coffee Co.",
+       "lat": 47.616089,
+       "lon": -122.320619,
+       "distance": 151,
+       "street": "1620 Broadway",
+       "website": "https://www.sweetcaffeine.me/"
+      },
+      {
+       "id": "node/13667836259",
+       "name": "Matcha Magic",
+       "lat": 47.6150103,
+       "lon": -122.3180011,
+       "distance": 152,
+       "street": "1530 11th Avenue",
+       "website": "https://www.itsmatchamagic.com/location/capitol-hill/"
+      },
+      {
+       "id": "node/2158750388",
+       "name": "Drip Tea",
+       "lat": 47.6133604,
+       "lon": -122.3192083,
+       "distance": 171,
+       "street": "1416 10th Avenue",
+       "website": "http://www.dripteaseattle.com"
+      },
+      {
+       "id": "node/2158750503",
+       "name": "Tea Addicts",
+       "lat": 47.614812,
+       "lon": -122.3223378,
+       "distance": 175,
+       "street": "1527 Harvard Avenue",
+       "website": "https://www.teaaddictsboba.com"
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 64
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 93,
+     "parts": {
+      "transit": 25,
+      "daytime": 17.6,
+      "residents": 25,
+      "street": 25
+     },
+     "counts": {
+      "busStops": 20,
+      "railStations": 1,
+      "offices": 10,
+      "officeBuildings": 4,
+      "campusesHospitals": 4,
+      "apartmentBuildings": 82,
+      "shops": 107,
+      "foodPlaces": 94
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/13667836259",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9405714285714286,
+     "threat": 47,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2158750388",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9188571428571428,
+     "threat": 46,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2158750503",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9142857142857143,
+     "threat": 46,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 50,
+     "bullets": [],
+     "wants": [
+      {
+       "claim": "Residents say they want more restaurants, coffee shops and diverse storefront shops in the area.",
+       "url": "https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/23rdAvenueActionPlan/23rdAvenueActionPlanPhase1CommunityComments.pdf"
+      },
+      {
+       "claim": "Residents want more small local shops and retail stores rather than big chains.",
+       "url": "https://www.seattle.gov/documents/Departments/OPCD/OngoingInitiatives/23rdAvenueActionPlan/23rdAvenueActionPlanPhase1CommunityComments.pdf"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": null,
+     "id": "node/2939936001",
+     "status": "scored",
+     "strength": 80,
+     "proximity": 0.9417142857142857,
+     "threat": 75,
+     "assumed": false,
+     "sentiment": 85,
+     "rating": null,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "smooth, full-bodied coffee",
+       "url": "https://www.sweetcaffeine.me"
+      },
+      {
+       "claim": "fruit-forward cup",
+       "url": "https://www.youtube.com/watch?v=ljCRV1aahw4"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "very tiny",
+       "url": "https://pickledokra.net/sweet-caffeine-capitol-hill-seattle-a-review"
+      }
+     ],
+     "hoursNote": "Tuesday–Saturday, 8 AM–2 PM",
+     "evidence": [
+      {
+       "claim": "smooth, full-bodied coffee",
+       "url": "https://www.sweetcaffeine.me"
+      },
+      {
+       "claim": "fruit-forward cup",
+       "url": "https://www.youtube.com/watch?v=ljCRV1aahw4"
+      },
+      {
+       "claim": "very tiny",
+       "url": "https://pickledokra.net/sweet-caffeine-capitol-hill-seattle-a-review"
+      },
+      {
+       "claim": "Tuesday–Saturday · 8 AM–2 PM",
+       "url": "https://www.sweetcaffeine.me"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "1620 Broadway",
+     "website": "https://www.sweetcaffeine.me/",
+     "sources": [
+      {
+       "title": "Sweet Caffeine | Specialty Coffee in Capitol Hill, Seattle",
+       "url": "https://www.sweetcaffeine.me"
+      },
+      {
+       "title": "We Found Seattle’s Hidden Coffee Genius (Sweet Caffeine Review)",
+       "url": "https://www.youtube.com/watch?v=ljCRV1aahw4"
+      },
+      {
+       "title": "Sweet Caffeine, Capitol Hill Seattle, A Review – Pickled Okra",
+       "url": "https://pickledokra.net/sweet-caffeine-capitol-hill-seattle-a-review"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/QSFkqC6GhOeelAv47AzZ5w/348s.jpg",
+      "description": "Outside Sunright Tea Studio in Madison Valley, Seattle, a worker in an orange vest stands near the entrance while a bright yellow Hungry Panda sign advertises “Fragrant Oolong” on the wet sidewalk."
+     },
+     "id": "node/12109460170",
+     "status": "scored",
+     "strength": 66,
+     "proximity": 1,
+     "threat": 66,
+     "assumed": false,
+     "sentiment": 60,
+     "rating": 5,
+     "buzz": "low",
+     "strengths": [
+      {
+       "claim": "Rated 5.0 out of 5 by 24 guests",
+       "url": "https://toast.app/r/sunright-tea-studio-capitol-hills"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "Rated 5.0 out of 5 by 24 guests",
+       "url": "https://toast.app/r/sunright-tea-studio-capitol-hills"
+      }
+     ],
+     "confidence": "medium",
+     "identifiedBy": "1523 Broadway",
+     "website": "https://www.snrtea.com/",
+     "sources": [
+      {
+       "title": "Sunright Tea Studio - Capitol Hills - 1523 Broadway Seattle, WA",
+       "url": "https://toast.app/r/sunright-tea-studio-capitol-hills"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": null,
+     "id": "way/206624488",
+     "status": "scored",
+     "strength": 78,
+     "proximity": 0.9702857142857143,
+     "threat": 76,
+     "assumed": false,
+     "sentiment": 65,
+     "rating": 4.7,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "fast service",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      },
+      {
+       "claim": "good atmosphere",
+       "url": "https://www.tripadvisor.in/ShowUserReviews-g60878-d456447-r689961314-Caffe_Vita-Seattle_Washington.html"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "prices run a little high",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      },
+      {
+       "claim": "can be noisy",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      }
+     ],
+     "hoursNote": "open 7am-7pm daily",
+     "evidence": [
+      {
+       "claim": "Fast service",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      },
+      {
+       "claim": "Good atmosphere",
+       "url": "https://www.tripadvisor.in/ShowUserReviews-g60878-d456447-r689961314-Caffe_Vita-Seattle_Washington.html"
+      },
+      {
+       "claim": "Prices run a little high",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      },
+      {
+       "claim": "It can be noisy",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "1005 E Pike St",
+     "website": "https://www.caffevita.com/",
+     "sources": [
+      {
+       "title": "Caffe Vita review — Capitol Hill, Seattle | Filter Notes",
+       "url": "https://www.filternotes.com/seattle/caffe-vita"
+      },
+      {
+       "title": "Cafe Vita sold out and it's not the same. - Reviews, Photos - Caffe Vita - Tripadvisor",
+       "url": "https://www.tripadvisor.in/ShowUserReviews-g60878-d456447-r689961314-Caffe_Vita-Seattle_Washington.html"
+      }
+     ]
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Madison Valley Seattle",
+      "coffee shop closed OR closing Madison Valley Seattle",
+      "Madison Valley Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Madison Valley list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Taru",
+       "status": "opening",
+       "date": "late fall",
+       "address": "2300 24th Ave E",
+       "url": "https://www.capitolhillseattle.com/2026/10/taru-montlake-coffee-shop-to-become-family-friendly-cafe-with-built-in-playscape"
+      },
+      {
+       "name": "Cafe Du Sol",
+       "status": "opened",
+       "date": null,
+       "address": "2207 E Madison St, Seattle, WA 98122",
+       "url": "https://cafedusol.com/visit",
+       "lat": 47.6181372,
+       "lon": -122.3038632
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Madison Valley Seattle",
+      "coffee shop closed OR closing Madison Valley Seattle",
+      "Madison Valley Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Madison Valley list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Taru",
+       "status": "opening",
+       "date": "late fall",
+       "address": "2300 24th Ave E",
+       "url": "https://www.capitolhillseattle.com/2026/10/taru-montlake-coffee-shop-to-become-family-friendly-cafe-with-built-in-playscape"
+      },
+      {
+       "name": "Cafe Du Sol",
+       "status": "opened",
+       "date": null,
+       "address": "2207 E Madison St, Seattle, WA 98122",
+       "url": "https://cafedusol.com/visit",
+       "lat": 47.6181372,
+       "lon": -122.3038632
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/U8k50oQzxh-UWY3jBTYgYw/348s.jpg",
+      "description": "Inside the Comebuytea Madison Valley Seattle coffee shop, a modern counter lined with golden tea dispensers stands beneath a warm wooden wall, while a cozy seating area with a pink cushioned booth invites patrons to relax."
+     },
+     "id": "node/2158750791",
+     "status": "scored",
+     "strength": 80,
+     "proximity": 1,
+     "threat": 80,
+     "assumed": false,
+     "sentiment": 78,
+     "rating": null,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "fresh tea brewed to order",
+       "url": "https://www.snackpass.co/snack/why-seattle-s-comebuytea-is-changing-how-america-drinks-boba"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "milk tea quality has dropped",
+       "url": "https://www.mapquest.com/us/washington/comebuy-tea-649693156"
+      }
+     ],
+     "hoursNote": "open 12pm to 10pm daily",
+     "evidence": [
+      {
+       "claim": "fresh tea brewed to order",
+       "url": "https://www.snackpass.co/snack/why-seattle-s-comebuytea-is-changing-how-america-drinks-boba"
+      },
+      {
+       "claim": "milk tea quality has dropped",
+       "url": "https://www.mapquest.com/us/washington/comebuy-tea-649693156"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "824 East Pike Street",
+     "website": "https://comebuytea-usa.com/",
+     "sources": [
+      {
+       "title": "Why Seattle’s COMEBUYTEA is Changing How America Drinks Boba - Snack",
+       "url": "https://www.snackpass.co/snack/why-seattle-s-comebuytea-is-changing-how-america-drinks-boba"
+      },
+      {
+       "title": "ComeBuy Tea, 824 E Pike St, Seattle, WA 98122, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/comebuy-tea-649693156"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://intentionalist.com/wp-content/uploads/2018/02/5a737058bd390500010834e4_Little20Oddfellows20-1024x768.jpg",
+      "description": "Inside Little Oddfellows in Madison Valley, Seattle, baristas work behind a long white counter lined with coffee equipment and pastries, beneath exposed ceiling beams and hanging bulbs, while a customer stands nearby and a “BOOK WORM” tote bag rests on the counter near a sign reading “ORDER AT THE COUNTER.”"
+     },
+     "id": "node/6341713485",
+     "status": "scored",
+     "strength": 76,
+     "proximity": 1,
+     "threat": 76,
+     "assumed": false,
+     "sentiment": 72,
+     "rating": 3.9,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "friendly baristas",
+       "url": "https://www.restaurantji.com/wa/seattle/little-oddfellows-"
+      },
+      {
+       "claim": "quiet bookstore vibes",
+       "url": "https://joe.coffee/locations/wa/seattle/little-oddfellows-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "limited seating on weekends",
+       "url": "https://www.restaurantji.com/wa/seattle/little-oddfellows-"
+      },
+      {
+       "claim": "unreliable wifi",
+       "url": "https://joe.coffee/locations/wa/seattle/little-oddfellows-seattle"
+      }
+     ],
+     "hoursNote": "open 9am-9pm daily",
+     "evidence": [
+      {
+       "claim": "friendly baristas",
+       "url": "https://www.restaurantji.com/wa/seattle/little-oddfellows-"
+      },
+      {
+       "claim": "quiet bookstore vibes",
+       "url": "https://joe.coffee/locations/wa/seattle/little-oddfellows-seattle"
+      },
+      {
+       "claim": "limited seating on weekends",
+       "url": "https://www.restaurantji.com/wa/seattle/little-oddfellows-"
+      },
+      {
+       "claim": "unreliable wifi",
+       "url": "https://joe.coffee/locations/wa/seattle/little-oddfellows-seattle"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "1521 10th Ave",
+     "website": null,
+     "sources": [
+      {
+       "title": "Little Oddfellows - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/little-oddfellows-seattle"
+      },
+      {
+       "title": "Little Oddfellows, Seattle - Menu, Reviews (136), Photos (69) - Restaurantji",
+       "url": "https://www.restaurantji.com/wa/seattle/little-oddfellows-"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 52,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Several well-rated coffee and tea competitors sit within 150 m, and Caffe Vita (4.7) and Little Oddfellows are strong.",
+      "Competitors have clear weaknesses: limited weekend seating, unreliable wifi, high prices, noise, and a tiny shop with short hours.",
+      "Residents say they want more coffee shops and small local storefronts, but Taru is opening soon and Cafe Du Sol has recently opened."
+     ],
+     "verdict": "This is a very busy spot with lots of foot traffic and nearby residents, but it already has several coffee and tea shops within a short walk. It is worth pursuing only if you offer something the nearby shops don't, such as more seating, reliable wifi or longer hours.",
+     "moves": [
+      {
+       "move": "Build a layout with plenty of seating and make weekend seating a selling point.",
+       "competitor": "Little Oddfellows",
+       "weakness": "limited seating on weekends"
+      },
+      {
+       "move": "Offer dependable, free wifi and market the shop as a place to work or study.",
+       "competitor": "Little Oddfellows",
+       "weakness": "unreliable wifi"
+      },
+      {
+       "move": "Price drinks a little below Caffe Vita and keep the space calmer with softer acoustics and seating away from the counter.",
+       "competitor": "Caffe Vita",
+       "weakness": "prices run a little high"
+      }
+     ],
+     "risks": [
+      "Many coffee and tea shops are already within 175 m, and Taru is opening soon and Cafe Du Sol has recently opened, so customers may be split further.",
+      "Little Oddfellows is right next door with 9am-9pm hours, and Caffe Vita is rated 4.7, so winning regulars from them will be hard."
+     ],
+     "competition": {
+      "score": 36,
+      "sumThreats": 512,
+      "count": 8,
+      "assumedCount": 3
+     },
+     "location": {
+      "score": 61,
+      "label": "Promising",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 93,
+        "weight": 0.35,
+        "points": 32.6
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 36,
+        "weight": 0.3,
+        "points": 10.8
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 52,
+        "weight": 0.2,
+        "points": 10.4
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 50,
+        "weight": 0.15,
+        "points": 7.5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 37735
+    }
+   }
+  ]
+ },
+ "research:47.6666,-122.3831,coffee shop": {
+  "savedAt": "2026-12-12T20:07:23.842Z",
+  "events": [
+   {
+    "event": "research",
+    "data": {
+     "content": "## Summary\n\n5300 Ballard Avenue NW sits on Seattle's most walkable historic retail strip, with a hotel at the address, a Sunday farmers market at the end of the block, and steady independent-retail foot traffic — but it is also surrounded by at least eight established independent cafés, one of them next door. The two facts that would most affect a first-time owner — the asking rent for this specific unit and any measured foot-traffic or daytime-worker counts — could not be found, and the light rail extension that might eventually add riders is not projected until 2042 at the earliest.\n\n## 1. Competition\n\nThe immediate block is unusually crowded. Anchored Ship Coffee Bar is at 5308 Ballard Ave NW, next door, and has around 181 Yelp reviews; customers praise friendly baristas, a cozy multi-level room, glassware and natural-wine retail, and outdoor seating, while criticism includes a $5 six-ounce lavender chai described as \"watered down milk\" and a February 2026 review reporting that staff would not let customers sit inside during the farmers market rush and that lattes were served lukewarm [9], [3]. Caffè Umbria at 5407 Ballard Ave NW, roughly two doors down, has around 163 Yelp reviews praising its European ambiance, Italian espresso and position at the entrance to the Sunday farmers market; reviewers also note it gets busy and that parking is hard and expensive, and one called the latte merely adequate [10].\n\nValentina's Café at 5405 Leary Ave NW is a design-forward Mexican café whose latte flight is recommended for first visits; its posted hours conflict between sources, with one listing 7 a.m.–8:30 p.m. daily and its own Instagram 7 a.m.–5 p.m. daily [14], [15]. Homage Coffee opened in early 2025 in the former Root Coffee and Plant Store on 20th Avenue NW, keeping the plant-filled interior, adding handmade ceramics and rotating international roasters, with only a few seats and no customer Wi-Fi [5]. Sabine appears on the leasing site plan for 5445 Ballard Ave NW, confirming it in the same block [1]. Biscuit & Bean is ambiguous: one guide says Ballard Coffee Co took over its 15th Ave NW location in July 2022, yet a January 2026 Tripadvisor review describes a cozy visit with excellent biscuits and gravy, and older reviews mention lines out the door [3], [21]. Miro Tea and Yaygit could not be verified at all.\n\n## 2. Demand\n\nThe address itself is the Ballard Inn, a hotel built in 1902 and still operating at 5300 Ballard Avenue NW, so there are out-of-town guests literally at the door [16]. The block has a weekly rhythm: Caffè Umbria is described as sitting at the entrance to the Sunday Ballard farmers market [10], and an Anchored Ship reviewer describes arriving early on a Sunday before the market opened [9]. Ballard's Walk Score was 83 in 2026, with Ballard Avenue and Market Street forming the core of a walkable circuit of destination dining, independent boutiques, breweries and design-minded storefronts [20]. The corridor is well tenanted — 5307 and 5313 Ballard Avenue NW is a 10,889-square-foot fully leased retail property [7] — and Ballard Space markets historic buildings at 5306 Ballard Ave NW as retail and office space [8]. No foot-traffic counts, daytime worker population figures, household income data, or residents' own statements about what is missing in Ballard were found.\n\n## 3. What is changing\n\nSip and Ship, a Ballard business combining espresso with mailing and notary services, announced it would close its Ballard location after 21 years because its building was scheduled for redevelopment and it could not secure a suitable replacement space nearby; its Greenwood location stayed open [4]. On the opening side, Homage launched in early 2025 [5]. New housing nearby includes 23 apartments at 5621 22nd Ave NW, applied for in June 2025 and under construction since October 2026 [6]. On transit, Sound Transit and the FTA published a new Draft Environmental Impact Statement for the Ballard Link Extension on December 11, 2026, with public comment open until February 9, 2027 [11]; the agency says service to Market Street could begin by 2042 only if the project's funding gap is closed by 2033 [12]. Street works are mostly completed or short-term: the 15th Ave NW and Ballard Bridge paving project finished in November 2025 with repaving, seismic strengthening of the Leary Way Bridge, new sidewalks, crosswalks and a landscaped median between NW 50th and NW 54th [17], and a new traffic signal, median and bus markings were added for RapidRide and pedestrian crossings [19]. Separately, 13 speed cushions were installed on 8th Avenue NW between NW 46th and NW 70th, with construction expected to wrap up in autumn 2026 [18]. No confirmed 2026 office or hotel pipeline on this block was found.\n\n## 4. Costs\n\nThere is no published asking rent or listing for 5300 Ballard Avenue NW itself. The closest comparable is 5445 Ballard Ave NW, on the same block: $14 per square foot NNN for 2,868 square feet, a basement-level unit with direct street-level access that previously housed boutique operator Ballyhoo for over seven years [1]. Other small-format Ballard listings as of December 12, 2026 include $34.77 per square foot for 1,001 square feet and $26.00 per square foot for 1,745 square feet at 5512 17th Avenue NW, and $32.00 per square foot for 150 square feet and $29.90 per square foot for 1,223 square feet at 2215 NW Market Street [2]. Citywide retail vacancy was 4.0% in Q1 2026, with small-box properties performing well while large boxes face longer backfill timelines [13]; no Ballard Avenue-specific vacancy figure was found.\n\n## 5. Main risks\n\nThe dominant risk is saturation: at least eight independent cafés operate within a short walk, one immediately next door and one two doors down, several with large, positive review bases and distinct identities — Italian espresso, Mexican aesthetics, specialty light roasts, biscuit-led breakfast [9], [10], [14], [5], [1]. Review evidence also shows price sensitivity and service expectations at this spend level, including a complaint about $5 for a six-ounce drink and about being turned away from seating during market hours [9]. Cost is the second risk: with no rent published for this address, a first-time owner cannot underwrite the unit against the $14 to $35 per square foot range visible nearby, and the cheap end of that range is a basement space [1], [2]. Third is lease security — a 21-year Ballard institution lost its building to redevelopment and could not find replacement space in the neighbourhood [4]. Fourth, the traffic upside from light rail is distant and conditional, with 2042 service contingent on closing a funding gap by 2033 [12]. Finally, there is no measured evidence on foot traffic, hotel guest volumes, or daytime worker population to size expected volume, and street works on 8th Avenue NW were still finishing in autumn 2026 [18].\n\n## Evidence Gaps\n\nNo saved facts verified Miro Tea or Yaygit (addresses, reviews, or whether they are coffee-led). No foot-traffic counts, daytime worker population, resident household income or age data, or residents' own statements about what is missing in Ballard were found. No published asking rent or listing exists for 5300 Ballard Avenue NW, and no Ballard Avenue-specific retail vacancy figure was available. Biscuit & Bean's current trading status is contradictory across sources. No confirmed 2026 office or hotel pipeline on the block, and no lease terms, build-out costs, or permitting requirements for a café conversion at this address were found.\n\n## Sources\n\n[1] https://www.paragonrea.com/wp-content/uploads/2026/06/5443-Ballard-Ave-JMB.pdf\n[2] https://www.ewingandclark.com/listing-report/Ballard-Commercial/1600228\n[3] https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle\n[4] https://www.headcountcoffee.com/blogs/coffee-news/inside-seattle-s-modern-coffee-crisis-why-even-the-coffee-capital-is-struggling\n[5] https://fltrmagazine.com/2026/11/06/best-specialty-coffee-shops-seattle\n[6] https://map.aidanthornsberry.com/neighborhoods/ballard\n[7] https://www.crexi.com/properties/2466582/washington-5307-5313-ballard-avenue-nw\n[8] https://www.zoominfo.com/c/ballard-space-llc/472636132\n[9] https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle\n[10] https://www.mapquest.com/us/washington/caffe-umbria-358441121\n[11] https://www.soundtransit.org/system-expansion/ballard-link-extension\n[12] https://council.seattle.gov/2026/07/31/sound-transit-announces-timeline-for-building-light-rail-to-ballard\n[13] https://tenantbase.com/seattle/q1-2026\n[14] https://seattlerefined.com/eat-drink/restaurants-bars/valentinas-cafe-ballard-coffee-shop-seattle-asadero-mexico-city-paris-latte-flight-valencia-tulum-pnw\n[15] https://www.instagram.com/valentinascafeballard?hl=en\n[16] https://ballardinnseattle.com\n[17] https://www.myballard.com/2025/11/06/15th-ave-w-nw-ballard-bridge-paving-and-safety-project-now-complete\n[18] https://hoodline.com/2026/09/ballard-s-8th-avenue-nw-gets-13-speed-cushions\n[19] https://www.theurbanist.org/community-push-wins-bigger-safety-upgrades-with-major-ballard-repaving\n[20] https://www.youtube.com/watch?v=FMGw7Ms2gMU\n[21] https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html",
+     "sources": [
+      {
+       "title": "Ballard Space",
+       "url": "https://www.zoominfo.com/c/ballard-space-llc/472636132"
+      },
+      {
+       "title": "Seattle, WA Portfolio For Sale | Crexi.com",
+       "url": "https://www.crexi.com/properties/2466582/washington-5307-5313-ballard-avenue-nw"
+      },
+      {
+       "title": "Local Coffee Shops & Neighborhood Cafes in Ballard, WA - Great Places to Eat",
+       "url": "https://www.waymarkseattle.com/blog/great-local-places-for-coffee-in-ballard-seattle"
+      },
+      {
+       "title": "10 best specialty coffee shops in Seattle (2026)",
+       "url": "https://fltrmagazine.com/2026/11/06/best-specialty-coffee-shops-seattle"
+      },
+      {
+       "title": "Seattle's Coffee Crisis: Why Cafés Are Closing in 2026 – Headcount Coffee",
+       "url": "https://www.headcountcoffee.com/blogs/coffee-news/inside-seattle-s-modern-coffee-crisis-why-even-the-coffee-capital-is-struggling"
+      },
+      {
+       "title": "Ballard Commercial: Listing Report - Ewing & Clark Inc.",
+       "url": "https://www.ewingandclark.com/listing-report/Ballard-Commercial/1600228"
+      },
+      {
+       "title": "FOR LEASE | BALLARD AVE RETAIL / OFFICE",
+       "url": "https://www.paragonrea.com/wp-content/uploads/2026/06/5443-Ballard-Ave-JMB.pdf"
+      },
+      {
+       "title": "Ballard, Seattle - New Housing Construction",
+       "url": "https://map.aidanthornsberry.com/neighborhoods/ballard"
+      },
+      {
+       "title": "Valentina’s Cafe (@valentinascafeballard)",
+       "url": "https://www.instagram.com/valentinascafeballard?hl=en"
+      },
+      {
+       "title": "Valentina's Café: The Ballard coffee shop that'll make you do a double-take",
+       "url": "https://seattlerefined.com/eat-drink/restaurants-bars/valentinas-cafe-ballard-coffee-shop-seattle-asadero-mexico-city-paris-latte-flight-valencia-tulum-pnw"
+      },
+      {
+       "title": "Caffe Umbria",
+       "url": "https://www.mapquest.com/us/washington/caffe-umbria-358441121"
+      },
+      {
+       "title": "ANCHORED SHIP COFFEE BAR - Updated December 2026 - 181 Reviews - 173 Photos - 5308 Ballard Ave NW, Seattle, Washington - Coffee & Tea - Phone Number - Yelp",
+       "url": "https://www.yelp.com/biz/anchored-ship-coffee-bar-seattle"
+      },
+      {
+       "title": "Ballard Link Extension | Project map and summary | Sound Transit",
+       "url": "https://www.soundtransit.org/system-expansion/ballard-link-extension"
+      },
+      {
+       "title": "Sound Transit announces timeline for building light rail to Ballard - Seattle City Council Blog",
+       "url": "https://council.seattle.gov/2026/07/31/sound-transit-announces-timeline-for-building-light-rail-to-ballard"
+      },
+      {
+       "title": "Find Your Space | Seattle, WA Commercial Office Space for Rent | TenantBase",
+       "url": "https://tenantbase.com/seattle/q1-2026"
+      },
+      {
+       "title": "Where Seattle's New Restaurants and Boutiques Open: Capitol Hill, Ballard, Columbia City (2026)",
+       "url": "https://www.youtube.com/watch?v=FMGw7Ms2gMU"
+      },
+      {
+       "title": "Ballard 8th Avenue NW Traffic Safety Project Explained",
+       "url": "https://hoodline.com/2026/09/ballard-s-8th-avenue-nw-gets-13-speed-cushions"
+      },
+      {
+       "title": "Community Push Wins Bigger Safety Upgrades with Major Ballard Repaving » The Urbanist",
+       "url": "https://www.theurbanist.org/community-push-wins-bigger-safety-upgrades-with-major-ballard-repaving"
+      },
+      {
+       "title": "SDOT completes 15th Ave NW, Ballard Bridge paving project",
+       "url": "https://www.myballard.com/2025/11/06/15th-ave-w-nw-ballard-bridge-paving-and-safety-project-now-complete"
+      },
+      {
+       "title": "Ballard Inn | Historic Style & Modern Amenities | Seattle, WA",
+       "url": "https://ballardinnseattle.com"
+      },
+      {
+       "title": "BISCUIT & BEAN, Seattle - Ballard - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d8463154-Reviews-Biscuit_Bean-Seattle_Washington.html"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "47.6354,-122.3616,coffee shop": {
+  "savedAt": "2026-12-12T20:11:05.917Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.63535865388673,
+     "lon": -122.36163087219371,
+     "address": "1815 3rd Avenue West, Queen Anne, Seattle",
+     "neighborhood": "Queen Anne",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "way/189443284",
+       "name": "Queen Anne Coffee Co.",
+       "lat": 47.6352114,
+       "lon": -122.3573363,
+       "distance": 322,
+       "street": "1811 Queen Anne Avenue North",
+       "website": "https://queenannecoffeeco.com/"
+      },
+      {
+       "id": "node/1970840826",
+       "name": "Caffe Vita",
+       "lat": 47.6324599,
+       "lon": -122.360822,
+       "distance": 328,
+       "street": "224 West Galer Street",
+       "website": "https://www.caffevita.com/"
+      },
+      {
+       "id": "node/10794143073",
+       "name": "Skybowl Cafe",
+       "lat": 47.6346013,
+       "lon": -122.3571813,
+       "distance": 344,
+       "street": "1635 Queen Anne Avenue North",
+       "website": "https://skybowlcafe.com"
+      },
+      {
+       "id": "node/1970840830",
+       "name": "Mon Chou",
+       "lat": 47.6322072,
+       "lon": -122.361613,
+       "distance": 350,
+       "street": "325 West Galer Street"
+      },
+      {
+       "id": "node/12421846487",
+       "name": "Starbucks",
+       "lat": 47.6376725,
+       "lon": -122.3566846,
+       "distance": 451
+      },
+      {
+       "id": "node/1774202185",
+       "name": "Starbucks",
+       "lat": 47.6382428,
+       "lon": -122.3570985,
+       "distance": 467,
+       "street": "2135 Queen Anne Avenue North",
+       "website": "https://www.starbucks.com/store-locator/store/11677/upper-queen-anne-2135-queen-anne-ave-n-seattle-wa-981092310-us"
+      },
+      {
+       "id": "node/2349971983",
+       "name": "Café Hagen",
+       "lat": 47.6382407,
+       "lon": -122.356749,
+       "distance": 486,
+       "street": "2128 Queen Anne Avenue North",
+       "website": "https://www.cafehagen.com/"
+      },
+      {
+       "id": "node/14363386901",
+       "name": "Emme",
+       "lat": 47.6321887,
+       "lon": -122.3569897,
+       "distance": 495,
+       "street": "1417 Queen Anne Avenue North"
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 11
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 39,
+     "parts": {
+      "transit": 21,
+      "daytime": 7.2,
+      "residents": 3.5,
+      "street": 7.6
+     },
+     "counts": {
+      "busStops": 14,
+      "railStations": 0,
+      "offices": 3,
+      "officeBuildings": 0,
+      "campusesHospitals": 2,
+      "apartmentBuildings": 5,
+      "shops": 31,
+      "foodPlaces": 7
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/1774202185",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.5805714285714285,
+     "threat": 29,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2349971983",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.5588571428571428,
+     "threat": 28,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/14363386901",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.5485714285714286,
+     "threat": 27,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 56,
+     "bullets": [
+      {
+       "text": "Joe & The Juice is taking over the former Big Max Burger space in Queen Anne, bringing another coffee and juice option to the area.",
+       "tag": "bad",
+       "url": "https://mynorthwest.com/lifestyle/big-max-burger-queen-anne/4310922"
+      },
+      {
+       "text": "New counter-service concepts, bakeries and coffee shops are opening near Seattle Center in Lower Queen Anne, adding competition for a coffee shop.",
+       "tag": "bad",
+       "url": "https://www.queenannechamber.org/queen-annes-new-restaurants-cluster-near-seattle-center-while-upper-ave-holds-its-dining-identity"
+      },
+      {
+       "text": "Seattle Center Monorail Station renovation runs from September 2026 through late 2027 with service kept running, though construction may affect the surrounding area.",
+       "tag": "neutral",
+       "url": "https://www.queenannechamber.org/seattle-center-monorail-station-renovation-begins-major-accessibility-and-safety-upgrades-through-late-2027"
+      },
+      {
+       "text": "Construction on the Altaire affordable housing project at 118 W Mercer Street has started, with move-ins expected from November 2027, adding nearby residents.",
+       "tag": "good",
+       "url": "https://nul.org/news/urban-league-srm-break-ground-queen-anne-housing-development"
+      }
+     ],
+     "wants": [
+      {
+       "claim": "Corners on Queen Anne Avenue sat empty for long stretches, and residents want more filled storefronts with places to stop.",
+       "url": "https://teamupseattle.com/blog/queen-anne-aves-halloween-walk-passes-corners-that-were-empty-last-year"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/12421846487",
+     "status": "no_data",
+     "reason": "Could not tell this business apart from others with the same name",
+     "strength": null,
+     "proximity": 0.5988571428571429,
+     "threat": 30,
+     "assumed": true
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Queen Anne Seattle",
+      "coffee shop closed OR closing Queen Anne Seattle",
+      "Queen Anne Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Queen Anne list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Emme",
+       "status": "opened",
+       "date": "Grand opening 19 September 2026",
+       "address": "1417 Queen Anne Ave N, Seattle, WA 98109",
+       "url": "https://www.tiktok.com/@coffeewithjoyce/video/7693758016264457502",
+       "lat": 47.6320054,
+       "lon": -122.3568219
+      },
+      {
+       "name": "Orange Goose Coffee",
+       "status": "opened",
+       "date": "Soft opening since early April 2026",
+       "address": "2 W Roy St, Seattle, WA 98119",
+       "url": "https://www.theinfatuation.com/seattle/reviews/orange-goose-coffee",
+       "lat": 47.625796,
+       "lon": -122.356887
+      },
+      {
+       "name": "Joe & The Juice",
+       "status": "opening",
+       "date": null,
+       "address": null,
+       "url": "https://mynorthwest.com/lifestyle/big-max-burger-queen-anne/4310922"
+      },
+      {
+       "name": "Pressed Juicery",
+       "status": "closed",
+       "date": "July 2026",
+       "address": null,
+       "url": "https://www.kiro7.com/news/local/pressed-juicery-closes-its-only-seattle-location-leaving-just-1-store-washington/PVSKKE4FJFFCBP2K22X4NHLLMU?outputType=amp"
+      },
+      {
+       "name": "Queen Anne Coffee Co.",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.queenannechamber.org/queen-annes-new-restaurants-cluster-near-seattle-center-while-upper-ave-holds-its-dining-identity"
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Queen Anne Seattle",
+      "coffee shop closed OR closing Queen Anne Seattle",
+      "Queen Anne Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Queen Anne list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Emme",
+       "status": "opened",
+       "date": "Grand opening 19 September 2026",
+       "address": "1417 Queen Anne Ave N, Seattle, WA 98109",
+       "url": "https://www.tiktok.com/@coffeewithjoyce/video/7693758016264457502",
+       "lat": 47.6320054,
+       "lon": -122.3568219
+      },
+      {
+       "name": "Orange Goose Coffee",
+       "status": "opened",
+       "date": "Soft opening since early April 2026",
+       "address": "2 W Roy St, Seattle, WA 98119",
+       "url": "https://www.theinfatuation.com/seattle/reviews/orange-goose-coffee",
+       "lat": 47.625796,
+       "lon": -122.356887
+      },
+      {
+       "name": "Joe & The Juice",
+       "status": "opening",
+       "date": null,
+       "address": null,
+       "url": "https://mynorthwest.com/lifestyle/big-max-burger-queen-anne/4310922"
+      },
+      {
+       "name": "Pressed Juicery",
+       "status": "closed",
+       "date": "July 2026",
+       "address": null,
+       "url": "https://www.kiro7.com/news/local/pressed-juicery-closes-its-only-seattle-location-leaving-just-1-store-washington/PVSKKE4FJFFCBP2K22X4NHLLMU?outputType=amp"
+      },
+      {
+       "name": "Queen Anne Coffee Co.",
+       "status": "opened",
+       "date": null,
+       "address": null,
+       "url": "https://www.queenannechamber.org/queen-annes-new-restaurants-cluster-near-seattle-center-while-upper-ave-holds-its-dining-identity"
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://pub-ba1a74be17d7442a9f2541946eb9510e.r2.dev/shops/fe9d2aae-2936-48b3-b50f-d87a96ca61ec/0.jpg",
+      "description": "Queen Anne Coffee Co. in Seattle features a bright storefront with red umbrellas shading yellow chairs, alongside a neighboring Queen Anne Book Company, all under string lights and surrounded by lush greenery."
+     },
+     "id": "way/189443284",
+     "status": "scored",
+     "strength": 80,
+     "proximity": 0.7462857142857142,
+     "threat": 60,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": 4.6,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "killer cinnamon rolls",
+       "url": "https://www.corner.inc/place/pqZKQAiyKaP1"
+      },
+      {
+       "claim": "coffee is always excellent",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "breakfast sandwich is just OK",
+       "url": "https://theinfatuation.com/seattle/reviews/queen-anne-coffee-co"
+      }
+     ],
+     "hoursNote": "closes 5pm daily",
+     "evidence": [
+      {
+       "claim": "killer cinnamon rolls",
+       "url": "https://www.corner.inc/place/pqZKQAiyKaP1"
+      },
+      {
+       "claim": "coffee is always excellent",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "claim": "breakfast sandwich is just OK",
+       "url": "https://theinfatuation.com/seattle/reviews/queen-anne-coffee-co"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "1811 Queen Anne Avenue North",
+     "website": "https://queenannecoffeeco.com/",
+     "sources": [
+      {
+       "title": "Queen Anne Coffee Co. - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "title": "Queen Anne Coffee Co. - 1811 Queen Anne Avenue North, Seattle | Corner",
+       "url": "https://www.corner.inc/place/pqZKQAiyKaP1"
+      },
+      {
+       "title": "At Queen Anne Coffee Co., the famed breakfast sandwich is just OK - Review - Seattle - The Infatuation",
+       "url": "https://theinfatuation.com/seattle/reviews/queen-anne-coffee-co"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/5XR6VyjI_8KvcdpdfPu1wA/348s.jpg",
+      "description": "Mon Chou, a Queen Anne Seattle establishment, features a brick facade with large windows displaying its name, accompanied by mint-green outdoor seating and a warmly lit interior visible through the glass."
+     },
+     "id": "node/1970840830",
+     "status": "scored",
+     "strength": 78,
+     "proximity": 0.7142857142857143,
+     "threat": 56,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.4,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "pastries are amazing",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/mon-chou-seattle-wa--0"
+      },
+      {
+       "claim": "hand-laminated pastries",
+       "url": "https://www.mapquest.com/us/washington/mon-chou-793936089"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "not a dedicated gluten-free facility",
+       "url": "https://www.findmeglutenfree.com/biz/mon-chou/6407847551565824"
+      }
+     ],
+     "hoursNote": "closed Mon-Tue",
+     "evidence": [
+      {
+       "claim": "pastries are amazing",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/mon-chou-seattle-wa--0"
+      },
+      {
+       "claim": "hand-laminated pastries",
+       "url": "https://www.mapquest.com/us/washington/mon-chou-793936089"
+      },
+      {
+       "claim": "not a dedicated gluten-free facility",
+       "url": "https://www.findmeglutenfree.com/biz/mon-chou/6407847551565824"
+      }
+     ],
+     "confidence": "medium",
+     "identifiedBy": "325 W Galer St",
+     "website": null,
+     "sources": [
+      {
+       "title": "Mon Chou, Seattle | Roadtrippers",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/mon-chou-seattle-wa--0"
+      },
+      {
+       "title": "Mon Chou, 325 W Galer St, Seattle, WA 98119, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/mon-chou-793936089"
+      },
+      {
+       "title": "Mon Chou - Gluten-Free Friendly Coffee Shop in Seattle",
+       "url": "https://www.findmeglutenfree.com/biz/mon-chou/6407847551565824"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://nsmwgokjjnpwwvearwxf.supabase.co/storage/v1/object/public/venue-photos/seattle/9807.jpg",
+      "description": "Inside Skybowl Cafe in Seattle, patrons sit at tables beneath woven pendant lights, chatting and sipping drinks near large windows that look out onto the street, while staff move about near the counter adorned with potted plants."
+     },
+     "id": "node/10794143073",
+     "status": "scored",
+     "strength": 75,
+     "proximity": 0.7211428571428571,
+     "threat": 54,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": 4.7,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "generous portion sizes",
+       "url": "https://skybowl-cafe-1.wheree.com"
+      },
+      {
+       "claim": "cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "fruits were frozen",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closed Mondays",
+     "evidence": [
+      {
+       "claim": "generous portion sizes",
+       "url": "https://skybowl-cafe-1.wheree.com"
+      },
+      {
+       "claim": "cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "fruits were frozen",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "1635 Queen Anne Ave N",
+     "website": "https://skybowlcafe.com",
+     "sources": [
+      {
+       "title": "SKYBOWL CAFE - Reviews, Photos & Phone Number - Updated July 2026 - Breakfast & Brunch Restaurant in Belltown Suburb, King County - Wheree",
+       "url": "https://skybowl-cafe-1.wheree.com"
+      },
+      {
+       "title": "Skybowl Cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": null,
+     "id": "node/1970840826",
+     "status": "scored",
+     "strength": 72,
+     "proximity": 0.7394285714285714,
+     "threat": 53,
+     "assumed": false,
+     "sentiment": 78,
+     "rating": 3.8,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "baristas know their regulars",
+       "url": "https://www.corner.inc/place/pnd86UzKVtjv"
+      },
+      {
+       "claim": "cozy and inviting space",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      },
+      {
+       "claim": "excellent coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "not huge on seating",
+       "url": "https://www.corner.inc/place/pnd86UzKVtjv"
+      },
+      {
+       "claim": "rude attitude from staff on one visit",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      }
+     ],
+     "hoursNote": "open 6am to 6pm daily",
+     "evidence": [
+      {
+       "claim": "baristas know their regulars",
+       "url": "https://www.corner.inc/place/pnd86UzKVtjv"
+      },
+      {
+       "claim": "cozy and inviting space",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      },
+      {
+       "claim": "excellent coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      },
+      {
+       "claim": "not huge on seating",
+       "url": "https://www.corner.inc/place/pnd86UzKVtjv"
+      },
+      {
+       "claim": "rude attitude from staff on one visit",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      }
+     ],
+     "confidence": "medium",
+     "identifiedBy": "224 W Galer St",
+     "website": "https://www.caffevita.com/",
+     "sources": [
+      {
+       "title": "Caffe Vita - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/caffe-vita-224-w-galer-st-seattle"
+      },
+      {
+       "title": "Caffe Vita - 224 W Galer St, Seattle | Corner",
+       "url": "https://www.corner.inc/place/pnd86UzKVtjv"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 38,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Four profiled competitors are well rated (3.8 to 4.7) and sit within about 350 m, so the main coffee demand is already served.",
+      "Competitors close early or on set days: Queen Anne Coffee Co. at 5pm, Caffe Vita at 6pm, Skybowl closed Mondays, Mon Chou closed Mon-Tue.",
+      "New coffee and juice openings (Emme, Orange Goose Coffee, Joe & The Juice) are adding competition, and foot traffic is only moderate (39)."
+     ],
+     "verdict": "This is a crowded coffee block with well-liked shops a short walk away, and more openings are on the way. It is only worth pursuing if you can offer something the nearby shops don't, such as longer hours, more seating or a better food menu.",
+     "moves": [
+      {
+       "move": "Stay open later than 5pm every day to catch evening customers when the best-rated nearby shop has closed.",
+       "competitor": "Queen Anne Coffee Co.",
+       "weakness": "closes 5pm daily"
+      },
+      {
+       "move": "Make seating a selling point with a roomy, comfortable space where people can sit and stay.",
+       "competitor": "Caffe Vita",
+       "weakness": "not huge on seating"
+      },
+      {
+       "move": "Open every Monday and Tuesday with solid coffee and pastries to serve customers when these shops are shut.",
+       "competitor": "Mon Chou",
+       "weakness": "closed Mon-Tue"
+      }
+     ],
+     "risks": [
+      "Joe & The Juice, Emme, Orange Goose Coffee and other new coffee openings nearby will split the customers you are trying to win.",
+      "Foot traffic at the spot is modest (score 39), so you would depend on being a destination rather than catching passers-by."
+     ],
+     "competition": {
+      "score": 58,
+      "sumThreats": 337,
+      "count": 8,
+      "assumedCount": 4
+     },
+     "location": {
+      "score": 47,
+      "label": "Risky",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 39,
+        "weight": 0.35,
+        "points": 13.7
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 58,
+        "weight": 0.3,
+        "points": 17.4
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 38,
+        "weight": 0.2,
+        "points": 7.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 56,
+        "weight": 0.15,
+        "points": 8.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 30265
+    }
+   }
+  ]
+ },
+ "47.6167,-122.3468,coffee shop": {
+  "savedAt": "2026-12-12T20:11:59.642Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.6167039237126,
+     "lon": -122.34683505495069,
+     "address": "2515 4th Avenue, Belltown, Seattle",
+     "neighborhood": "Belltown",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/2327652050",
+       "name": "La Parisienne",
+       "lat": 47.6167902,
+       "lon": -122.3466978,
+       "distance": 14,
+       "street": "2507 4th Avenue",
+       "website": "https://www.laparisienneseattle.com/"
+      },
+      {
+       "id": "node/1630958085",
+       "name": "Uptown Espresso",
+       "lat": 47.6169346,
+       "lon": -122.3462858,
+       "distance": 49,
+       "street": "2504 4th Avenue",
+       "website": "https://www.uptownespresso.com/"
+      },
+      {
+       "id": "node/2327652073",
+       "name": "Artisan Cafe",
+       "lat": 47.6177081,
+       "lon": -122.3462629,
+       "distance": 120,
+       "street": "2523 5th Avenue",
+       "website": "http://www.artisancafeonvine.com/"
+      },
+      {
+       "id": "node/2327596943",
+       "name": "Tilikum Place Cafe",
+       "lat": 47.6179341,
+       "lon": -122.3475939,
+       "distance": 148,
+       "street": "407 Cedar Street",
+       "website": "https://www.tilikumplacecafe.com/"
+      },
+      {
+       "id": "node/2327652047",
+       "name": "Pluto Organic Cafe",
+       "lat": 47.6176475,
+       "lon": -122.3454407,
+       "distance": 148,
+       "street": "2502 5th Avenue",
+       "website": "https://plutoorganiccafe.com/"
+      },
+      {
+       "id": "node/2544213221",
+       "name": "Black Arrows Coffee",
+       "lat": 47.617064,
+       "lon": -122.344409,
+       "distance": 186,
+       "street": "521 Wall Street",
+       "website": "https://www.blackarrowscoffee.com/"
+      },
+      {
+       "id": "node/2327596791",
+       "name": "Street Bean Espresso",
+       "lat": 47.6172661,
+       "lon": -122.3494842,
+       "distance": 208,
+       "street": "2711 3rd Avenue",
+       "website": "https://streetbeanespresso.org/"
+      },
+      {
+       "id": "node/11230365668",
+       "name": "Himalayan Java",
+       "lat": 47.6182326,
+       "lon": -122.344458,
+       "distance": 246,
+       "street": "2510 6th Avenue",
+       "website": "https://javanw.com/"
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 58
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 91,
+     "parts": {
+      "transit": 22.5,
+      "daytime": 19.6,
+      "residents": 25,
+      "street": 23.6
+     },
+     "counts": {
+      "busStops": 15,
+      "railStations": 0,
+      "offices": 21,
+      "officeBuildings": 13,
+      "campusesHospitals": 2,
+      "apartmentBuildings": 72,
+      "shops": 64,
+      "foodPlaces": 54
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2544213221",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.9017142857142857,
+     "threat": 45,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2327596791",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.8765714285714286,
+     "threat": 44,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/11230365668",
+     "status": "no_data",
+     "reason": "Not profiled: only the 5 highest-threat rivals get a full profile",
+     "strength": null,
+     "proximity": 0.8331428571428572,
+     "threat": 42,
+     "assumed": true,
+     "skipped": true
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 60,
+     "bullets": [
+      {
+       "text": "Belltown leads Seattle's multifamily construction pipeline with about 2,500 units under construction, so the neighbourhood's population is set to grow.",
+       "tag": "good",
+       "url": "https://www.multihousingnews.com/top-5-multifamily-projects-in-seattle"
+      },
+      {
+       "text": "Sound Transit's draft environmental report for the Ballard light rail extension includes downtown stations, but construction would not start until 2032, so any disruption is years away.",
+       "tag": "neutral",
+       "url": "https://komonews.com/news/local/sound-transit-report-ballard-link-light-rail-extension-public-comment-environmental-impact-project-costs-routes-transit"
+      }
+     ],
+     "wants": [
+      {
+       "claim": "There is no full-service grocery store in Belltown's core, so residents often shop elsewhere or rely on delivery.",
+       "url": "https://chrisbierrum.com/belltown-seattle-complete-neighborhood-guide"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Belltown Seattle",
+      "coffee shop closed OR closing Belltown Seattle",
+      "Belltown Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Belltown list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Eva's Cafe and Bar",
+       "status": "opened",
+       "date": null,
+       "address": "2208 4th Ave",
+       "url": "https://www.instagram.com/p/DZ7_r3Nmpzx",
+       "lat": 47.6151372,
+       "lon": -122.3429459
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Belltown Seattle",
+      "coffee shop closed OR closing Belltown Seattle",
+      "Belltown Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Belltown list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Eva's Cafe and Bar",
+       "status": "opened",
+       "date": null,
+       "address": "2208 4th Ave",
+       "url": "https://www.instagram.com/p/DZ7_r3Nmpzx",
+       "lat": 47.6151372,
+       "lon": -122.3429459
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://static.spotapps.co/new_website_videos/96062_videos/96062_video_mobile_v1.jpg",
+      "description": "A man in a green shirt and black pants enters La Parisienne coffee shop in Belltown, Seattle, under a white awning with the store's name displayed in black letters."
+     },
+     "id": "node/2327652050",
+     "status": "scored",
+     "strength": 85,
+     "proximity": 1,
+     "threat": 85,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.6,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "great French pastries",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "perfect for coffee",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "fresh loaf of bread",
+       "url": "https://laparisienneseattle.com"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "usually a bit of line",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "soggy, day old mille feuille",
+       "url": "https://www.tripadvisor.com/LocationPhotoDirectLink-g60878-d7222684-i493851399-La_Parisienne_French_Bakery-Seattle_Washington.html"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "A real patisserie: great French pastries (sweet, breakfast, etc.)",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "A first rate bakery and perfect for coffee.",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "I love that I can stop here to order a fresh loaf of bread.",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "No wonder there's usually a bit of line, but it's always been worth it",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "claim": "soggy, day old mille feuille",
+       "url": "https://www.tripadvisor.com/LocationPhotoDirectLink-g60878-d7222684-i493851399-La_Parisienne_French_Bakery-Seattle_Washington.html"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "2507 4th Ave",
+     "website": "https://www.laparisienneseattle.com/",
+     "sources": [
+      {
+       "title": "La Parisienne French Bakery - Belltown, Seattle, WA",
+       "url": "https://laparisienneseattle.com"
+      },
+      {
+       "title": "soggy, day old  mille feuille - Picture of La Parisienne - French Bakery, Seattle - Tripadvisor",
+       "url": "https://www.tripadvisor.com/LocationPhotoDirectLink-g60878-d7222684-i493851399-La_Parisienne_French_Bakery-Seattle_Washington.html"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s.hdnux.com/photos/03/13/71/835170/5/ratio3x2_1920.jpg",
+      "description": "Uptown Espresso in Belltown, Seattle, features a black awning with its name in white letters, large glass windows revealing the interior, and several outdoor tables and chairs on the sidewalk in front of a brick building."
+     },
+     "id": "node/1630958085",
+     "status": "scored",
+     "strength": 81,
+     "proximity": 1,
+     "threat": 81,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "baristas remember your order",
+       "url": "https://www.corner.inc/place/22317"
+      },
+      {
+       "claim": "board game wall",
+       "url": "https://uptown-espresso-belltown.restaurants-world.net"
+      },
+      {
+       "claim": "coffee is top notch",
+       "url": "https://uptown-espresso-belltown.restaurants-world.net"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "ambience is a bit dated",
+       "url": "https://www.mapquest.com/us/washington/uptown-espresso-410595978"
+      },
+      {
+       "claim": "microwave breakfast burrito",
+       "url": "https://local.yahoo.com/info-22158288-uptown-espresso-belltown-seattle"
+      }
+     ],
+     "hoursNote": "open daily 6am-5pm",
+     "evidence": [
+      {
+       "claim": "baristas remember your order",
+       "url": "https://www.corner.inc/place/22317"
+      },
+      {
+       "claim": "board game wall",
+       "url": "https://uptown-espresso-belltown.restaurants-world.net"
+      },
+      {
+       "claim": "coffee is top notch",
+       "url": "https://uptown-espresso-belltown.restaurants-world.net"
+      },
+      {
+       "claim": "ambience is a bit dated",
+       "url": "https://www.mapquest.com/us/washington/uptown-espresso-410595978"
+      },
+      {
+       "claim": "microwave breakfast burrito",
+       "url": "https://local.yahoo.com/info-22158288-uptown-espresso-belltown-seattle"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "2504 4th Ave",
+     "website": "https://www.uptownespresso.com/",
+     "sources": [
+      {
+       "title": "Uptown Espresso - Belltown: A Coffee Lovers Haven in Seattle",
+       "url": "https://uptown-espresso-belltown.restaurants-world.net"
+      },
+      {
+       "title": "Uptown Espresso - Belltown - 2504 4th Ave, Seattle | Corner",
+       "url": "https://www.corner.inc/place/22317"
+      },
+      {
+       "title": "Uptown Espresso - Belltown in Seattle, WA – Reviews, Hours, and Contact Details",
+       "url": "https://local.yahoo.com/info-22158288-uptown-espresso-belltown-seattle"
+      },
+      {
+       "title": "Uptown Espresso - Belltown, 2504 4th Ave, Seattle, WA 98121, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/uptown-espresso-410595978"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://static.spotapps.co/website_images/ab_websites/832969_website_v2/fremont.png",
+      "description": "Pluto Organic Cafe in Belltown, Seattle, features a dark gray exterior with a glowing circular sign above its entrance at 2502, and through the large window, warm interior lighting reveals a bicycle mounted on the wall and a counter where staff serve customers."
+     },
+     "id": "node/2327652047",
+     "status": "scored",
+     "strength": 74,
+     "proximity": 0.9451428571428572,
+     "threat": 70,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": 4.3,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly staff",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      },
+      {
+       "claim": "gluten free options",
+       "url": "https://joe.coffee/locations/wa/seattle/pluto-organic-cafe-seattle"
+      },
+      {
+       "claim": "organic ingredients",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "overpriced for a deli place",
+       "url": "https://www.findmeglutenfree.com/biz/pluto-organic-cafe/5000468667957248"
+      },
+      {
+       "claim": "inconsistencies in specific dishes",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "friendly staff",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      },
+      {
+       "claim": "gluten free options",
+       "url": "https://joe.coffee/locations/wa/seattle/pluto-organic-cafe-seattle"
+      },
+      {
+       "claim": "organic ingredients",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      },
+      {
+       "claim": "overpriced for a deli place",
+       "url": "https://www.findmeglutenfree.com/biz/pluto-organic-cafe/5000468667957248"
+      },
+      {
+       "claim": "inconsistencies in specific dishes",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "2502 5th Ave",
+     "website": "https://plutoorganiccafe.com/",
+     "sources": [
+      {
+       "title": "Pluto Organic Café in Seattle's Belltown — Healthy, Eco-Friendly Dining",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/pluto-organic-cafe-d8094c"
+      },
+      {
+       "title": "Pluto organic cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/pluto-organic-cafe-seattle"
+      },
+      {
+       "title": "Pluto Organic Cafe - Gluten-Free Cafe in Seattle",
+       "url": "https://www.findmeglutenfree.com/biz/pluto-organic-cafe/5000468667957248"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": null,
+     "id": "node/2327596943",
+     "status": "scored",
+     "strength": 85,
+     "proximity": 0.9451428571428572,
+     "threat": 80,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.6,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "Dutch babies",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      },
+      {
+       "claim": "attentive service",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/tilikum-place-cafe"
+      },
+      {
+       "claim": "cozy ambiance",
+       "url": "https://www.concerthotels.com/restaurant/tilikum-place-cafe/438"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "45 minute wait",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      },
+      {
+       "claim": "can be a little slow",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      }
+     ],
+     "hoursNote": "open Thu-Sun only",
+     "evidence": [
+      {
+       "claim": "Dutch babies",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      },
+      {
+       "claim": "Attentive service",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/tilikum-place-cafe"
+      },
+      {
+       "claim": "cozy ambiance",
+       "url": "https://www.concerthotels.com/restaurant/tilikum-place-cafe/438"
+      },
+      {
+       "claim": "about a 45 minute wait",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      },
+      {
+       "claim": "can be a little slow",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "407 Cedar St",
+     "website": "https://www.tilikumplacecafe.com/",
+     "sources": [
+      {
+       "title": "Tilikum Place Cafe, Seattle | Roadtrippers",
+       "url": "https://maps.roadtrippers.com/us/seattle-wa/food-drink/tilikum-place-cafe"
+      },
+      {
+       "title": "Tilikum Place Cafe Reviews, Ratings & Menu | 407 Cedar St, Seattle",
+       "url": "https://tilikum-place-cafe.res-pick.com"
+      },
+      {
+       "title": "Tilikum Place Café – Cozy Pre-Show Dining in Seattle’s Arts District | ConcertHotels.com",
+       "url": "https://www.concerthotels.com/restaurant/tilikum-place-cafe/438"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/69/ab/8b/photo0jpg.jpg?w=500&h=-1&s=1",
+      "description": "The Artisan Cafe on 5th Avenue in Seattle features a prominent yellow sign, large windows, and a welcoming entrance with potted plants, set against a backdrop of brick buildings and lush greenery."
+     },
+     "id": "node/2327652073",
+     "status": "scored",
+     "strength": 81,
+     "proximity": 0.9771428571428571,
+     "threat": 79,
+     "assumed": false,
+     "sentiment": 72,
+     "rating": 4.6,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "banh mis praised",
+       "url": "https://www.mapquest.com/us/washington/artisan-cafe-41862177"
+      },
+      {
+       "claim": "warm and friendly staff",
+       "url": "https://www.mapquest.com/us/washington/artisan-cafe-41862177"
+      },
+      {
+       "claim": "quick service",
+       "url": "https://artisan-cafe-4.wheree.com"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "americano watered down",
+       "url": "https://restaurantjump.com/artisan-cafe-98121"
+      },
+      {
+       "claim": "takeout only for now",
+       "url": "http://www.artisancafeonvine.com/hours-directions"
+      }
+     ],
+     "hoursNote": "closes 2:30pm; closed Sundays",
+     "evidence": [
+      {
+       "claim": "banh mis praised",
+       "url": "https://www.mapquest.com/us/washington/artisan-cafe-41862177"
+      },
+      {
+       "claim": "warm and friendly staff",
+       "url": "https://www.mapquest.com/us/washington/artisan-cafe-41862177"
+      },
+      {
+       "claim": "quick service",
+       "url": "https://artisan-cafe-4.wheree.com"
+      },
+      {
+       "claim": "americano watered down",
+       "url": "https://restaurantjump.com/artisan-cafe-98121"
+      },
+      {
+       "claim": "takeout only for now",
+       "url": "http://www.artisancafeonvine.com/hours-directions"
+      }
+     ],
+     "confidence": "high",
+     "identifiedBy": "2523 5th Ave",
+     "website": null,
+     "sources": [
+      {
+       "title": "ARTISAN CAFE - Reviews, Photos & Phone Number - Updated June 2026 - American Restaurant in Belltown Suburb, King County - Wheree",
+       "url": "https://artisan-cafe-4.wheree.com"
+      },
+      {
+       "title": "Artisan Cafe Directions, Artisan Cafe Address",
+       "url": "http://www.artisancafeonvine.com/hours-directions"
+      },
+      {
+       "title": "Artisan Cafe - Seattle, WA 98121 - Menu, Reviews, Hours & Contact",
+       "url": "https://restaurantjump.com/artisan-cafe-98121"
+      },
+      {
+       "title": "Artisan Cafe, 2523 5th Ave, Seattle, WA 98121, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/artisan-cafe-41862177"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 38,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Five profiled competitors are well rated (4.3 to 4.6), and La Parisienne and Uptown Espresso sit within 50 metres of the site.",
+      "Several competitors have limited hours: Artisan Cafe closes at 2:30pm and is closed Sundays, Tilikum Place Cafe opens Thu-Sun only, and Uptown Espresso closes at 5pm.",
+      "Foot traffic is high and Belltown is adding about 2,500 homes, but 50 more competitors were not analysed and three nearby coffee shops were not researched."
+     ],
+     "verdict": "This is a very busy spot with plenty of people passing by and more residents on the way, but it sits right next to several well-liked cafes. It is worth pursuing only if you plan to beat them on something specific, like hours, speed or drink quality, rather than opening as another general coffee shop.",
+     "moves": [
+      {
+       "move": "Stay open past 5pm on weekdays so you capture evening customers when Uptown Espresso has closed.",
+       "competitor": "Uptown Espresso",
+       "weakness": "open daily 6am-5pm"
+      },
+      {
+       "move": "Open on Sundays and keep afternoon hours so you serve people looking for coffee when Artisan Cafe is shut.",
+       "competitor": "Artisan Cafe",
+       "weakness": "closes 2:30pm; closed Sundays"
+      },
+      {
+       "move": "Set up a fast, well-staffed counter with a clear ordering flow so you can serve the line that forms at the bakery next door and offer a quick alternative.",
+       "competitor": "La Parisienne",
+       "weakness": "usually a bit of line"
+      }
+     ],
+     "risks": [
+      "La Parisienne and Uptown Espresso are within 50 metres and both are well rated, so winning regulars from them will be hard.",
+      "Eva's Cafe and Bar has recently opened nearby, and three more coffee shops within 250 metres were not researched, so real competition may be tougher than the data shows."
+     ],
+     "competition": {
+      "score": 34,
+      "sumThreats": 526,
+      "count": 8,
+      "assumedCount": 3
+     },
+     "location": {
+      "score": 59,
+      "label": "Risky",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 91,
+        "weight": 0.35,
+        "points": 31.9
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 34,
+        "weight": 0.3,
+        "points": 10.2
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 38,
+        "weight": 0.2,
+        "points": 7.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 60,
+        "weight": 0.15,
+        "points": 9
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 36213
+    }
+   }
+  ]
+ },
+ "research:47.6167,-122.3468,coffee shop": {
+  "savedAt": "2026-12-12T20:12:58.800Z",
+  "events": [
+   {
+    "event": "research",
+    "data": {
+     "content": "**Summary:** The spot has genuine foot-traffic advantages — 408 apartments overhead, a 98 walk score, and a dense mix of residents and employees — but it sits in the middle of an unusually crowded coffee cluster, with a French bakery in the same building and at least seven other cafés within a short walk. The two suites are small and priced only on \"call for rates\" on top of $9.00 PSF NNN, in a submarket with 33% office vacancy and 0.6% annual resident growth, so the case is workable but not comfortable for a first-time owner.\n\n## 1. Competition\n\nLa Parisienne French Bakery is the closest competitor by far: it occupies 6,008 SF in the same building as the two vacant suites at 2515 4th Ave [1]. No customer ratings could be verified for it.\n\nUptown Espresso Belltown at 2504 4th Ave is rated 4.4 stars from 1,014 reviews and trades daily 6am–5pm [4], [5]. Black Arrows Coffee at 521 Wall St holds 4.6 out of 5 across 243 Google reviews [18]. Pluto Organic Cafe at 2502 5th Ave draws praise for a cozy atmosphere, organic food and gluten-free options, with reviewers calling it a \"hidden gem\" [17]. Himalayan Java/Coffee at 2502 6th Ave has 154 Yelp reviews, with a reviewer praising its bright corner space and reasonable prices [19], [20]. Artisan Cafe (2523 5th Ave) and Street Bean Espresso (2711 3rd Ave) are both listed as operating [11], but no ratings were captured. Tilikum Place Cafe produced no usable source. The wider area also lists Herkimer Coffee at 2101 4th Ave, Cherry Street Coffee House, Macrina Bakery, Fulcrum Café, PLUS84 and TOASTED [6], [11].\n\n## 2. Demand\n\nBelltown's 2025 population was 12,319, growing 0.6% a year from 2020 to 2025 — down from 3.3% a year in 2010–2020 [16]. The leasing brochure claims 29,859 residents and 47,314 employees within a 10-minute walk, with average household income of $191.9K [1]; that is broker-supplied marketing data, not an independent count. The building itself has 408 apartments above the retail space and a 98 walk score [1], [3]. Citywide, more than one in ten Seattleites now lives downtown [12]. No source was found stating what Belltown residents say is missing in the neighbourhood.\n\n## 3. What is changing\n\nHousing supply is still moving: Skanska is pre-leasing Kaye at 2208 4th Ave, a 31-story, 324-unit tower [13], and Synergy CD filed permits in October 2026 for Third & Battery, a 17-story, 165-unit building with ground-floor retail at 2333 3rd Ave [14]. About 3,325 units are under construction downtown, roughly 40% of the citywide total [12]. A 408-unit Belltown tower sold to Equity Residential in January 2026 [13], while Kidder Mathews reports Seattle apartment deliveries down 53% [14].\n\nOn the street, the two-way protected bike lanes on 4th Ave were completed in May 2026 [21]. Work on 3rd Ave continues: information-kiosk replacement resumed in August 2026, after repaving from Virginia to Pine finished in May 2026 [22]. Offices remain soft, with Belltown/Denny Regrade vacancy at 33% and asking rents flat to down [15].\n\nAmong nearby businesses, Konkan Bistro opened in Belltown [10]; The Grill from Ipanema served its last Belltown service and is relocating to Kingston [10]; Marrakesh closed on 27 May 2026 after a dispute with its landlord [23]; and a September 2026 update lists Herkimer's Belltown cafe at 2101 4th Ave while its Westlake cafe closed [6].\n\n## 4. Costs\n\nTwo suites are offered: 950 SF (Suite 2560) and 978 SF (Suite 2519), at \"call for rates,\" with NNN charges of $9.00 PSF and immediate availability [1]. One aggregator lists \"$9.00/SF/YR\" for the 1,928 SF total [2], which appears to be the NNN figure rather than base rent — worth confirming directly. Belltown comparables run $23/SF at 2815 2nd Ave, $28/SF at 2607 2nd Ave and $35/SF at 1730 Minor Ave, with 818 Stewart priced on request [9]. LoopNet shows five Belltown retail spaces averaging $29/SF and 3,236 SF [7]. No published Belltown retail vacancy rate was found; only office vacancy (33%) is available [15].\n\n## 5. Main risks\n\nThe biggest is direct competition from La Parisienne in the same building [1]. Daytime demand is exposed to 33% office vacancy with flat-to-down rents [15], and household growth is slow at 0.6% a year [16] just as apartment deliveries fall 53% [14]. The $9.00 PSF NNN load sits on top of an undisclosed base rent, so total occupancy cost is unknown [1]. A nearby precedent for landlord-dispute closure exists in Marrakesh [23], and 3rd Ave kiosk construction is still ongoing nearby [22].\n\n## Evidence gaps\n\nNo customer ratings were found for La Parisienne, Tilikum Place Cafe, Artisan Cafe or Street Bean Espresso. No source states what residents say is missing in Belltown. No Belltown retail vacancy rate was published. The asking base rent at 2515 4th Ave is \"call for rates\" — the $9.00 PSF is the NNN charge only.\n\n## Sources\n\n[1] https://cbaimage.commercialmls.com/content/upload/photos/pdf/FL/6a85d606f569707b651d6f75_centennial_apartments_project_package_8_19_26.pdf\n[2] https://www.commercialsearch.com/commercial-property/us/wa/seattle/centennial-apartments\n[3] https://www.pacificcontinentalrealty.com/listing/2515-4th-ave-seattle-wa-98121-centennial-tower-and-court-apartments-2\n[4] https://joe.coffee/locations/wa/seattle/uptown-espresso-belltown-seattle\n[5] https://uptownespresso.com\n[6] https://explorewashingtonstate.com/10-cafes-to-grab-a-coffee-in-seattle\n[7] https://www.loopnet.com/search/retail-space/belltown-seattle-wa/for-lease\n[8] https://www.commercialsearch.com/retail/us/wa/seattle\n[9] https://www.propertyshark.com/cre/retail/us/wa/seattle\n[10] https://www.seattlemet.com/eat-and-drink/2026/10/goodmart-hey-bagel-restaurant-news\n[11] https://seattlecoffeeguide.com\n[12] https://seattlered.com/seattle-red/seattle-downtown-surge/4116178\n[13] https://seattle.urbanize.city/neighborhood/belltown\n[14] https://news.theregistryps.com/synergy-files-permits-for-65mm-17-story-165-unit-third-and-battery-apartment-tower-in-seattles-belltown\n[15] https://hughesmarino.com/blog/2026/10/28/q3-2026-seattle-puget-sound-office-market-report-a-tenants-field-guide\n[16] https://www.seattle.gov/documents/Departments/OPCD/Demographics/Snapshots/CRA/BelltownSnapshotAccessibleVersion.pdf\n[17] https://plutoorganiccafe.com/belltown\n[18] https://nears.me/trusted-black-arrows-coffee-bakery-cafe-in-seattle-wa\n[19] https://foodeist.com/place/himalayan-java-coffee\n[20] https://www.mapquest.com/us/washington/himalayan-coffee-387920966\n[21] https://www.seattle.gov/transportation/projects-and-programs/current-projects/belltown-to-seattle-center-connection-project\n[22] https://www.seattle.gov/transportation/projects-and-programs/programs/transit-program/3rd-ave-improvements\n[23] https://www.facebook.com/vanishingseattle/posts/after-23-years-marrakesh-in-belltown-will-close-on-may-27-2026-due-to-a-dispute/1401053045390232",
+     "sources": [
+      {
+       "title": "Centennial Apartments",
+       "url": "https://cbaimage.commercialmls.com/content/upload/photos/pdf/FL/6a85d606f569707b651d6f75_centennial_apartments_project_package_8_19_26.pdf"
+      },
+      {
+       "title": "Centennial Apartments - 2515 4th Avenue, Seattle, WA",
+       "url": "https://www.commercialsearch.com/commercial-property/us/wa/seattle/centennial-apartments"
+      },
+      {
+       "title": "2515 4th Ave Seattle, WA 98121 - Centennial Tower and Court ...",
+       "url": "https://www.pacificcontinentalrealty.com/listing/2515-4th-ave-seattle-wa-98121-centennial-tower-and-court-apartments-2"
+      },
+      {
+       "title": "Best Coffee In Seattle (2026) | 10 Local Cafes Worth Seeking Out",
+       "url": "https://explorewashingtonstate.com/10-cafes-to-grab-a-coffee-in-seattle"
+      },
+      {
+       "title": "Uptown Espresso - Belltown - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/uptown-espresso-belltown-seattle"
+      },
+      {
+       "title": "Uptown Espresso",
+       "url": "https://uptownespresso.com"
+      },
+      {
+       "title": "5 Belltown (Seattle) Retail Spaces for Lease",
+       "url": "https://www.loopnet.com/search/retail-space/belltown-seattle-wa/for-lease"
+      },
+      {
+       "title": "Seattle, WA Retail Space for Lease",
+       "url": "https://www.commercialsearch.com/retail/us/wa/seattle"
+      },
+      {
+       "title": "Seattle, WA Retail Space for Lease",
+       "url": "https://www.propertyshark.com/cre/retail/us/wa/seattle"
+      },
+      {
+       "title": "Hey Bagel Expanding, GoodMart Opening, and More Food News - Seattle Met",
+       "url": "https://www.seattlemet.com/eat-and-drink/2026/10/goodmart-hey-bagel-restaurant-news"
+      },
+      {
+       "title": "Seattle Coffee Guide - Find Your Perfect Cup",
+       "url": "https://seattlecoffeeguide.com"
+      },
+      {
+       "title": "Downtown Seattle growth fuels housing and business boom",
+       "url": "https://seattlered.com/seattle-red/seattle-downtown-surge/4116178"
+      },
+      {
+       "title": "Belltown | Urbanize Seattle",
+       "url": "https://seattle.urbanize.city/neighborhood/belltown"
+      },
+      {
+       "title": "Belltown",
+       "url": "https://www.seattle.gov/documents/Departments/OPCD/Demographics/Snapshots/CRA/BelltownSnapshotAccessibleVersion.pdf"
+      },
+      {
+       "title": "Synergy Files Permits for $65MM, 17-Story, 165-Unit Third and Battery Apartment Tower in Seattle's Belltown - The Registry Pacific Northwest Real Estate",
+       "url": "https://news.theregistryps.com/synergy-files-permits-for-65mm-17-story-165-unit-third-and-battery-apartment-tower-in-seattles-belltown"
+      },
+      {
+       "title": "Q3 2026 Seattle & Puget Sound Office Market Report: A Tenant's Field Guide",
+       "url": "https://hughesmarino.com/blog/2026/10/28/q3-2026-seattle-puget-sound-office-market-report-a-tenants-field-guide"
+      },
+      {
+       "title": "Belltown Location | Pluto Organic Cafe",
+       "url": "https://plutoorganiccafe.com/belltown"
+      },
+      {
+       "title": "Black Arrows Coffee - coffeeshop in Seattle, United States | Nears.me",
+       "url": "https://nears.me/trusted-black-arrows-coffee-bakery-cafe-in-seattle-wa"
+      },
+      {
+       "title": "Himalayan Java Coffee - Lynnwood, WA | Menu & Reviews | Foodeist",
+       "url": "https://foodeist.com/place/himalayan-java-coffee"
+      },
+      {
+       "title": "Himalayan Coffee, 2502 6th Ave, Seattle, WA 98121, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/himalayan-coffee-387920966"
+      },
+      {
+       "title": "Belltown to Seattle Center Connection Project - Transportation | seattle.gov",
+       "url": "https://www.seattle.gov/transportation/projects-and-programs/current-projects/belltown-to-seattle-center-connection-project"
+      },
+      {
+       "title": "3rd Ave Improvements - Transportation | seattle.gov",
+       "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/transit-program/3rd-ave-improvements"
+      },
+      {
+       "title": "Vanishing Seattle on Facebook: \"After 23 years, Marrakesh in #Belltown will close on May 27, 2026 - due to a dispute with the landlo…\"",
+       "url": "https://www.facebook.com/vanishingseattle/posts/after-23-years-marrakesh-in-belltown-will-close-on-may-27-2026-due-to-a-dispute/1401053045390232"
+      }
+     ]
     }
    }
   ]

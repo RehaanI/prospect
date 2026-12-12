@@ -375,3 +375,29 @@ details[open] > .reveal {
   font-weight: 800;
   animation: pop 500ms var(--ease-spring) both, bob 3.2s ease-in-out 500ms infinite;
 }
+
+/* Dashed pins: a similar business that opened, is opening, or has closed. */
+.open-pin {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px dashed var(--color-accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  color: var(--color-accent-deep);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  animation: pop 500ms var(--ease-spring) both;
+}
+.open-pin-opened {
+  border-color: var(--color-threat-low);
+  color: var(--color-threat-low);
+}
+.open-pin-closed {
+  border-color: var(--color-faint);
+  color: var(--color-muted);
+}

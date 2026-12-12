@@ -29,6 +29,25 @@ export const ShopIcon = (p: P) => (
     <path d="M5 11.5V20h14v-8.5M10 20v-5h4v5" />
   </Icon>
 );
+export const ListIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M9 6h11M9 12h11M9 18h11" />
+    <path d="M4 6h.01M4 12h.01M4 18h.01" />
+  </Icon>
+);
+export const ReportIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M6 3h9l4 4v14H6z" />
+    <path d="M15 3v4h4M9.5 12h6M9.5 16h6" />
+  </Icon>
+);
+export const IdIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="3" />
+    <circle cx="9" cy="11" r="2" />
+    <path d="M5.5 16c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4M15 10h3.5M15 14h3.5" />
+  </Icon>
+);
 export const PinIcon = (p: P) => (
   <Icon {...p}>
     <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />

@@ -25,6 +25,19 @@ Open http://localhost:3000. Without keys the map, competitors and exposure estim
 
 Add `?demo=1` to the URL to serve saved results instantly. Every complete run is saved to `data/cache.json`, keyed by pin (rounded to 4 decimal places) and business type; demo mode also accepts a saved run within 150 m of where you click.
 
+## The four Tavily skills
+
+Each Tavily-backed panel carries a badge naming the skill it follows, and the loading card shows the same four as steps. The skill guides are `tavily-entity`, `tavily-list`, `tavily-search` and `tavily-research` from `tavily-ai/skills`; the calls live in `lib/tavily.ts` and the steps in `lib/pipeline.ts`.
+
+| Skill | Panel | What the backend does |
+|---|---|---|
+| Entity | Who's nearby | Builds a profile for the 5 rivals with the highest starting threat (average strength x proximity, so the 5 closest). It identifies the business first: a search on the name, then a second identifier has to agree with it (the mapped street address, its own domain, or the neighbourhood). Later searches carry that identifier, and the business's own site is read in full. A rival that cannot be told apart from a namesake gets no profile. The other rivals count at an assumed strength of 50. Output JSON and the Strength formula are unchanged. |
+| List | What's coming: Opened, opening and closed | Four search angles (openings, closings, announcements, round-up pages), the two best pages read in full, then one table: name, status, date, address, source. Rows are merged by name, capped at 8, and dropped if their source URL is not a page that was actually read. Blank cells stay blank. Rows whose address geocodes within 3 km get a dashed pin. The panel says the list is not complete. |
+| Search | What's coming | Advanced depth, 10 results per query. Two neighbourhood news searches (development, and this kind of business opening or closing) plus one for what residents say the area lacks, limited to the past year. |
+| Research | Deep report | `POST /api/research` starts a Tavily `/research` job for the pin and business type and `GET /api/research` polls it. It runs only when the button is pressed, takes a minute or two, and is not part of the score. A report with no sources is not shown. Finished reports are saved in `data/cache.json`. |
+
+Nothing is shown without a source URL: list rows, news points, resident wants, rival strengths and weaknesses, and the report all link to the page they came from.
+
 ## Heat map: the best areas in the city
 
 Pick a kind of business and press "Show me the best areas in Seattle". `POST /api/heatmap` cuts the city into 400 m squares and scores each one from OpenStreetMap alone:

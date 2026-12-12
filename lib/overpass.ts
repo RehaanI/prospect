@@ -106,6 +106,14 @@ const position = (el: OsmElement) =>
 const competitorLines = (tags: OsmTag[], radius: number, lat: number, lon: number) =>
   tags.map(([k, v]) => `  nwr(around:${radius},${lat},${lon})[${k}=${v}];`).join("\n");
 
+/** Street address and website from the map tags, when present. */
+function identifiers(tags: Record<string, string>): { street?: string; website?: string } {
+  const street = [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ");
+  const raw = tags.website ?? tags["contact:website"] ?? "";
+  const website = /^https?:\/\//i.test(raw) ? raw : raw ? `https://${raw}` : "";
+  return { ...(tags["addr:street"] ? { street } : {}), ...(website ? { website } : {}) };
+}
+
 function toCompetitors(elements: OsmElement[], tags: OsmTag[], lat: number, lon: number, radius: number) {
   const matches = elements
     .filter((el) => el.tags?.name && tags.some(([k, v]) => el.tags?.[k] === v))
@@ -118,6 +126,7 @@ function toCompetitors(elements: OsmElement[], tags: OsmTag[], lat: number, lon:
         lat: pos.lat,
         lon: pos.lon,
         distance: Math.round(haversine(lat, lon, pos.lat, pos.lon)),
+        ...identifiers(el.tags!),
       } satisfies Competitor;
     })
     .filter((c): c is Competitor => c !== null && c.distance <= radius)

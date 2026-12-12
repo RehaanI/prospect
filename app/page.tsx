@@ -6,6 +6,7 @@ import {
   BestSpots,
   CompetitorCard,
   CompetitorList,
+  DeepReport,
   ExposureBlock,
   MomentumBlock,
   ScoreBlock,
@@ -29,7 +30,7 @@ import {
 } from "@/components/icons";
 import { Dots } from "@/components/ui";
 import { chime, loadMuted, setMuted, unlock } from "@/lib/sound";
-import type { HeatPayload } from "@/lib/types";
+import type { HeatPayload, OpeningRow } from "@/lib/types";
 import { useAnalysis } from "@/lib/useAnalysis";
 
 const MapView = dynamic(() => import("@/components/MapView"), {
@@ -52,6 +53,8 @@ const LEGEND = [
   { color: "bg-threat-low", label: "Easy" },
   { color: "bg-faint", label: "Not sure" },
 ];
+
+const NO_PINS: OpeningRow[] = [];
 
 export default function Home() {
   const { state, analyze, reset } = useAnalysis();
@@ -339,7 +342,16 @@ export default function Home() {
               )}
 
               {state.exposure && <ExposureBlock exposure={state.exposure} />}
-              {(state.momentum || (running && state.competitors)) && <MomentumBlock momentum={state.momentum} />}
+              {(state.momentum || (running && state.competitors)) && (
+                <MomentumBlock momentum={state.momentum} openings={state.openings} running={running} />
+              )}
+              {state.site && state.competitors && !running && (
+                <DeepReport
+                  key={`${state.site.lat},${state.site.lon},${state.site.businessType}`}
+                  site={state.site}
+                  rivals={competitors.map((c) => c.name)}
+                />
+              )}
               <SourcesBlock state={state} />
             </>
           )}
@@ -362,6 +374,7 @@ export default function Home() {
           onReveal={setRevealed}
           running={running}
           heat={heatShown ? heat : null}
+          openings={heatShown ? NO_PINS : (state.openings?.rows ?? NO_PINS)}
           home={home}
           searched={Boolean(state.competitors)}
         />
@@ -398,6 +411,12 @@ export default function Home() {
                 {l.label}
               </li>
             ))}
+            {state.openings?.rows.some((r) => r.lat != null) && (
+              <li className="flex items-center gap-1.5">
+                <span className="h-3 w-3 rounded-full border-2 border-dashed border-accent" />
+                New or closed
+              </li>
+            )}
           </ul>
         )}
 
