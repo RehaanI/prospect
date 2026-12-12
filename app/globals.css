@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+/* Tokens follow DESIGN.md: deep water at night, pale foam text, one lagoon accent. */
+@theme {
+  --color-paper: #0b1a22;
+  --color-surface: #13262f;
+  --color-ink: #e6f1f2;
+  --color-muted: #9db4bd;
+  --color-faint: #6a838d;
+  --color-line: #25424e;
+  --color-accent: #2cb5ac;
+  --color-accent-deep: #7fdad3;
+  --color-accent-edge: #17756f;
+  --color-accent-soft: #173a3e;
+  --color-threat-high: #f0695e;
+  --color-threat-mid: #f0b548;
+  --color-threat-low: #5fbf7f;
+
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-spring: cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 28px;
+  padding: 20px;
+}
+
+/* Cards and rows arrive one after another */
+.rise {
+  animation: rise 520ms var(--ease-spring) both;
+}
+.stack > :nth-child(2) { animation-delay: 60ms; }
+.stack > :nth-child(3) { animation-delay: 120ms; }
+.stack > :nth-child(4) { animation-delay: 180ms; }
+.stack > :nth-child(5) { animation-delay: 240ms; }
+.stack > :nth-child(6) { animation-delay: 300ms; }
+.stack > :nth-child(7) { animation-delay: 360ms; }
+.stack > :nth-child(n + 8) { animation-delay: 420ms; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pop {
+  animation: pop 420ms var(--ease-spring) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Buttons and chips: they sink when pressed ---------- */
+
+.btn-toy {
+  background: var(--color-accent);
+  box-shadow: 0 4px 0 var(--color-accent-edge);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+}
+.btn-toy:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--color-accent-edge);
+}
+.btn-toy:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-accent-edge);
+}
+
+.chip {
+  border: 2px solid var(--color-line);
+  transition: transform 90ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.chip:hover {
+  border-color: var(--color-accent);
+}
+.chip:active {
+  transform: scale(0.94);
+}
+.chip[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+.chip[aria-pressed="true"] svg {
+  animation: wiggle 500ms ease-in-out;
+}
+
+.row-tap {
+  transition: transform 90ms ease-out, background-color 120ms ease-out;
+}
+.row-tap:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Perpetual loops ---------- */
+
+.bob {
+  animation: bob 3.2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.bounce {
+  animation: bounce 1.4s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+  transform-origin: bottom center;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) scale(1.06, 0.94); }
+  45% { transform: translateY(-12px) scale(0.97, 1.04); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
+}
+.wiggle {
+  animation: wiggle 900ms ease-in-out infinite;
+}
+
+/* Three dots that hop in turn: the only "loading" mark in the app */
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: hop 900ms ease-in-out infinite;
+}
+.dots i:nth-child(2) { animation-delay: 120ms; }
+.dots i:nth-child(3) { animation-delay: 240ms; }
+@keyframes hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+/* ---------- Meters ---------- */
+
+.bar-fill {
+  transform-origin: left center;
+  animation: grow 800ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
+
+/* ---------- "How we got this" toggles ---------- */
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details .chev {
+  transition: transform 200ms var(--ease-spring);
+}
+details[open] .chev {
+  transform: rotate(180deg);
+}
+details[open] > .reveal {
+  animation: rise 320ms var(--ease-spring) both;
+}
+
+/* ---------- Map ---------- */
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #0f2029;
+  cursor: crosshair;
+}
+/* Standard OpenStreetMap tiles, turned dark and muted so the shops carry the colour */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.65) brightness(0.85) contrast(0.9);
+}
+.leaflet-interactive,
+.leaflet-marker-icon {
+  cursor: pointer;
+}
+.leaflet-tooltip {
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 10px;
+}
+.leaflet-tooltip-top::before {
+  border-top-color: var(--color-line);
+}
+.leaflet-control-attribution {
+  background: rgb(11 26 34 / 0.75) !important;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.leaflet-control-attribution a {
+  color: var(--color-muted);
+}
+
+/* The sonar overlay never takes clicks: the map underneath still drops pins */
+.radar {
+  pointer-events: none;
+}
+
+/* Your pin drops in from above */
+.site-pin {
+  transform-origin: bottom center;
+  animation: pin-drop 600ms var(--ease-spring) both;
+}
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A shop pops up when the sonar finds it, and bumps when its score lands */
+.shop {
+  position: relative;
+  transform-origin: bottom center;
+}
+.shop svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+}
+.shop-pop {
+  animation: shop-pop 620ms var(--ease-spring) both;
+}
+.shop-settle {
+  animation: shop-settle 380ms var(--ease-spring) both;
+}
+@keyframes shop-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shop-settle {
+  from { transform: scale(1.3); }
+  to { transform: none; }
+}
+/* Still being read: it wiggles */
+.shop-reading svg {
+  animation: wiggle 900ms ease-in-out 620ms infinite;
+}
+/* The sonar "blip": one ring spreading out from a newly found shop */
+.shop-pop::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-bottom: -6px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: blip 1100ms ease-out both;
+}
+@keyframes blip {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+/* The chosen shop stands on a little teal disc */
+.shop-selected::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 120%;
+  height: 12px;
+  margin-left: -60%;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Heat map ---------- */
+
+.heat {
+  pointer-events: none;
+  animation: heat-in 700ms ease-out both;
+}
+@keyframes heat-in {
+  from { opacity: 0; }
+}
+.heat-spot {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-paper);
+  border-radius: 50%;
+  background: var(--color-threat-mid);
+  color: var(--color-paper);
+  font-size: 19px;
+  font-weight: 800;
+  animation: pop 500ms var(--ease-spring) both, bob 3.2s ease-in-out 500ms infinite;
+}
