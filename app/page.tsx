@@ -193,14 +193,14 @@ export default function Home() {
               type="button"
               onClick={startOver}
               title="Start over"
-              aria-label="SpotScore. Start over"
+              aria-label="Prospect. Start over"
               className="row-tap flex items-center gap-3 rounded-2xl text-left"
             >
               <span className="bob">
                 <Submarine size={52} />
               </span>
               <span>
-                <h1 className="text-[28px] font-extrabold leading-none tracking-[-0.03em]">SpotScore</h1>
+                <h1 className="text-[28px] font-extrabold leading-none tracking-[-0.03em]">Prospect</h1>
                 <span className="mt-1 block text-[15px] leading-snug text-muted">Find a great spot for your shop.</span>
               </span>
             </button>

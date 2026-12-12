@@ -115,7 +115,7 @@ export async function runPipeline(
   try {
     const geo = await reverseGeocode(lat, lon);
     if (geo.county && !/king/i.test(geo.county)) {
-      send("error", { message: "That pin is outside King County. SpotScore only covers the Seattle area." });
+      send("error", { message: "That pin is outside King County. Prospect only covers the Seattle area." });
       send("done", { complete: false });
       return false;
     }

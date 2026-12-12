@@ -8873,7 +8873,7 @@
   ]
  },
  "47.7022,-122.3256,coffee shop": {
-  "savedAt": "2026-12-12T19:45:34.173Z",
+  "savedAt": "2026-12-12T20:15:02.717Z",
   "events": [
    {
     "event": "site",
@@ -8894,14 +8894,18 @@
        "name": "Jewel Box Cafe",
        "lat": 47.7024574,
        "lon": -122.3245444,
-       "distance": 88
+       "distance": 88,
+       "street": "321 Northeast Thornton Place",
+       "website": "https://jewelboxcafe.com/"
       },
       {
        "id": "node/9188152637",
        "name": "Starbucks",
        "lat": 47.706062,
        "lon": -122.3249263,
-       "distance": 437
+       "distance": 437,
+       "street": "10601 5th Avenue Northeast",
+       "website": "https://www.starbucks.com/store-locator?map=47.706112,-122.325032,19z"
       }
      ],
      "radius": 800,
@@ -8935,15 +8939,105 @@
    {
     "event": "momentum",
     "data": {
-     "score": 58,
+     "score": 62,
      "bullets": [
       {
-       "text": "Kennedy Wilson bought the 295-unit Owl Apartments at 11201 Roosevelt Way NE in Northgate, near the light rail station, which adds local residents who could become regular customers.",
+       "text": "Simon's 234-unit Everis apartment building at Northgate Station is due to be ready in 2026, adding residents close to the coffee shop's potential customers.",
+       "tag": "good",
+       "url": "https://bestattractions.org/usa/washington/northgate-station-in-seattle-wa"
+      },
+      {
+       "text": "Seattle Housing Authority's Northgate Commons redevelopment will bring up to 1,400 homes in phases through 2036, with site preparation starting in 2026.",
+       "tag": "good",
+       "url": "https://www.shorelineareanews.com/2026/11/live-fire-training-at-northgate.html"
+      },
+      {
+       "text": "Kennedy Wilson bought the 295-unit Owl Apartments near the Northgate light rail station, adding nearby residents over the coming years.",
        "tag": "good",
        "url": "https://multifamilyaffordablehousing.com/kennedy-wilson-acquires-295-unit-seattle-community-for-83-3m"
       }
      ],
+     "wants": [
+      {
+       "claim": "Residents say they want a coffee place on Northgate Way where the Starbucks used to be.",
+       "url": "https://www.facebook.com/groups/PinehurstSeattle/posts/10163309556176899"
+      }
+     ],
      "unavailable": false
+    }
+   },
+   {
+    "event": "openings",
+    "data": {
+     "cap": 8,
+     "angles": [
+      "new coffee shop opening Northgate Seattle",
+      "coffee shop closed OR closing Northgate Seattle",
+      "Northgate Seattle coffee shop \"coming soon\" OR \"now open\" OR \"grand opening\"",
+      "Seattle coffee shop openings and closings 2026 Northgate list"
+     ],
+     "unavailable": false,
+     "rows": [
+      {
+       "name": "Joe & the Juice",
+       "status": "opening",
+       "date": "2027",
+       "address": null,
+       "url": "https://whatnow.com/seattle/restaurants/joe-the-juice-to-open-new-northgate-station-location-in-2027"
+      }
+     ],
+     "stop": "exhausted",
+     "merged": 0
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": null,
+     "id": "node/9188152637",
+     "status": "scored",
+     "strength": 71,
+     "proximity": 0.6148571428571429,
+     "threat": 44,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": 4.2,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "wifi inside is great",
+       "url": "https://m.yelp.com/biz/starbucks-seattle-411"
+      },
+      {
+       "claim": "rink-side coffee counter",
+       "url": "https://theinfatuation.com/seattle/reviews/starbucks-kraken-community-iceplex"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": "open 7am-7pm daily",
+     "evidence": [
+      {
+       "claim": "wifi inside is great",
+       "url": "https://m.yelp.com/biz/starbucks-seattle-411"
+      },
+      {
+       "claim": "rink-side coffee counter",
+       "url": "https://theinfatuation.com/seattle/reviews/starbucks-kraken-community-iceplex"
+      }
+     ],
+     "confidence": "medium",
+     "identifiedBy": "10601 5th Ave NE",
+     "website": null,
+     "sources": [
+      {
+       "title": "STARBUCKS - Updated December 2026 - 19 Photos",
+       "url": "https://m.yelp.com/biz/starbucks-seattle-411"
+      },
+      {
+       "title": "Starbucks Kraken Community Iceplex - Review - Northgate - Seattle - The Infatuation",
+       "url": "https://theinfatuation.com/seattle/reviews/starbucks-kraken-community-iceplex"
+      }
+     ]
     }
    },
    {
@@ -8955,133 +9049,79 @@
      },
      "id": "node/2461755973",
      "status": "scored",
-     "strength": 71,
+     "strength": 77,
      "proximity": 1,
-     "threat": 71,
+     "threat": 77,
      "assumed": false,
      "sentiment": 70,
      "rating": 4.2,
-     "buzz": "medium",
-     "strengths": [
-      {
-       "claim": "Delicious coffee",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "fun place to hang out",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "service is outstanding",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      }
-     ],
-     "weaknesses": [
-      {
-       "claim": "music was a little loud",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "lemon grass flavor was barely detectable",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      }
-     ],
-     "hoursNote": "closes 9:00 PM per Tripadvisor",
-     "evidence": [
-      {
-       "claim": "Delicious coffee, and a fun place to hang out!",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "the service is outstanding",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "The music was a little loud and not a good match for the decor.",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "claim": "Tofu and lemon grass crepe. The lemon grass flavor was barely detectable.",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      }
-     ],
-     "confidence": "high",
-     "sources": [
-      {
-       "title": "JEWEL BOX CAFE, Seattle - Northgate - Menu, Prices & Restaurant Reviews - Tripadvisor",
-       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      },
-      {
-       "title": "JEWEL BOX CAFE, Seattle - Northgate - Menu, Prices & Restaurant Reviews",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
-      }
-     ]
-    }
-   },
-   {
-    "event": "competitor_score",
-    "data": {
-     "photo": {
-      "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_3840,ar_4:3,g_center,f_webp/images/IMG_8553_nmxn6g",
-      "description": "The Northgate Starbucks in Seattle features a two-story building with large windows, outdoor seating, and a distinctive Starbucks sign, surrounded by trees and a gray sky."
-     },
-     "id": "node/9188152637",
-     "status": "scored",
-     "strength": 72,
-     "proximity": 0.6148571428571429,
-     "threat": 44,
-     "assumed": false,
-     "sentiment": 65,
-     "rating": 3.9,
      "buzz": "high",
      "strengths": [
       {
-       "claim": "friendly service",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "great coffee",
+       "url": "https://www.instagram.com/places/c/DizlItCbs/coffee-shops-near-Northgate-Seattle-WA"
       },
       {
-       "claim": "Baristas know what they are doing",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "generous portions",
+       "url": "https://giftly.com/gift-card/jewel-box-cafe-seattle-seattle?giftly_design_name=v3-gcip-17"
       }
      ],
      "weaknesses": [
       {
-       "claim": "A little slow",
-       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+       "claim": "wait over 20 min for a chai latte",
+       "url": "https://www.mapquest.com/us/washington/jewel-box-cafe-seattle-304488020"
       },
       {
-       "claim": "Parking isn't always easy here",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "hit or miss",
+       "url": "https://www.facebook.com/JewelBoxCafe"
       }
      ],
-     "hoursNote": "closes 8pm daily",
+     "hoursNote": "Open 6am to 10pm weekdays",
      "evidence": [
       {
-       "claim": "friendly service",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "great coffee",
+       "url": "https://www.instagram.com/places/c/DizlItCbs/coffee-shops-near-Northgate-Seattle-WA"
       },
       {
-       "claim": "Baristas know what they are doing",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "generous portions",
+       "url": "https://giftly.com/gift-card/jewel-box-cafe-seattle-seattle?giftly_design_name=v3-gcip-17"
       },
       {
-       "claim": "A little slow",
-       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+       "claim": "Had to wait over 20 min for a chai latte",
+       "url": "https://www.mapquest.com/us/washington/jewel-box-cafe-seattle-304488020"
       },
       {
-       "claim": "Parking isn't always easy here",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "claim": "It really is hit or miss though",
+       "url": "https://www.facebook.com/JewelBoxCafe"
+      },
+      {
+       "claim": "MONDAY – FRIDAY6am – 10pm",
+       "url": "https://jewelboxcafe.com"
       }
      ],
-     "confidence": "medium",
+     "confidence": "high",
+     "identifiedBy": "321 NE Thornton Pl",
+     "website": "https://jewelboxcafe.com/",
      "sources": [
       {
-       "title": "STARBUCKS, Seattle - 540 NE Northgate Way, Northgate - Restaurant Reviews - Order Online Food Delivery - Tripadvisor",
-       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+       "title": "Coffee shops near Northgate, Seattle, WA • Instagram",
+       "url": "https://www.instagram.com/places/c/DizlItCbs/coffee-shops-near-Northgate-Seattle-WA"
       },
       {
-       "title": "Starbucks en Seattle - Menú, Reseñas, Fotos",
-       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+       "title": "Jewel Box Cafe | Northgate",
+       "url": "https://jewelboxcafe.com"
+      },
+      {
+       "title": "Jewel Box Cafe - Seattle Giftly",
+       "url": "https://giftly.com/gift-card/jewel-box-cafe-seattle-seattle?giftly_design_name=v3-gcip-17"
+      },
+      {
+       "title": "Jewel Box Cafe - Seattle, 321 NE Thornton Pl, Seattle, WA 98125, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/jewel-box-cafe-seattle-304488020"
+      },
+      {
+       "title": "Jewel Box Cafe | Seattle WA - Facebook",
+       "url": "https://www.facebook.com/JewelBoxCafe"
       }
      ]
     }
@@ -9089,43 +9129,43 @@
    {
     "event": "verdict",
     "data": {
-     "gap": 45,
+     "gap": 58,
      "gapAssumed": false,
      "gapReasons": [
-      "Only two coffee competitors within 800 m, and Jewel Box Cafe is well liked with outstanding service",
-      "Starbucks closes at 8pm and is described as a little slow with hard parking, which leaves some room",
-      "Strong foot traffic from a rail station, offices and many apartments, plus a new 295-unit apartment building nearby, supports demand"
+      "Only two competitors are within 800 m, and Jewel Box Cafe is the only one with listed weaknesses.",
+      "Residents say they want a coffee place on Northgate Way, and several large apartment projects are planned nearby.",
+      "Joe & the Juice is due to open in 2027, and Jewel Box Cafe is well liked and only 88 m away."
      ],
-     "verdict": "This is a busy, transit-connected spot in Northgate with only two coffee competitors nearby, but one of them is right next door and well liked. It is worth pursuing if you can offer something specific the two do not, such as later hours or faster service.",
+     "verdict": "This is a busy transit and housing area with few coffee competitors, and more residents are on the way. It is worth pursuing if you can beat Jewel Box Cafe on speed and stay open when Starbucks is closed, though a new rival is due in 2027.",
      "moves": [
       {
-       "move": "Stay open past 9 PM on weekdays to serve evening commuters and residents when both nearby competitors have closed.",
+       "move": "Build your menu and staffing around fast service, with a posted target time for drinks like chai lattes.",
        "competitor": "Jewel Box Cafe",
-       "weakness": "closes 9:00 PM per Tripadvisor"
+       "weakness": "wait over 20 min for a chai latte"
       },
       {
-       "move": "Build a fast ordering and pickup routine aimed at commuters from the rail station and offices who want coffee quickly.",
+       "move": "Keep a short, tightly controlled menu and consistent recipes so every drink tastes the same each visit.",
+       "competitor": "Jewel Box Cafe",
+       "weakness": "hit or miss"
+      },
+      {
+       "move": "Open before 7am and stay open past 7pm to catch commuters and evening residents when Starbucks is closed.",
        "competitor": "Starbucks",
-       "weakness": "A little slow"
-      },
-      {
-       "move": "Keep the music at a conversational volume so the space works for meetings and laptop work, which a loud room does not.",
-       "competitor": "Jewel Box Cafe",
-       "weakness": "music was a little loud"
+       "weakness": "open 7am-7pm daily"
       }
      ],
      "risks": [
-      "Jewel Box Cafe is 88 m away with high-confidence reviews praising its coffee and service, so winning its regulars will be hard.",
-      "Starbucks is nearby with a recognisable name, and its 8pm closing may matter less if most of your customers are daytime commuters."
+      "Jewel Box Cafe is 88 m away, rated 4.2, with great coffee and long weekday hours, so winning customers from it will be hard.",
+      "Joe & the Juice is due to open nearby in 2027, and the new apartments will not all be ready until 2026 or later, so demand may build slowly."
      ],
      "competition": {
-      "score": 86,
-      "sumThreats": 115,
+      "score": 85,
+      "sumThreats": 121,
       "count": 2,
       "assumedCount": 0
      },
      "location": {
-      "score": 65,
+      "score": 67,
       "label": "Promising",
       "parts": [
        {
@@ -9138,23 +9178,23 @@
        {
         "key": "competition",
         "label": "Competition",
-        "score": 86,
+        "score": 85,
         "weight": 0.3,
-        "points": 25.8
+        "points": 25.5
        },
        {
         "key": "gap",
         "label": "Gap in the market",
-        "score": 45,
+        "score": 58,
         "weight": 0.2,
-        "points": 9
+        "points": 11.6
        },
        {
         "key": "momentum",
         "label": "Momentum",
-        "score": 58,
+        "score": 62,
         "weight": 0.15,
-        "points": 8.7
+        "points": 9.3
        }
       ]
      }
@@ -9164,7 +9204,7 @@
     "event": "done",
     "data": {
      "complete": true,
-     "ms": 21674
+     "ms": 30864
     }
    }
   ]

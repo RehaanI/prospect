@@ -4,7 +4,7 @@
 // Browsers only allow sound after a user gesture, so unlock() is called from the
 // click or submit that starts a run.
 
-const KEY = "spotscore-muted";
+const KEY = "prospect-muted";
 let ctx: AudioContext | null = null;
 let muted = false;
 

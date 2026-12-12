@@ -1,4 +1,4 @@
-# Design System: SpotScore
+# Design System: Prospect
 
 ## 1. Visual Theme & Atmosphere
 

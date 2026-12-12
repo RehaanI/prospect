@@ -1,4 +1,4 @@
-# SpotScore
+# Prospect
 
 Before you sign a lease, drop a pin and see who you are up against and how to beat them.
 

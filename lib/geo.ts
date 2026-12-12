@@ -1,7 +1,7 @@
 // Nominatim geocoding. Server only: their usage policy needs a real User-Agent
 // and at most one request per second.
 const NOMINATIM = "https://nominatim.openstreetmap.org";
-const USER_AGENT = "SpotScore/0.1 (Seattle Build Day demo app)";
+const USER_AGENT = "Prospect/0.1 (Seattle Build Day demo app)";
 
 let queue: Promise<unknown> = Promise.resolve();
 let lastCall = 0;

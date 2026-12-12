@@ -10,7 +10,7 @@ const ENDPOINTS = [
   "https://overpass.private.coffee/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ];
-const USER_AGENT = "SpotScore/0.1 (Seattle Build Day demo app)";
+const USER_AGENT = "Prospect/0.1 (Seattle Build Day demo app)";
 
 export const COMPETITOR_RADIUS = 800;
 export const WIDE_RADIUS = 1500;
