@@ -8532,5 +8532,3166 @@
     }
    }
   ]
+ },
+ "47.6378,-122.3432,coffee shop": {
+  "savedAt": "2026-12-12T19:41:11.708Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.6377886,
+     "lon": -122.343206,
+     "address": "2100 Dexter Avenue North, Fremont, Seattle",
+     "neighborhood": "Fremont",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/1297521123",
+       "name": "Boathouse Deli",
+       "lat": 47.6353957,
+       "lon": -122.3398693,
+       "distance": 365
+      },
+      {
+       "id": "node/10861762926",
+       "name": "Tea King",
+       "lat": 47.6333279,
+       "lon": -122.3420933,
+       "distance": 503
+      },
+      {
+       "id": "way/226140146",
+       "name": "Conduit Coffee",
+       "lat": 47.6424267,
+       "lon": -122.3437724,
+       "distance": 517
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 3
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 48,
+     "parts": {
+      "transit": 24,
+      "daytime": 4.4,
+      "residents": 18.2,
+      "street": 1.6
+     },
+     "counts": {
+      "busStops": 16,
+      "railStations": 0,
+      "offices": 11,
+      "officeBuildings": 0,
+      "campusesHospitals": 0,
+      "apartmentBuildings": 26,
+      "shops": 8,
+      "foodPlaces": 0
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 50,
+     "bullets": [],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/Zute09lmDcrrdeRq9pWW9A/348s.jpg",
+      "description": "The interior of the Boathouse Deli in Fremont, Seattle is visible, showing empty tables and chairs, a counter with a menu, and track lighting on the ceiling."
+     },
+     "id": "node/1297521123",
+     "status": "scored",
+     "strength": 62,
+     "proximity": 0.6971428571428571,
+     "threat": 43,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": 3.5,
+     "buzz": "low",
+     "strengths": [
+      {
+       "claim": "friendly, hard working owners",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "claim": "quick service",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "claim": "low prices",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "reasonably pricey for the size",
+       "url": "https://www.yelp.com/biz/boathouse-deli-seattle"
+      },
+      {
+       "claim": "limited hours of operation",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/boat-house-deli-657349"
+      }
+     ],
+     "hoursNote": "closed weekends",
+     "evidence": [
+      {
+       "claim": "Friendly, hard working owners",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "claim": "Quick service",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "claim": "Low prices",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "claim": "reasonably pricey for the size",
+       "url": "https://www.yelp.com/biz/boathouse-deli-seattle"
+      },
+      {
+       "claim": "limited hours of operation",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/boat-house-deli-657349"
+      },
+      {
+       "claim": "open Monday through Friday only",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/boat-house-deli-657349"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Boathouse Deli - 1818 Westlake Ave N Ste 215, Seattle - Full Menu ...",
+       "url": "https://boathousedeliseattle.cafecityguide.website"
+      },
+      {
+       "title": "Boathouse Deli - 1818 Westlake Ave N, Seattle, Washington - Yelp",
+       "url": "https://www.yelp.com/biz/boathouse-deli-seattle"
+      },
+      {
+       "title": "Boat House Deli in Seattle — Cozy American Deli Near Lake Union",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/boat-house-deli-657349"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/OvbNdD0jF2sFwKJMZ3YQCg/348s.jpg",
+      "description": "The Conduit Coffee stand in Fremont, Seattle, run by Sarah and Mark, offers coffee and pastries in a charming blue and white structure with a service window and outdoor seating area."
+     },
+     "id": "way/226140146",
+     "status": "scored",
+     "strength": 62,
+     "proximity": 0.5234285714285714,
+     "threat": 32,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": null,
+     "buzz": "low",
+     "strengths": [
+      {
+       "claim": "kindest couple behind the counter",
+       "url": "https://joe.coffee/locations/wa/seattle/conduit-coffee-company-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "where to pick up",
+       "url": "https://joe.coffee/locations/wa/seattle/conduit-coffee-company-seattle"
+      }
+     ],
+     "hoursNote": "closes 3pm; closed Sun, Wed, Sat",
+     "evidence": [
+      {
+       "claim": "the kindest couple behind the counter creates genuine connections",
+       "url": "https://joe.coffee/locations/wa/seattle/conduit-coffee-company-seattle"
+      },
+      {
+       "claim": "not the important piece of information, where to pick up",
+       "url": "https://joe.coffee/locations/wa/seattle/conduit-coffee-company-seattle"
+      }
+     ],
+     "confidence": "low",
+     "sources": [
+      {
+       "title": "Conduit Coffee Company - Seattle, Washington | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/conduit-coffee-company-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/bERX7n1KG35mir59_--0sw/258s.jpg",
+      "description": "Three colorful boba tea drinks from Tea King in Fremont, Seattle—purple, green, and yellow—sit side by side on a wooden table, each layered with tapioca pearls and topped with the shop’s logo."
+     },
+     "id": "node/10861762926",
+     "status": "scored",
+     "strength": 79,
+     "proximity": 0.5394285714285714,
+     "threat": 43,
+     "assumed": false,
+     "sentiment": 85,
+     "rating": 4.3,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "quick and friendly service",
+       "url": "https://frankiapp.com/business/tea-king-12691"
+      },
+      {
+       "claim": "handcrafted in-house",
+       "url": "https://local.yahoo.com/info-227849183-tea-king-seattle"
+      },
+      {
+       "claim": "soft and chewy tapioca pearls",
+       "url": "https://frankiapp.com/business/tea-king-12691"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "limited options",
+       "url": "https://maps.apple.com/place?place-id=I554C7641EBD01662"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "quick and friendly service",
+       "url": "https://frankiapp.com/business/tea-king-12691"
+      },
+      {
+       "claim": "handcrafted in-house",
+       "url": "https://local.yahoo.com/info-227849183-tea-king-seattle"
+      },
+      {
+       "claim": "soft and chewy tapioca pearls",
+       "url": "https://frankiapp.com/business/tea-king-12691"
+      },
+      {
+       "claim": "limited options",
+       "url": "https://maps.apple.com/place?place-id=I554C7641EBD01662"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Tea King in Seattle, WA United States - Apple Maps",
+       "url": "https://maps.apple.com/place?place-id=I554C7641EBD01662"
+      },
+      {
+       "title": "Tea King: 2026 Reviews (Photos & Videos)",
+       "url": "https://frankiapp.com/business/tea-king-12691"
+      },
+      {
+       "title": "Tea King in Seattle, WA – Reviews, Hours, and Contact Details",
+       "url": "https://local.yahoo.com/info-227849183-tea-king-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 68,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Only three competitors nearby, and none is a well-reviewed dedicated coffee shop with long hours",
+      "Conduit Coffee closes at 3pm and is shut three days a week, and Boathouse Deli is closed weekends",
+      "Many apartments and bus stops nearby suggest steady residential and commuter demand"
+     ],
+     "verdict": "This is a mostly residential stretch of Fremont with decent foot traffic from apartments and bus stops, and only a few nearby competitors with limited hours. It looks worth pursuing if you can offer reliable hours and a fuller menu than the nearby options.",
+     "moves": [
+      {
+       "move": "Stay open on weekends so you capture customers the nearby deli cannot serve.",
+       "competitor": "Boathouse Deli",
+       "weakness": "limited hours of operation"
+      },
+      {
+       "move": "Open early and stay open past 3pm, including Wednesdays, Saturdays and Sundays, to take the customers Conduit Coffee turns away.",
+       "competitor": "Conduit Coffee",
+       "weakness": "closes 3pm; closed Sun, Wed, Sat"
+      },
+      {
+       "move": "Offer a wider menu of drinks and food than Tea King so people with different tastes have a reason to choose you.",
+       "competitor": "Tea King",
+       "weakness": "limited options"
+      }
+     ],
+     "risks": [
+      "Tea King is well rated at 4.3 with quick, friendly service, so it could hold on to customers looking for a drink nearby.",
+      "Exposure is only moderate at 48, with no food places or rail stations within 400 m, so walk-in traffic may be thinner than the apartment count suggests."
+     ],
+     "competition": {
+      "score": 85,
+      "sumThreats": 118,
+      "count": 3,
+      "assumedCount": 0
+     },
+     "location": {
+      "score": 63,
+      "label": "Promising",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 48,
+        "weight": 0.35,
+        "points": 16.8
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 85,
+        "weight": 0.3,
+        "points": 25.5
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 68,
+        "weight": 0.2,
+        "points": 13.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 50,
+        "weight": 0.15,
+        "points": 7.5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 23826
+    }
+   }
+  ]
+ },
+ "47.7022,-122.3256,coffee shop": {
+  "savedAt": "2026-12-12T19:41:02.102Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.7021618,
+     "lon": -122.3256389,
+     "address": "10106 3rd Avenue Northeast, Northgate, Seattle",
+     "neighborhood": "Northgate",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/2461755973",
+       "name": "Jewel Box Cafe",
+       "lat": 47.7024574,
+       "lon": -122.3245444,
+       "distance": 88
+      },
+      {
+       "id": "node/9188152637",
+       "name": "Starbucks",
+       "lat": 47.706062,
+       "lon": -122.3249263,
+       "distance": 437
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 2
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 60,
+     "parts": {
+      "transit": 25,
+      "daytime": 17.6,
+      "residents": 14.7,
+      "street": 3
+     },
+     "counts": {
+      "busStops": 14,
+      "railStations": 1,
+      "offices": 14,
+      "officeBuildings": 15,
+      "campusesHospitals": 2,
+      "apartmentBuildings": 21,
+      "shops": 8,
+      "foodPlaces": 7
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 58,
+     "bullets": [
+      {
+       "text": "Kennedy Wilson bought the 295-unit Owl Apartments at 11201 Roosevelt Way NE near the Northgate light rail station, adding residents close to this spot.",
+       "tag": "good",
+       "url": "https://multifamilyaffordablehousing.com/kennedy-wilson-acquires-295-unit-seattle-community-for-83-3m"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_3840,ar_4:3,g_center,f_webp/images/IMG_8553_nmxn6g",
+      "description": "The Northgate Starbucks in Seattle features a two-story building with large windows, outdoor seating, and a distinctive Starbucks sign, surrounded by trees and a gray sky."
+     },
+     "id": "node/9188152637",
+     "status": "scored",
+     "strength": 65,
+     "proximity": 0.6148571428571429,
+     "threat": 40,
+     "assumed": false,
+     "sentiment": 62,
+     "rating": 3.9,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly service",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "gets busy during holiday season",
+       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+      },
+      {
+       "claim": "parking isn't always easy",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "friendly service",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+      },
+      {
+       "claim": "Gets busy during holiday season",
+       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+      },
+      {
+       "claim": "Parking isn't always easy here",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+      }
+     ],
+     "confidence": "low",
+     "sources": [
+      {
+       "title": "STARBUCKS, Seattle - 540 NE Northgate Way, Northgate - Restaurant Reviews - Order Online Food Delivery - Tripadvisor",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4997432-Reviews-Starbucks-Seattle_Washington.html"
+      },
+      {
+       "title": "Starbucks en Seattle - Menú, Reseñas, Fotos",
+       "url": "https://sluurpy.es/seattle/restaurant/3803911/starbucks"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/0e/a8/cf/delicious-coffee-and.jpg?w=1200&h=1200&s=1",
+      "description": "The exterior of the Jewel Box Cafe in Northgate, Seattle is visible, featuring a brown sign with white lettering, open doors, and outdoor seating with red chairs and black tables."
+     },
+     "id": "node/2461755973",
+     "status": "scored",
+     "strength": 72,
+     "proximity": 1,
+     "threat": 72,
+     "assumed": false,
+     "sentiment": 72,
+     "rating": 4.2,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "Delicious coffee",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      },
+      {
+       "claim": "fun place to hang out",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "fireplace turned off",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      },
+      {
+       "claim": "music was a little loud",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      }
+     ],
+     "hoursNote": "closes 9pm per Tripadvisor",
+     "evidence": [
+      {
+       "claim": "Delicious coffee, and a fun place to hang out!",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      },
+      {
+       "claim": "Good food, fireplace turned off.",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      },
+      {
+       "claim": "The music was a little loud and not a good match for the decor.",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "JEWEL BOX CAFE, Seattle - Northgate - Menu, Prices & Restaurant Reviews - Tripadvisor",
+       "url": "https://www.tripadvisor.in/Restaurant_Review-g60878-d3457615-Reviews-Jewel_Box_Cafe-Seattle_Washington.html"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 62,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Only two coffee competitors are in the 800 m search area, and one has low-confidence data",
+      "Jewel Box Cafe is well liked but has comfort complaints (fireplace off, loud music)",
+      "Foot traffic is decent with a rail station, many offices and apartments, and a new 295-unit apartment building nearby"
+     ],
+     "verdict": "This is a fairly busy Northgate spot with a light rail station, offices and lots of apartments close by, and only two coffee competitors nearby. It looks worth pursuing if you can match Jewel Box Cafe's coffee quality while offering a calmer, more comfortable space.",
+     "moves": [
+      {
+       "move": "Offer a quieter, comfortable seating area with background music kept low so people can talk or work.",
+       "competitor": "Jewel Box Cafe",
+       "weakness": "music was a little loud"
+      },
+      {
+       "move": "Stay open past 9pm on some evenings to capture residents and commuters after Jewel Box Cafe has closed.",
+       "competitor": "Jewel Box Cafe",
+       "weakness": "closes 9pm per Tripadvisor"
+      },
+      {
+       "move": "Make parking or quick access easy to find, such as clear signage for nearby parking and a fast pickup option for transit riders.",
+       "competitor": "Starbucks",
+       "weakness": "parking isn't always easy"
+      }
+     ],
+     "risks": [
+      "Jewel Box Cafe is only 88 m away, has a 4.2 rating and well-reviewed coffee, so it will be hard to pull away its regulars.",
+      "Data on Starbucks is low confidence and shows no hours, so the real competitive picture may be tougher than it looks, especially with a busy holiday season."
+     ],
+     "competition": {
+      "score": 86,
+      "sumThreats": 112,
+      "count": 2,
+      "assumedCount": 0
+     },
+     "location": {
+      "score": 68,
+      "label": "Promising",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 60,
+        "weight": 0.35,
+        "points": 21
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 86,
+        "weight": 0.3,
+        "points": 25.8
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 62,
+        "weight": 0.2,
+        "points": 12.4
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 58,
+        "weight": 0.15,
+        "points": 8.7
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 17230
+    }
+   }
+  ]
+ },
+ "47.6614,-122.3160,bakery": {
+  "savedAt": "2026-12-12T19:38:33.758Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.6614308,
+     "lon": -122.3159648,
+     "address": "4501 12th Avenue Northeast, Greek Row, Seattle",
+     "neighborhood": "Greek Row",
+     "businessType": "bakery"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "way/223357451",
+       "name": "Saint Bread",
+       "lat": 47.6505228,
+       "lon": -122.3130381,
+       "distance": 1233
+      },
+      {
+       "id": "node/2462325929",
+       "name": "Hey Bagel",
+       "lat": 47.6620094,
+       "lon": -122.299155,
+       "distance": 1261
+      }
+     ],
+     "radius": 1500,
+     "widened": true,
+     "totalFound": 2
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 98,
+     "parts": {
+      "transit": 25,
+      "daytime": 23.4,
+      "residents": 25,
+      "street": 25
+     },
+     "counts": {
+      "busStops": 21,
+      "railStations": 1,
+      "offices": 6,
+      "officeBuildings": 15,
+      "campusesHospitals": 5,
+      "apartmentBuildings": 79,
+      "shops": 72,
+      "foodPlaces": 61
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 50,
+     "bullets": [],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2462325929",
+     "status": "no_data",
+     "reason": "Search results were not about this business",
+     "strength": null,
+     "proximity": 0.2,
+     "threat": 10,
+     "assumed": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/fb/c8/8f/the-outside-of-the-building.jpg?w=1200&h=1200&s=1",
+      "description": "The Saint Bread shop in Greek Row, Seattle, features a distinctive A-frame design with a large open door, a boat on the porch, and a sign above the entrance, creating a charming and inviting atmosphere for customers."
+     },
+     "id": "way/223357451",
+     "status": "scored",
+     "strength": 83,
+     "proximity": 0.2,
+     "threat": 17,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.3,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "friendly staff",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "lots of covered seats outside",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "long lines",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "mocha is average",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      }
+     ],
+     "hoursNote": "closes 3pm Sundays",
+     "evidence": [
+      {
+       "claim": "Friendly staff and lots of covered seats outside.",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "lots of covered seats outside",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "The coffee was great.",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "Arrive early to avoid long lines as Saint Bread is a popular spot",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "there wasn't a great variety to choose from",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "Mocha is average.",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "claim": "Sunday 7:30AM - 3PM",
+       "url": "https://www.restaurantji.com/wa/seattle/saint-bread-"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "Saint Bread, Seattle, WA - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+       "url": "https://wanderlog.com/place/details/1091032/saint-bread"
+      },
+      {
+       "title": "Saint Bread, Seattle - Menu, Reviews (294), Photos (66) - Restaurantji",
+       "url": "https://www.restaurantji.com/wa/seattle/saint-bread-"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 72,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Only one competitor has review data, and it is over 1.2 km away, so nothing nearby serves the immediate area.",
+      "The one analysed competitor has long lines and an average mocha, which leaves room for faster service and better coffee.",
+      "Foot traffic is very high, with 79 apartment buildings, 21 bus stops and 61 food places within 400 m, which suggests demand exists."
+     ],
+     "verdict": "This spot is in a very busy, dense area with no bakery listed within about 1.2 km, so it looks like a good place for a new bakery. It is worth pursuing, though the one known competitor is well liked and you would need to match its quality.",
+     "moves": [
+      {
+       "move": "Set up a fast grab-and-go counter with pre-bagged pastries and a quick coffee line so customers skip the wait.",
+       "competitor": "Saint Bread",
+       "weakness": "long lines"
+      },
+      {
+       "move": "Make your espresso drinks, especially the mocha, a real selling point and pair them with your pastries.",
+       "competitor": "Saint Bread",
+       "weakness": "mocha is average"
+      },
+      {
+       "move": "Open full hours on Sundays, past 3pm, to catch weekend customers who find the competitor closed.",
+       "competitor": "Saint Bread",
+       "weakness": "closes 3pm Sundays"
+      }
+     ],
+     "risks": [
+      "Saint Bread is rated 4.3 with friendly staff and plenty of covered outdoor seating, so it has a loyal following that may be hard to pull away.",
+      "Hey Bagel has no review data, so its quality and how much it overlaps with a bakery are unknown."
+     ],
+     "competition": {
+      "score": 97,
+      "sumThreats": 27,
+      "count": 2,
+      "assumedCount": 1
+     },
+     "location": {
+      "score": 85,
+      "label": "Strong spot",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 98,
+        "weight": 0.35,
+        "points": 34.3
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 97,
+        "weight": 0.3,
+        "points": 29.1
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 72,
+        "weight": 0.2,
+        "points": 14.4
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 50,
+        "weight": 0.15,
+        "points": 7.5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 30054
+    }
+   }
+  ]
+ },
+ "47.6378,-122.3432,restaurant": {
+  "savedAt": "2026-12-12T19:39:14.003Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.6377886,
+     "lon": -122.343206,
+     "address": "2100 Dexter Avenue North, Fremont, Seattle",
+     "neighborhood": "Fremont",
+     "businessType": "restaurant"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "way/223782724",
+       "name": "Mother India Cuisine",
+       "lat": 47.6329023,
+       "lon": -122.3409244,
+       "distance": 570
+      },
+      {
+       "id": "way/226140209",
+       "name": "Canlis",
+       "lat": 47.6430531,
+       "lon": -122.3467332,
+       "distance": 642
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 2
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 48,
+     "parts": {
+      "transit": 24,
+      "daytime": 4.4,
+      "residents": 18.2,
+      "street": 1.6
+     },
+     "counts": {
+      "busStops": 16,
+      "railStations": 0,
+      "offices": 11,
+      "officeBuildings": 0,
+      "campusesHospitals": 0,
+      "apartmentBuildings": 26,
+      "shops": 8,
+      "foodPlaces": 0
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 50,
+     "bullets": [
+      {
+       "text": "None of the results concern Fremont or a Seattle restaurant site directly; the SeaTac airport permit pause and the Shoreline light rail disruption are in other parts of the region.",
+       "tag": "neutral",
+       "url": "https://mynorthwest.com/local/seatac-airport-permit-6-new/4306577"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/vwGpKGfXRFBpsY4hocZYAQ/348s.jpg",
+      "description": "The interior of Mother India Cuisine in Fremont, Seattle features a yellow wall adorned with posters, a wooden floor, and a bar area with a cash register, where a woman is likely working."
+     },
+     "id": "way/223782724",
+     "status": "scored",
+     "strength": 83,
+     "proximity": 0.46285714285714286,
+     "threat": 38,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.3,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "friendly service",
+       "url": "https://mother-india-cuisine.res-menu.net"
+      },
+      {
+       "claim": "large portions",
+       "url": "https://www.restaurantji.com/wa/seattle/motherindia-cuisine-"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "lacks parking",
+       "url": "https://www.restaurantji.com/wa/seattle/motherindia-cuisine-"
+      },
+      {
+       "claim": "20 minutes late",
+       "url": "https://www.ezcater.com/brand/mother-india-cuisine"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "friendly service",
+       "url": "https://mother-india-cuisine.res-menu.net"
+      },
+      {
+       "claim": "large portions",
+       "url": "https://www.restaurantji.com/wa/seattle/motherindia-cuisine-"
+      },
+      {
+       "claim": "lacks parking",
+       "url": "https://www.restaurantji.com/wa/seattle/motherindia-cuisine-"
+      },
+      {
+       "claim": "20 minutes late",
+       "url": "https://www.ezcater.com/brand/mother-india-cuisine"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Mother India Cuisine: Authentic Indian Flavors in Seattle",
+       "url": "https://mother-india-cuisine.res-menu.net"
+      },
+      {
+       "title": "Mother India Cuisine, Seattle - Menu, Reviews (293), Photos (43) - Restaurantji",
+       "url": "https://www.restaurantji.com/wa/seattle/motherindia-cuisine-"
+      },
+      {
+       "title": "Mother India Cuisine Catering | Delivery Menu from ezCater",
+       "url": "https://www.ezcater.com/brand/mother-india-cuisine"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/aa/f4/08/canlis.jpg?w=1200&h=1200&s=1",
+      "description": "Under a dramatic night sky, the modern glass-and-wood structure of Canlis on Queen Anne glows warmly, revealing diners enjoying fine dining inside while a tall evergreen stands sentinel beside it."
+     },
+     "id": "way/226140209",
+     "status": "scored",
+     "strength": 83,
+     "proximity": 0.38057142857142856,
+     "threat": 32,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": 4.6,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "panoramic views",
+       "url": "https://seekseattle.com/why-is-canlis-regarded-as-seattles-fine-dining-icon-2"
+      },
+      {
+       "claim": "warm, professional service",
+       "url": "https://wanderlog.com/place/details/380856/canlis"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "food is average",
+       "url": "https://www.tripadvisor.ca/Restaurant_Review-g60878-d432552-Reviews-Canlis_Restaurant-Seattle_Washington.html"
+      },
+      {
+       "claim": "reservations are needed for the dining area",
+       "url": "https://seattle.gaycities.com/restaurants/308761-canlis"
+      }
+     ],
+     "hoursNote": "closed Sun-Mon",
+     "evidence": [
+      {
+       "claim": "panoramic views",
+       "url": "https://seekseattle.com/why-is-canlis-regarded-as-seattles-fine-dining-icon-2"
+      },
+      {
+       "claim": "warm, professional service",
+       "url": "https://wanderlog.com/place/details/380856/canlis"
+      },
+      {
+       "claim": "food is average",
+       "url": "https://www.tripadvisor.ca/Restaurant_Review-g60878-d432552-Reviews-Canlis_Restaurant-Seattle_Washington.html"
+      },
+      {
+       "claim": "reservations are needed for the dining area",
+       "url": "https://seattle.gaycities.com/restaurants/308761-canlis"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "Canlis reviews, photos - Fremont - Seattle - GayCities Seattle",
+       "url": "https://seattle.gaycities.com/restaurants/308761-canlis"
+      },
+      {
+       "title": "CANLIS RESTAURANT, Seattle - 2026 Reviews & Information",
+       "url": "https://www.tripadvisor.ca/Restaurant_Review-g60878-d432552-Reviews-Canlis_Restaurant-Seattle_Washington.html"
+      },
+      {
+       "title": "Why Is Canlis Regarded As Seattle’s Fine Dining Icon? 2026 - Seek Seattle",
+       "url": "https://seekseattle.com/why-is-canlis-regarded-as-seattles-fine-dining-icon-2"
+      },
+      {
+       "title": "Canlis, Seattle, WA - Reviews, Ratings, Tips and Why You Should Go – Wanderlog",
+       "url": "https://wanderlog.com/place/details/380856/canlis"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 66,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Only two competitors within 800 m, and both have clear weaknesses in the reviews",
+      "No food places within 400 m of the site, while 26 apartment buildings and 11 offices are nearby",
+      "Canlis is high-end and closed Sun-Mon, so it does not serve everyday diners"
+     ],
+     "verdict": "This is a residential-leaning spot with moderate foot traffic and little direct restaurant competition nearby. It looks worth pursuing if you offer a reliable, easy everyday meal for the apartments and offices around it.",
+     "moves": [
+      {
+       "move": "Offer dependable casual dining and open on Sundays and Mondays to capture neighborhood diners who have no upscale option those days.",
+       "competitor": "Canlis",
+       "weakness": "closed Sun-Mon"
+      },
+      {
+       "move": "Make the food the main draw with a focused menu that is consistently good at a fair price, rather than relying on a view or occasion.",
+       "competitor": "Canlis",
+       "weakness": "food is average"
+      },
+      {
+       "move": "Take walk-ins without reservations so locals can decide to eat on the spot.",
+       "competitor": "Canlis",
+       "weakness": "reservations are needed for the dining area"
+      }
+     ],
+     "risks": [
+      "Exposure is only moderate (48), with no rail stations and no food places nearby, so foot traffic may not build a dining destination quickly.",
+      "Both competitors are well rated (4.3 and 4.6) with loyal strengths in service and portions, so a new restaurant must match that quality."
+     ],
+     "competition": {
+      "score": 91,
+      "sumThreats": 70,
+      "count": 2,
+      "assumedCount": 0
+     },
+     "location": {
+      "score": 65,
+      "label": "Promising",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 48,
+        "weight": 0.35,
+        "points": 16.8
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 91,
+        "weight": 0.3,
+        "points": 27.3
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 66,
+        "weight": 0.2,
+        "points": 13.2
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 50,
+        "weight": 0.15,
+        "points": 7.5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 26658
+    }
+   }
+  ]
+ },
+ "47.6404,-122.3608,coffee shop": {
+  "savedAt": "2026-12-12T19:39:45.669Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.64043920093464,
+     "lon": -122.3607873916626,
+     "address": "2426 3rd Avenue West, Queen Anne, Seattle",
+     "neighborhood": "Queen Anne",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/2019051179",
+       "name": "Caffe Ladro",
+       "lat": 47.6386532,
+       "lon": -122.3571017,
+       "distance": 340
+      },
+      {
+       "id": "node/1774202185",
+       "name": "Starbucks",
+       "lat": 47.6382428,
+       "lon": -122.3570985,
+       "distance": 369
+      },
+      {
+       "id": "node/2349971983",
+       "name": "Café Hagen",
+       "lat": 47.6382407,
+       "lon": -122.356749,
+       "distance": 389
+      },
+      {
+       "id": "node/12421846487",
+       "name": "Starbucks",
+       "lat": 47.6376725,
+       "lon": -122.3566846,
+       "distance": 435
+      },
+      {
+       "id": "way/189443284",
+       "name": "Queen Anne Coffee Co.",
+       "lat": 47.6352114,
+       "lon": -122.3573363,
+       "distance": 636
+      },
+      {
+       "id": "node/10794143073",
+       "name": "Skybowl Cafe",
+       "lat": 47.6346013,
+       "lon": -122.3571813,
+       "distance": 703
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 6
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 30,
+     "parts": {
+      "transit": 19.5,
+      "daytime": 4.6,
+      "residents": 0,
+      "street": 6
+     },
+     "counts": {
+      "busStops": 13,
+      "railStations": 0,
+      "offices": 3,
+      "officeBuildings": 1,
+      "campusesHospitals": 1,
+      "apartmentBuildings": 0,
+      "shops": 18,
+      "foodPlaces": 12
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 45,
+     "bullets": [
+      {
+       "text": "Big Max Burger Co. is closing its Queen Anne restaurant after the building was sold and the lease was offered to another business, which removes one food spot from the neighbourhood.",
+       "tag": "neutral",
+       "url": "https://mynorthwest.com/lifestyle/big-max-burger-queen-anne/4310922"
+      },
+      {
+       "text": "Joe & The Juice, a Danish cafe chain serving coffee and juices, is expanding rapidly across the Seattle area in 2026, which adds nearby competition for a coffee shop.",
+       "tag": "bad",
+       "url": "https://mynorthwest.com/lifestyle/big-max-burger-queen-anne/4310922"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/5d/29/e1/queen-anne-coffee-company.jpg?w=1200&h=1200&s=1",
+      "description": "The storefront of Queen Anne Coffee Co. features a clean white sign with its name in lowercase letters, set beneath large windows and a dark overhang with string lights against a clear blue sky."
+     },
+     "id": "way/189443284",
+     "status": "scored",
+     "strength": 72,
+     "proximity": 0.38742857142857146,
+     "threat": 28,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": null,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly staff",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "claim": "coffee is always excellent",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "claim": "best vegan sandwich",
+       "url": "https://www.happycow.net/reviews/queen-anne-coffee-co-seattle-256351"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "alt milk charge",
+       "url": "https://www.happycow.net/reviews/queen-anne-coffee-co-seattle-256351"
+      },
+      {
+       "claim": "can get busy",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/queen-anne-coffee-company-5e0afa"
+      }
+     ],
+     "hoursNote": "open 7am to 5pm daily",
+     "evidence": [
+      {
+       "claim": "Cozy vibe, friendly staff",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "claim": "The coffee is always excellent.",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "claim": "This place has the best vegan sandwich I have had in Seattle so far",
+       "url": "https://www.happycow.net/reviews/queen-anne-coffee-co-seattle-256351"
+      },
+      {
+       "claim": "there's a large $1 alt milk charge",
+       "url": "https://www.happycow.net/reviews/queen-anne-coffee-co-seattle-256351"
+      },
+      {
+       "claim": "the café can get busy",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/queen-anne-coffee-company-5e0afa"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "Queen Anne Coffee Co. - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/queen-anne-coffee-co-seattle"
+      },
+      {
+       "title": "Queen Anne Coffee Company in Seattle's Queen Anne Neighborhood",
+       "url": "https://www.novacircle.com/spots/north-america/united-states/washington/seattle/seattle-wa/queen-anne-coffee-company-5e0afa"
+      },
+      {
+       "title": "Queen Anne Coffee Co - Seattle Washington Coffee & Tea  - HappyCow",
+       "url": "https://www.happycow.net/reviews/queen-anne-coffee-co-seattle-256351"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/b5/9c/41/cafe-ladro-upper-queen.jpg?w=1200&h=1200&s=1",
+      "description": "Caffe Ladro’s brick exterior in Queen Anne, Seattle, features a hanging sign and awning that announce it as an espresso bar and bakery, with sunlight filtering through nearby tree leaves."
+     },
+     "id": "node/2019051179",
+     "status": "scored",
+     "strength": 85,
+     "proximity": 0.7257142857142858,
+     "threat": 62,
+     "assumed": false,
+     "sentiment": 85,
+     "rating": 4.3,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "Great coffee",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "cozy seating area",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "Prices are a little high",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ],
+     "hoursNote": "open 6am to 6pm daily",
+     "evidence": [
+      {
+       "claim": "Great coffee!",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "nice cozy seating area",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "Prices are a little high",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Caffe Ladro - Upper Queen Anne, 2205 Queen Anne Ave N, Seattle, WA 98109, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://nsmwgokjjnpwwvearwxf.supabase.co/storage/v1/object/public/venue-photos/seattle/9807.jpg",
+      "description": "Inside Skybowl Cafe in Seattle, patrons sit at tables beneath woven pendant lights, chatting and sipping drinks near large windows that look out onto the street, while staff move about near the counter adorned with potted plants."
+     },
+     "id": "node/10794143073",
+     "status": "scored",
+     "strength": 74,
+     "proximity": 0.31085714285714283,
+     "threat": 23,
+     "assumed": false,
+     "sentiment": 78,
+     "rating": null,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "bigger portions",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "friendly service",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "fruits were frozen",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closes 5pm Tue-Sat",
+     "evidence": [
+      {
+       "claim": "way bigger portions than I expected",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "adored the friendly service and cosy atmosphere",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "very cute and cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "All the fruits were frozen",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "the coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "Skybowl Cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/qrjHECwZW6ySYCWLk1u8Mw/348s.jpg",
+      "description": "Inside the Starbucks Queen Anne in Seattle, baristas work behind the counter beneath digital menu boards and a glowing green logo, with customers likely nearby awaiting their orders."
+     },
+     "id": "node/12421846487",
+     "status": "scored",
+     "strength": 57,
+     "proximity": 0.6171428571428572,
+     "threat": 35,
+     "assumed": false,
+     "sentiment": 50,
+     "rating": 3.7,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "baristas are wonderful",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "over roasted coffee beans",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4111534-Reviews-Starbucks-Seattle_Washington.html"
+      }
+     ],
+     "hoursNote": "closes 10:30pm weekdays",
+     "evidence": [
+      {
+       "claim": "baristas are wonderful",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      },
+      {
+       "claim": "over roasted coffee beans",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4111534-Reviews-Starbucks-Seattle_Washington.html"
+      },
+      {
+       "claim": "closes 10:30pm weekdays",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4111534-Reviews-Starbucks-Seattle_Washington.html"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "STARBUCKS, Seattle - 2135 Queen Anne Ave N, Queen Anne - Restaurant Reviews - Order Online Food Delivery - Tripadvisor",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4111534-Reviews-Starbucks-Seattle_Washington.html"
+      },
+      {
+       "title": "Starbucks, 2135 Queen Anne Ave N, Seattle, WA 98109, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/qrjHECwZW6ySYCWLk1u8Mw/348s.jpg",
+      "description": "Inside the Starbucks Queen Anne in Seattle, baristas work behind the counter beneath digital menu boards and a glowing green logo, with customers likely nearby awaiting their orders."
+     },
+     "id": "node/1774202185",
+     "status": "scored",
+     "strength": 60,
+     "proximity": 0.6925714285714286,
+     "threat": 42,
+     "assumed": false,
+     "sentiment": 55,
+     "rating": 3.7,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "baristas are wonderful",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "wasted blank space",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ],
+     "hoursNote": "closes 10:30pm weekdays, 10pm weekends",
+     "evidence": [
+      {
+       "claim": "baristas are wonderful",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      },
+      {
+       "claim": "full of wasted blank space",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Starbucks, 2135 Queen Anne Ave N, Seattle, WA 98109, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/starbucks-coffee-company-12575446"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/21/5c/8a/great-coffee-pastries.jpg?w=900&h=500&s=1",
+      "description": "Café Hagen in Queen Anne, Seattle, features a bright, modern interior with wooden walls, hanging plants, marble-topped tables, and a well-stocked bar lined with bottles and greenery."
+     },
+     "id": "node/2349971983",
+     "status": "scored",
+     "strength": 70,
+     "proximity": 0.6697142857142857,
+     "threat": 47,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": 4,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "warm design",
+       "url": "https://tamanacoffee.com/blogs/coffee-culture/best-coffee-shops-in-queen-anne-seattle"
+      },
+      {
+       "claim": "employees are friendly",
+       "url": "https://maps.apple.com/place?place-id=I51D5330C3D2E8B09"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "very crowded",
+       "url": "https://joe.coffee/locations/wa/seattle/caf-hagen-modern-all-day-cafe-seattle"
+      },
+      {
+       "claim": "not a lot of seating",
+       "url": "https://joe.coffee/locations/wa/seattle/caf-hagen-modern-all-day-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closes 6pm daily",
+     "evidence": [
+      {
+       "claim": "Café Hagen brings a Scandinavian-inspired style into the neighborhood, with specialty coffee, food, warm design, and a calm hygge feeling.",
+       "url": "https://tamanacoffee.com/blogs/coffee-culture/best-coffee-shops-in-queen-anne-seattle"
+      },
+      {
+       "claim": "The employees are friendly.",
+       "url": "https://maps.apple.com/place?place-id=I51D5330C3D2E8B09"
+      },
+      {
+       "claim": "It was very crowded when we went, so not a lot of seating and we had to stand for a while.",
+       "url": "https://joe.coffee/locations/wa/seattle/caf-hagen-modern-all-day-cafe-seattle"
+      },
+      {
+       "claim": "Every Day 7:00AM – 6:00PM",
+       "url": "https://maps.apple.com/place?place-id=I51D5330C3D2E8B09"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Best Coffee Shops in Queen Anne, Seattle: Cozy Cafés, Specialty Coffee, and Neighborhood Culture | Tamana Coffee",
+       "url": "https://tamanacoffee.com/blogs/coffee-culture/best-coffee-shops-in-queen-anne-seattle"
+      },
+      {
+       "title": "Café Hagen Modern All-Day Cafe - Seattle, WA - Joe Coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/caf-hagen-modern-all-day-cafe-seattle"
+      },
+      {
+       "title": "Cafe Hagen in Seattle, WA United States - Apple Maps",
+       "url": "https://maps.apple.com/place?place-id=I51D5330C3D2E8B09"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 48,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Six coffee competitors within 800m, and Caffe Ladro is well liked at 4.3 with only a price complaint",
+      "Most nearby cafes close by 5 or 6pm, leaving evenings open, though Starbucks covers late hours at two locations",
+      "Seating is tight at Café Hagen and some shops get busy, which leaves some room for a roomier cafe"
+     ],
+     "verdict": "This is a crowded coffee area with several well-liked shops, but many close by 5 or 6pm and some are cramped or busy. It is worth pursuing only if you offer evening hours or more seating, because foot traffic is low and a generic coffee shop would struggle.",
+     "moves": [
+      {
+       "move": "Stay open into the evening, past 6pm, so you serve people when Caffe Ladro and most independent cafes have closed.",
+       "competitor": "Caffe Ladro",
+       "weakness": "open 6am to 6pm daily"
+      },
+      {
+       "move": "Lease or design a space with plenty of seating and make it a place to sit and work or meet friends.",
+       "competitor": "Café Hagen",
+       "weakness": "not a lot of seating"
+      },
+      {
+       "move": "Price drinks competitively and include alternative milks at no extra charge.",
+       "competitor": "Queen Anne Coffee Co.",
+       "weakness": "alt milk charge"
+      }
+     ],
+     "risks": [
+      "Exposure is low (30 of 100) with no rail stations and no apartment buildings counted nearby, so you may depend on destination visits rather than walk-ins.",
+      "Joe & The Juice is expanding across Seattle in 2026 and could add another competitor nearby."
+     ],
+     "competition": {
+      "score": 70,
+      "sumThreats": 237,
+      "count": 6,
+      "assumedCount": 0
+     },
+     "location": {
+      "score": 48,
+      "label": "Risky",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 30,
+        "weight": 0.35,
+        "points": 10.5
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 70,
+        "weight": 0.3,
+        "points": 21
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 48,
+        "weight": 0.2,
+        "points": 9.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 45,
+        "weight": 0.15,
+        "points": 6.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 18859
+    }
+   }
+  ]
+ },
+ "47.5990,-122.3067,coffee shop": {
+  "savedAt": "2026-12-12T19:41:12.968Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.5989882,
+     "lon": -122.3067239,
+     "address": "1919 South Jackson Street, Central District, Seattle",
+     "neighborhood": "Central District",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/8652427017",
+       "name": "Cheeky Cafe",
+       "lat": 47.5993477,
+       "lon": -122.310108,
+       "distance": 257
+      },
+      {
+       "id": "node/1999381696",
+       "name": "Broadcast Coffee",
+       "lat": 47.6017892,
+       "lon": -122.306579,
+       "distance": 312
+      },
+      {
+       "id": "node/14253052901",
+       "name": "Coffee TAB",
+       "lat": 47.5994423,
+       "lon": -122.3019797,
+       "distance": 359
+      },
+      {
+       "id": "node/14250324217",
+       "name": "Fresh Cafe",
+       "lat": 47.5955877,
+       "lon": -122.3110344,
+       "distance": 497
+      },
+      {
+       "id": "node/4540146536",
+       "name": "Café Weekend",
+       "lat": 47.594645,
+       "lon": -122.309515,
+       "distance": 526
+      },
+      {
+       "id": "node/10116790048",
+       "name": "Broadcast Coffee Roasters",
+       "lat": 47.5994077,
+       "lon": -122.2989539,
+       "distance": 584
+      },
+      {
+       "id": "node/14250938771",
+       "name": "West Wall Cafe",
+       "lat": 47.5936757,
+       "lon": -122.3109371,
+       "distance": 670
+      },
+      {
+       "id": "node/8681347917",
+       "name": "Hello Em Việt Coffee & Roastery",
+       "lat": 47.5973809,
+       "lon": -122.3154424,
+       "distance": 678
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 10
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 55,
+     "parts": {
+      "transit": 18,
+      "daytime": 11.8,
+      "residents": 21,
+      "street": 4.2
+     },
+     "counts": {
+      "busStops": 12,
+      "railStations": 0,
+      "offices": 6,
+      "officeBuildings": 1,
+      "campusesHospitals": 3,
+      "apartmentBuildings": 30,
+      "shops": 13,
+      "foodPlaces": 8
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 56,
+     "bullets": [
+      {
+       "text": "Kanom Sai, a Central District Asian fusion cafe on 23rd Ave, has closed, which removes one nearby cafe competitor.",
+       "tag": "good",
+       "url": "https://www.capitolhillseattle.com/2026/11/capitol-hill-fooddrink-notes-bodega-bar-el-lugar-to-close-cafe-suliman-reboots-with-chicken-mintish-expansion"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/Ns62Q6HP7IFuUIRXdrU3JQ/258s.jpg",
+      "description": "Fresh Cafe in Seattle’s Central District displays a festive Halloween-themed window with ghost decorations and a “COFFEE” sign beside its entrance."
+     },
+     "id": "node/14250324217",
+     "status": "scored",
+     "strength": 78,
+     "proximity": 0.5462857142857143,
+     "threat": 43,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": 4.8,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "4.8 rating from 44 reviews",
+       "url": "https://guidetoseattle.org/business/fresh-cafe"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "4.8 rating from 44 reviews",
+       "url": "https://guidetoseattle.org/business/fresh-cafe"
+      }
+     ],
+     "confidence": "low",
+     "sources": [
+      {
+       "title": "Fresh Cafe - Guide to Seattle",
+       "url": "https://guidetoseattle.org/business/fresh-cafe"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://media-cdn.tripadvisor.com/media/photo-m/1280/25/81/19/6e/cafe-weekend-outdoor.jpg",
+      "description": "Café Weekend in Seattle’s Central District features a cozy storefront with white outdoor tables and chairs, large windows displaying its menu of espresso, tea, and pastries, and a tree with red leaves framing the entrance at 851."
+     },
+     "id": "node/4540146536",
+     "status": "scored",
+     "strength": 76,
+     "proximity": 0.5131428571428571,
+     "threat": 39,
+     "assumed": false,
+     "sentiment": 85,
+     "rating": 3.9,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly service",
+       "url": "https://maps.apple.com/place?place-id=ID433F649B5208B84"
+      },
+      {
+       "claim": "great coffee",
+       "url": "https://cafe-weekend.menufyy.com"
+      },
+      {
+       "claim": "excellent banana bread",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4714474-Reviews-Cafe_Weekend-Seattle_Washington.html"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "cafe is a bit small",
+       "url": "https://www.mapquest.com/us/washington/cafe-weekend-346074981"
+      },
+      {
+       "claim": "closes at 2pm",
+       "url": "https://maps.apple.com/place?place-id=ID433F649B5208B84"
+      }
+     ],
+     "hoursNote": "closes 2pm",
+     "evidence": [
+      {
+       "claim": "friendly service",
+       "url": "https://maps.apple.com/place?place-id=ID433F649B5208B84"
+      },
+      {
+       "claim": "great coffee",
+       "url": "https://cafe-weekend.menufyy.com"
+      },
+      {
+       "claim": "excellent banana bread",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4714474-Reviews-Cafe_Weekend-Seattle_Washington.html"
+      },
+      {
+       "claim": "cafe is a bit small",
+       "url": "https://www.mapquest.com/us/washington/cafe-weekend-346074981"
+      },
+      {
+       "claim": "closes at 2pm",
+       "url": "https://maps.apple.com/place?place-id=ID433F649B5208B84"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "café weekend in Seattle, WA United States - Apple Maps",
+       "url": "https://maps.apple.com/place?place-id=ID433F649B5208B84"
+      },
+      {
+       "title": "Café Weekend, 851 Hiawatha Pl S, Seattle, WA 98144, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/cafe-weekend-346074981"
+      },
+      {
+       "title": "Cafe Weekend | Your Cozy Coffee Retreat in Seattle",
+       "url": "https://cafe-weekend.menufyy.com"
+      },
+      {
+       "title": "CAFÉ WEEKEND, Seattle - Menu, Prices & Restaurant Reviews",
+       "url": "https://www.tripadvisor.com/Restaurant_Review-g60878-d4714474-Reviews-Cafe_Weekend-Seattle_Washington.html"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/50/fc/7b/broadcast-coffee.jpg?w=1100&h=1100&s=1",
+      "description": "The storefront of Broadcast Coffee Roasters in Seattle’s Central District features a bold black sign with white lettering above glass doors marked with the address 6515, a glowing red “OPEN” neon sign, and a rainbow-colored window decal, all set against a red brick facade with outdoor seating nearby."
+     },
+     "id": "node/10116790048",
+     "status": "scored",
+     "strength": 75,
+     "proximity": 0.44685714285714284,
+     "threat": 34,
+     "assumed": false,
+     "sentiment": 78,
+     "rating": 4.2,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "accessible local roaster",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "fruity single-origin notes",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "good value for price",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "hit or miss",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "accessible local roaster",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "fruity single-origin notes",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "good value for price",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "hit or miss",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "claim": "4.2 (183 reviews)",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_loc=Central+District%2C+Seattle%2C+WA+98122"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Broadcast Coffee Reviews & Ratings · Seattle, WA; Cherrybook",
+       "url": "https://cherrybookcoffee.com/roaster/broadcast"
+      },
+      {
+       "title": "THE BEST 10 COFFEE & TEA NEAR CENTRAL DISTRICT ... - Yelp",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_loc=Central+District%2C+Seattle%2C+WA+98122"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/NQMzark3YZuPRS3QRRmuqw/258s.jpg",
+      "description": "Cheeky Cafe in Seattle’s Central District features a bright blue sign with a playful logo above its glass front door, where a small outdoor table and chair sit beside a sidewalk sandwich board advertising its offerings."
+     },
+     "id": "node/8652427017",
+     "status": "scored",
+     "strength": 81,
+     "proximity": 0.8205714285714285,
+     "threat": 66,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.8,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly workers",
+       "url": "https://cheeky-cafe.menu-world.com"
+      },
+      {
+       "claim": "cinnamon fry bread",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "bathroom has seen better days",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closed Mondays",
+     "evidence": [
+      {
+       "claim": "super friendly workers",
+       "url": "https://cheeky-cafe.menu-world.com"
+      },
+      {
+       "claim": "the food is always consistently great year after year",
+       "url": "https://cheeky-cafe.menu-world.com"
+      },
+      {
+       "claim": "The absolute standout, though, was the cinnamon fry bread.",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      },
+      {
+       "claim": "having to order up at the counter before you sit down",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      },
+      {
+       "claim": "Bathroom has seen better days",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      },
+      {
+       "claim": "wait times can stretch during peak hours",
+       "url": "https://cheeky-cafe.hey-restaurants.com"
+      },
+      {
+       "claim": "Mon Closed",
+       "url": "https://www.skymilesdining.com/merchants/129784"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Cheeky Cafe - Seattle, WA",
+       "url": "https://www.skymilesdining.com/merchants/129784"
+      },
+      {
+       "title": "Cheeky Cafe: Your Local Asian Fusion Destination for Comfort Food Brunch",
+       "url": "https://cheeky-cafe.menu-world.com"
+      },
+      {
+       "title": "Cheeky Cafe - Unique Dining Experience at Seattle’s Trendy Restaurant",
+       "url": "https://cheeky-cafe.hey-restaurants.com"
+      },
+      {
+       "title": "Cheeky Cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/cheeky-cafe-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/88/09/02/broadcast-coffee.jpg?w=1200&h=1200&s=1",
+      "description": "The storefront of Broadcast Coffee in Seattle’s Central District features a clean white sign above large glass windows, with a brick pillar and a green street sign for 20th Avenue visible nearby."
+     },
+     "id": "node/1999381696",
+     "status": "scored",
+     "strength": 74,
+     "proximity": 0.7577142857142857,
+     "threat": 56,
+     "assumed": false,
+     "sentiment": 78,
+     "rating": 4.1,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "high ceilings and spacious feel",
+       "url": "https://maps.apple.com/place?place-id=I9DB48720202C3C59"
+      },
+      {
+       "claim": "beer and hard cider",
+       "url": "https://www.theinfatuation.com/seattle/reviews/broadcast-coffee"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "high ceilings and spacious feel",
+       "url": "https://maps.apple.com/place?place-id=I9DB48720202C3C59"
+      },
+      {
+       "claim": "beer and hard cider",
+       "url": "https://www.theinfatuation.com/seattle/reviews/broadcast-coffee"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Broadcast Coffee",
+       "url": "https://maps.apple.com/place?place-id=I9DB48720202C3C59"
+      },
+      {
+       "title": "Broadcast Coffee - Review - Central District - Seattle - The Infatuation",
+       "url": "https://www.theinfatuation.com/seattle/reviews/broadcast-coffee"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://whatnow.com/wp-content/uploads/2026/07/6a303012d5b1532277838b76_coffee-tab-p22-1.jpg",
+      "description": "The interior of Coffee TAB in Seattle’s Central District features a modern counter with a bold black-and-white geometric pattern, espresso machines, retail merchandise on a pegboard, and a large mural of coffee cherries on the back wall."
+     },
+     "id": "node/14253052901",
+     "status": "scored",
+     "strength": 72,
+     "proximity": 0.704,
+     "threat": 51,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": null,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "the staff was very friendly",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      },
+      {
+       "claim": "single-origin espresso",
+       "url": "https://teamupseattle.com/blog/the-errand-map-around-23rd-and-jackson-redrawn-for-fall-2026"
+      },
+      {
+       "claim": "loads of natural light",
+       "url": "https://axios.com/local/seattle/2026/09/21/coffee-tab-barista-training-23rd-jackson-central-district"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "milk foam was frothed for too long",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      },
+      {
+       "claim": "coffee doesn’t taste good",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      }
+     ],
+     "hoursNote": "7am-3pm daily",
+     "evidence": [
+      {
+       "claim": "The staff was very friendly",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      },
+      {
+       "claim": "The menu covers single-origin espresso",
+       "url": "https://teamupseattle.com/blog/the-errand-map-around-23rd-and-jackson-redrawn-for-fall-2026"
+      },
+      {
+       "claim": "floor-to-ceiling windows provide loads of natural light",
+       "url": "https://axios.com/local/seattle/2026/09/21/coffee-tab-barista-training-23rd-jackson-central-district"
+      },
+      {
+       "claim": "milk foam was frothed for too long",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      },
+      {
+       "claim": "coffee doesn’t taste good",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "23rd and Jackson: Explore Central District Coffee TAB | TeamUp Seattle",
+       "url": "https://teamupseattle.com/blog/the-errand-map-around-23rd-and-jackson-redrawn-for-fall-2026"
+      },
+      {
+       "title": "Coffee TAB opens in former Starbucks space in Central District",
+       "url": "https://axios.com/local/seattle/2026/09/21/coffee-tab-barista-training-23rd-jackson-central-district"
+      },
+      {
+       "title": "Coffee TAB - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/coffee-tab-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/MwuUa-QIgbYFJ6qJgrbCVA/258s.jpg",
+      "description": "The exterior of Little Saigon Creative, a Vietnamese-owned coffee roastery in Seattle's Central District, features a prominent yellow sign with the company name and a black sign below it displaying \"Hello Em\" in English and Vietnamese."
+     },
+     "id": "node/8681347917",
+     "status": "scored",
+     "strength": 90,
+     "proximity": 0.3394285714285714,
+     "threat": 31,
+     "assumed": false,
+     "sentiment": 88,
+     "rating": 4.7,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "egg coffee",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "claim": "banh mi sandwiches",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "on the higher side",
+       "url": "https://joe.coffee/locations/wa/seattle/hello-em-vi-t-coffee-roastery-seattle"
+      },
+      {
+       "claim": "surrounding area isn't so great",
+       "url": "https://joe.coffee/locations/wa/seattle/hello-em-vi-t-coffee-roastery-seattle"
+      }
+     ],
+     "hoursNote": "closes 4pm Mon-Fri",
+     "evidence": [
+      {
+       "claim": "egg coffee",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "claim": "banh mi sandwiches",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "claim": "The price lean a bit on the higher side",
+       "url": "https://joe.coffee/locations/wa/seattle/hello-em-vi-t-coffee-roastery-seattle"
+      },
+      {
+       "claim": "The surrounding area isn't so great",
+       "url": "https://joe.coffee/locations/wa/seattle/hello-em-vi-t-coffee-roastery-seattle"
+      },
+      {
+       "claim": "closes 4pm Mon-Fri",
+       "url": "https://brewatlas.co/seattle/cafes/hello-em-viet-coffee-roastery-downtown-seattle"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "Hello Em Việt Coffee & Roastery - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/hello-em-vi-t-coffee-roastery-seattle"
+      },
+      {
+       "title": "Laptop Friendly Cafe - Hello Em Việt Coffee & Roastery, Seattle",
+       "url": "https://laptopfriendlycafe.com/cafes/seattle/hello-em-viet-coffee-roastery"
+      },
+      {
+       "title": "Hello Em Việt Coffee & Roastery: Specialty Coffee in Downtown Seattle, Seattle | BrewAtlas",
+       "url": "https://brewatlas.co/seattle/cafes/hello-em-viet-coffee-roastery-downtown-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/3H5F8CWrThg47UqJbjCOUQ/348s.jpg",
+      "description": "The West Wall Cafe in Seattle’s Central District features a cozy interior with a long wooden table, a brown leather sofa, bright yellow armchairs, and a warm wood-paneled wall adorned with art and shelves."
+     },
+     "id": "node/14250938771",
+     "status": "scored",
+     "strength": 79,
+     "proximity": 0.34857142857142853,
+     "threat": 28,
+     "assumed": false,
+     "sentiment": 82,
+     "rating": 4.4,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly staff",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "claim": "fast service",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "claim": "good food and drinks",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "smell of pizza",
+       "url": "https://joe.coffee/locations/wa/seattle/west-wall-cafe-seattle"
+      },
+      {
+       "claim": "inconsistent",
+       "url": "https://joe.coffee/locations/wa/seattle/west-wall-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closes 10PM weekdays, 9PM weekends",
+     "evidence": [
+      {
+       "claim": "friendly staff",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "claim": "Fast service is a strong point",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "claim": "Good food and drinks",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "claim": "The smell of pizza while u workout in the fitness area is far from ideal.",
+       "url": "https://joe.coffee/locations/wa/seattle/west-wall-cafe-seattle"
+      },
+      {
+       "claim": "it can be a little inconsistent how they serve it",
+       "url": "https://joe.coffee/locations/wa/seattle/west-wall-cafe-seattle"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "West Wall Cafe, Seattle - Restaurant menu, prices and reviews",
+       "url": "https://restaurantguru.com/West-Wall-Seattle"
+      },
+      {
+       "title": "West Wall Cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/west-wall-cafe-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 38,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Eight coffee competitors within 800 m, most rated 4.1 to 4.8 with friendly staff and good coffee",
+      "Weaknesses are mostly small, but several nearby cafes close early (Café Weekend at 2pm, Coffee TAB at 3pm, Hello Em at 4pm on weekdays)",
+      "Foot traffic is decent with 30 apartment buildings and 12 bus stops within 400 m, and one nearby cafe has recently closed"
+     ],
+     "verdict": "This is a busy residential stretch with plenty of well-liked coffee shops already nearby, so a new shop would be entering a crowded and quality-focused market. It is worth pursuing only if you plan to fill a specific gap, mainly afternoon and evening hours or more seating.",
+     "moves": [
+      {
+       "move": "Stay open into the late afternoon and evening, since several well-rated cafes nearby shut by mid-afternoon.",
+       "competitor": "Café Weekend",
+       "weakness": "closes at 2pm"
+      },
+      {
+       "move": "Offer a roomier cafe with enough seating for people who want to stay and work or meet friends.",
+       "competitor": "Café Weekend",
+       "weakness": "cafe is a bit small"
+      },
+      {
+       "move": "Make espresso drinks consistently well, with properly textured milk and a good-tasting shot, and train staff on this before opening.",
+       "competitor": "Coffee TAB",
+       "weakness": "milk foam was frothed for too long"
+      }
+     ],
+     "risks": [
+      "Competitors are strong and well-reviewed, such as Cheeky Cafe at 4.8 and Hello Em at 4.7, so winning regulars will be hard.",
+      "Foot traffic is only moderate, with an exposure score of 55, so you may rely on drawing people in rather than catching passers-by."
+     ],
+     "competition": {
+      "score": 57,
+      "sumThreats": 348,
+      "count": 8,
+      "assumedCount": 0
+     },
+     "location": {
+      "score": 52,
+      "label": "Risky",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 55,
+        "weight": 0.35,
+        "points": 19.3
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 57,
+        "weight": 0.3,
+        "points": 17.1
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 38,
+        "weight": 0.2,
+        "points": 7.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 56,
+        "weight": 0.15,
+        "points": 8.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 26578
+    }
+   }
+  ]
+ },
+ "47.6301,-122.3599,coffee shop": {
+  "savedAt": "2026-12-12T19:42:37.934Z",
+  "events": [
+   {
+    "event": "site",
+    "data": {
+     "lat": 47.63010701181447,
+     "lon": -122.35986208056916,
+     "address": "211 West Comstock Street, Queen Anne, Seattle",
+     "neighborhood": "Queen Anne",
+     "businessType": "coffee shop"
+    }
+   },
+   {
+    "event": "competitors",
+    "data": {
+     "items": [
+      {
+       "id": "node/1970840830",
+       "name": "Mon Chou",
+       "lat": 47.6322072,
+       "lon": -122.361613,
+       "distance": 268
+      },
+      {
+       "id": "node/1970840826",
+       "name": "Caffe Vita",
+       "lat": 47.6324599,
+       "lon": -122.360822,
+       "distance": 271
+      },
+      {
+       "id": "node/13241283801",
+       "name": "Coffee Blend & Kicks",
+       "lat": 47.6321791,
+       "lon": -122.3569905,
+       "distance": 315
+      },
+      {
+       "id": "node/14363386901",
+       "name": "Emme",
+       "lat": 47.6321887,
+       "lon": -122.3569897,
+       "distance": 316
+      },
+      {
+       "id": "node/2400859468",
+       "name": "Orange Goose Coffee",
+       "lat": 47.6258161,
+       "lon": -122.3570265,
+       "distance": 522
+      },
+      {
+       "id": "node/10794143073",
+       "name": "Skybowl Cafe",
+       "lat": 47.6346013,
+       "lon": -122.3571813,
+       "distance": 539
+      },
+      {
+       "id": "node/2355478095",
+       "name": "Caffe Ladro",
+       "lat": 47.6253524,
+       "lon": -122.356509,
+       "distance": 585
+      },
+      {
+       "id": "node/2400860585",
+       "name": "Café GoldInBlack",
+       "lat": 47.6251992,
+       "lon": -122.356884,
+       "distance": 590
+      }
+     ],
+     "radius": 800,
+     "widened": false,
+     "totalFound": 14
+    }
+   },
+   {
+    "event": "exposure",
+    "data": {
+     "score": 45,
+     "parts": {
+      "transit": 18,
+      "daytime": 3.8,
+      "residents": 18.9,
+      "street": 4.6
+     },
+     "counts": {
+      "busStops": 12,
+      "railStations": 0,
+      "offices": 2,
+      "officeBuildings": 0,
+      "campusesHospitals": 1,
+      "apartmentBuildings": 27,
+      "shops": 16,
+      "foodPlaces": 7
+     },
+     "radius": 400
+    }
+   },
+   {
+    "event": "momentum",
+    "data": {
+     "score": 50,
+     "bullets": [
+      {
+       "text": "Sound Transit's preferred Ballard light rail route could displace up to 113 businesses, but it concerns Ballard rather than Queen Anne and the project is still only proposed.",
+       "tag": "neutral",
+       "url": "https://www.king5.com/article/money/business/ballard-light-rail-extension-could-displace-113-seattle-businesses/281-d27281b9-d8fe-474f-8ee3-6f0d16f66d9b"
+      }
+     ],
+     "unavailable": false
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/b5/9c/41/cafe-ladro-upper-queen.jpg?w=1200&h=1200&s=1",
+      "description": "Caffe Ladro’s brick exterior in Queen Anne, Seattle, features a hanging sign and awning that announce it as an espresso bar and bakery, with sunlight filtering through nearby tree leaves."
+     },
+     "id": "node/2355478095",
+     "status": "scored",
+     "strength": 86,
+     "proximity": 0.44571428571428573,
+     "threat": 38,
+     "assumed": false,
+     "sentiment": 85,
+     "rating": null,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "Great coffee",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": "6am-6pm daily",
+     "evidence": [
+      {
+       "claim": "Great coffee",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "friendly staff",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      },
+      {
+       "claim": "Prices are a little high",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ],
+     "confidence": "low",
+     "sources": [
+      {
+       "title": "Caffe Ladro - Upper Queen Anne, 2205 Queen Anne Ave N, Seattle, WA 98109, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/caffe-ladro-upper-queen-anne-12576279"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/r58-zLe2k_hYAFGJ1KVRQQ/348s.jpg",
+      "description": "Inside Emme Queen Anne in Seattle, patrons sit at a light wood bar and nearby tables under warm pendant lights, surrounded by arched ceilings and large windows that let in natural light."
+     },
+     "id": "node/14363386901",
+     "status": "scored",
+     "strength": 68,
+     "proximity": 0.7531428571428571,
+     "threat": 51,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": null,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "plenty of seating",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      },
+      {
+       "claim": "strawberry matcha",
+       "url": "https://www.corner.inc/place/pTpz1KN8kJED"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "extremely limited drinks menu",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      },
+      {
+       "claim": "mixed customer service",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      }
+     ],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "Spacious café with plenty of seating",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      },
+      {
+       "claim": "The strawberry matcha with cream top is the move",
+       "url": "https://www.corner.inc/place/pTpz1KN8kJED"
+      },
+      {
+       "claim": "Reviewer says extremely limited drinks menu",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      },
+      {
+       "claim": "Reviewer notes mixed customer service, with some baristas giving a lackluster greeting",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "EMME - Updated December 2026 - 11 Reviews - 52 Photos - 1417 Queen Anne Ave N, Seattle, Washington - Coffee & Tea - Phone Number - Yelp",
+       "url": "https://m.yelp.com/biz/emme-seattle-2"
+      },
+      {
+       "title": "EMME · matcha cafe, Queen Anne, Seattle | Corner",
+       "url": "https://www.corner.inc/place/pTpz1KN8kJED"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://explorewashingtonstate.com/wp-content/uploads/2026/10/caffe-vita-queen-anne-seattle-jpg.jpg",
+      "description": "Caffe Vita’s Queen Anne Seattle location features a dark gray facade with a bright orange door, a black hanging sign, and several black Adirondack chairs arranged on the sidewalk under a modern awning, with its name and “EST. 1995” visible in gold lettering on the window."
+     },
+     "id": "node/1970840826",
+     "status": "scored",
+     "strength": 68,
+     "proximity": 0.8045714285714286,
+     "threat": 55,
+     "assumed": false,
+     "sentiment": 70,
+     "rating": 3.8,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly staff",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_near=queen-anne-coffee-co-seattle-3"
+      },
+      {
+       "claim": "great seating options",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_near=queen-anne-coffee-co-seattle-3"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": "closes 6pm",
+     "evidence": [
+      {
+       "claim": "All in all, a wonderful coffee shop with great seating options and friendly staff.",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_near=queen-anne-coffee-co-seattle-3"
+      },
+      {
+       "claim": "All in all, a wonderful coffee shop with great seating options and friendly staff.",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_near=queen-anne-coffee-co-seattle-3"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "The Best 10 Coffee & Tea near Queen Anne Coffee in Seattle, WA - Yelp",
+       "url": "https://www.yelp.com/search?cflt=coffee&find_near=queen-anne-coffee-co-seattle-3"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/5XR6VyjI_8KvcdpdfPu1wA/348s.jpg",
+      "description": "Mon Chou, a Queen Anne Seattle establishment, features a brick facade with large windows displaying its name, accompanied by mint-green outdoor seating and a warmly lit interior visible through the glass."
+     },
+     "id": "node/1970840830",
+     "status": "scored",
+     "strength": 75,
+     "proximity": 0.808,
+     "threat": 61,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": 4.1,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "best espresso",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      },
+      {
+       "claim": "pastries are amazing",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      },
+      {
+       "claim": "best hollandaise sauce",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": "closes 2pm",
+     "evidence": [
+      {
+       "claim": "The best espresso you can find in town",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      },
+      {
+       "claim": "The pastries are amazing too",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      },
+      {
+       "claim": "The best hollandaise sauce I have ever tasted",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      },
+      {
+       "claim": "Wed – Fri 7:00AM – 2:00PM",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Mon Chou in Seattle, WA United States - Apple Maps",
+       "url": "https://maps.apple.com/place?place-id=I78F1BA9F9F92D80F"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://nsmwgokjjnpwwvearwxf.supabase.co/storage/v1/object/public/venue-photos/seattle/9807.jpg",
+      "description": "Inside Skybowl Cafe in Seattle, patrons sit at tables beneath woven pendant lights, chatting and sipping drinks near large windows that look out onto the street, while staff move about near the counter adorned with potted plants."
+     },
+     "id": "node/10794143073",
+     "status": "scored",
+     "strength": 78,
+     "proximity": 0.49828571428571433,
+     "threat": 39,
+     "assumed": false,
+     "sentiment": 75,
+     "rating": 4.8,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "friendly service",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "quite expensive",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "hoursNote": "closes 5pm most days",
+     "evidence": [
+      {
+       "claim": "friendly service",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "cozy interior",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "coffee machine broke down",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      },
+      {
+       "claim": "quite expensive",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Skybowl Cafe - Seattle, WA | joe coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/skybowl-cafe-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "id": "node/2400860585",
+     "status": "no_data",
+     "reason": "Search results were not about this business",
+     "strength": null,
+     "proximity": 0.43999999999999995,
+     "threat": 22,
+     "assumed": true
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://s3-media0.fl.yelpcdn.com/bphoto/EBH5oKfLaCE30gTk0Uo84w/348s.jpg",
+      "description": "The Queen Anne Seattle coffee shop, Coffee Blend & Kicks, features a purple wall with a menu screen, black cabinets, and various coffee-making equipment, including a large coffee machine and a smaller one, with bags of coffee beans and paper bags nearby."
+     },
+     "id": "node/13241283801",
+     "status": "scored",
+     "strength": 72,
+     "proximity": 0.7542857142857142,
+     "threat": 54,
+     "assumed": false,
+     "sentiment": 72,
+     "rating": 4.2,
+     "buzz": "medium",
+     "strengths": [
+      {
+       "claim": "cozy spot",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "prompt and friendly",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "high quality coffee",
+       "url": "https://joe.coffee/locations/wa/seattle/blend-coffee-kicks-seattle"
+      }
+     ],
+     "weaknesses": [
+      {
+       "claim": "avocado toast was not to my preference",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "not aligned with their posted hours",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      }
+     ],
+     "hoursNote": "actual hours differ from posted",
+     "evidence": [
+      {
+       "claim": "It's a cozy spot",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "Service was very prompt and friendly",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "high quality coffee and pastries",
+       "url": "https://joe.coffee/locations/wa/seattle/blend-coffee-kicks-seattle"
+      },
+      {
+       "claim": "my avocado toast was not to my preference",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "claim": "its not aligned with their posted hours",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      }
+     ],
+     "confidence": "medium",
+     "sources": [
+      {
+       "title": "Blend Coffee & Kicks - CLOSED, 1417 Queen Anne Ave N, Ste 101B, Seattle, WA 98109, US - MapQuest",
+       "url": "https://www.mapquest.com/us/washington/blend-coffee-kicks-748280053"
+      },
+      {
+       "title": "Blend Coffee & Kicks - Seattle, WA",
+       "url": "https://joe.coffee/locations/wa/seattle/blend-coffee-kicks-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "competitor_score",
+    "data": {
+     "photo": {
+      "url": "https://res.cloudinary.com/the-infatuation/image/upload/c_fill,w_3840,ar_4:3,g_center,f_webp/images/Seattle_OrangeGooseCoffee_Exterior_AimeeRizzo_KPEDIT_05_mzhiee",
+      "description": "The Orange Goose Coffee shop in Queen Anne, Seattle, features a distinctive red door and large windows, with outdoor seating and a parking lot visible nearby."
+     },
+     "id": "node/2400859468",
+     "status": "scored",
+     "strength": 82,
+     "proximity": 0.5177142857142858,
+     "threat": 42,
+     "assumed": false,
+     "sentiment": 80,
+     "rating": null,
+     "buzz": "high",
+     "strengths": [
+      {
+       "claim": "Great studying space",
+       "url": "https://www.yelp.com/biz/orange-goose-coffee-seattle"
+      },
+      {
+       "claim": "friendly service",
+       "url": "https://www.yelp.com/biz/orange-goose-coffee-seattle"
+      }
+     ],
+     "weaknesses": [],
+     "hoursNote": null,
+     "evidence": [
+      {
+       "claim": "Great studying space",
+       "url": "https://www.yelp.com/biz/orange-goose-coffee-seattle"
+      },
+      {
+       "claim": "friendly service",
+       "url": "https://www.yelp.com/biz/orange-goose-coffee-seattle"
+      }
+     ],
+     "confidence": "high",
+     "sources": [
+      {
+       "title": "ORANGE GOOSE COFFEE - Updated December 2026 - 23 Reviews",
+       "url": "https://www.yelp.com/biz/orange-goose-coffee-seattle"
+      }
+     ]
+    }
+   },
+   {
+    "event": "verdict",
+    "data": {
+     "gap": 48,
+     "gapAssumed": false,
+     "gapReasons": [
+      "Several well-liked coffee shops within 600m, including strong ones like Caffe Ladro and Orange Goose, with few recorded weaknesses",
+      "Early closing times at Mon Chou (2pm), Skybowl (5pm) and Caffe Vita (6pm) leave evenings open",
+      "Emme's limited drinks menu and Skybowl's high prices and broken coffee machine show some room on menu and value"
+     ],
+     "verdict": "This is a residential spot with many apartments and bus stops nearby, but it already has several liked coffee shops within a few minutes' walk. It is worth pursuing only if you plan to stand out on evening hours or drink variety, not by being another standard coffee shop.",
+     "moves": [
+      {
+       "move": "Stay open into the evening, past 6pm, to serve the many nearby apartments when the closest cafes have shut.",
+       "competitor": "Caffe Vita",
+       "weakness": "closes 6pm"
+      },
+      {
+       "move": "Offer a wide drinks menu with espresso drinks, teas, matcha and seasonal specials, so people who find nearby menus thin have a reason to come.",
+       "competitor": "Emme",
+       "weakness": "extremely limited drinks menu"
+      },
+      {
+       "move": "Price drinks at a fair neighborhood level and keep your equipment serviced, with a backup plan so the espresso machine never stops service.",
+       "competitor": "Skybowl Cafe",
+       "weakness": "quite expensive"
+      }
+     ],
+     "risks": [
+      "Seven analysed coffee shops sit within about 600m, with six more not analysed, so you would be competing for the same customers against places reviewers like.",
+      "Foot traffic exposure is moderate at 45, with no rail station and few offices, so demand relies mostly on residents and bus riders."
+     ],
+     "competition": {
+      "score": 55,
+      "sumThreats": 362,
+      "count": 8,
+      "assumedCount": 1
+     },
+     "location": {
+      "score": 49,
+      "label": "Risky",
+      "parts": [
+       {
+        "key": "exposure",
+        "label": "Exposure",
+        "score": 45,
+        "weight": 0.35,
+        "points": 15.7
+       },
+       {
+        "key": "competition",
+        "label": "Competition",
+        "score": 55,
+        "weight": 0.3,
+        "points": 16.5
+       },
+       {
+        "key": "gap",
+        "label": "Gap in the market",
+        "score": 48,
+        "weight": 0.2,
+        "points": 9.6
+       },
+       {
+        "key": "momentum",
+        "label": "Momentum",
+        "score": 50,
+        "weight": 0.15,
+        "points": 7.5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "event": "done",
+    "data": {
+     "complete": true,
+     "ms": 20782
+    }
+   }
+  ]
  }
 }

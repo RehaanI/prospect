@@ -41,12 +41,15 @@ type Action =
   | { type: "start"; pin: { lat: number; lon: number } }
   | { type: "event"; event: string; data: unknown }
   | { type: "fail"; message: string }
+  | { type: "load"; state: AnalysisState }
   | { type: "end" };
 
 function reducer(state: AnalysisState, action: Action): AnalysisState {
   switch (action.type) {
     case "start":
       return { ...initial, status: "running", pin: action.pin };
+    case "load":
+      return action.state;
     case "fail":
       return { ...state, status: "done", error: action.message };
     case "end":
@@ -81,6 +84,59 @@ function reducer(state: AnalysisState, action: Action): AnalysisState {
   }
 }
 
+/** Runs one scan on the server and hands each event to `onEvent` as it arrives. */
+async function streamAnalysis(
+  lat: number,
+  lon: number,
+  businessType: string,
+  onEvent: (event: string, data: unknown) => void,
+  signal: AbortSignal,
+): Promise<void> {
+  const demo = new URLSearchParams(window.location.search).get("demo") === "1";
+  const res = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ lat, lon, businessType, demo }),
+    signal,
+  });
+  if (!res.ok || !res.body) {
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(body?.error ?? "The analysis could not start. Try again.");
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let cut: number;
+    while ((cut = buffer.indexOf("\n\n")) >= 0) {
+      const chunk = buffer.slice(0, cut);
+      buffer = buffer.slice(cut + 2);
+      const event = /^event: (.+)$/m.exec(chunk)?.[1];
+      const data = /^data: (.+)$/m.exec(chunk)?.[1];
+      if (event && data) onEvent(event, JSON.parse(data));
+    }
+  }
+}
+
+/**
+ * A full scan that runs out of sight and returns the finished result, so it can be opened
+ * later without scanning again. Used for the best areas on the heat map.
+ */
+export async function scanInBackground(
+  lat: number,
+  lon: number,
+  businessType: string,
+  signal: AbortSignal,
+): Promise<AnalysisState> {
+  let state = reducer(initial, { type: "start", pin: { lat, lon } });
+  await streamAnalysis(lat, lon, businessType, (event, data) => (state = reducer(state, { type: "event", event, data })), signal);
+  return reducer(state, { type: "end" });
+}
+
 export function useAnalysis() {
   const [state, dispatch] = useReducer(reducer, initial);
   const controller = useRef<AbortController | null>(null);
@@ -92,34 +148,7 @@ export function useAnalysis() {
     dispatch({ type: "start", pin: { lat, lon } });
 
     try {
-      const demo = new URLSearchParams(window.location.search).get("demo") === "1";
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lat, lon, businessType, demo }),
-        signal: ac.signal,
-      });
-      if (!res.ok || !res.body) {
-        const body = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(body?.error ?? "The analysis could not start. Try again.");
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let cut: number;
-        while ((cut = buffer.indexOf("\n\n")) >= 0) {
-          const chunk = buffer.slice(0, cut);
-          buffer = buffer.slice(cut + 2);
-          const event = /^event: (.+)$/m.exec(chunk)?.[1];
-          const data = /^data: (.+)$/m.exec(chunk)?.[1];
-          if (event && data) dispatch({ type: "event", event, data: JSON.parse(data) });
-        }
-      }
+      await streamAnalysis(lat, lon, businessType, (event, data) => dispatch({ type: "event", event, data }), ac.signal);
       dispatch({ type: "end" });
     } catch (err) {
       if (ac.signal.aborted) return; // replaced by a newer run
@@ -130,5 +159,12 @@ export function useAnalysis() {
     }
   }, []);
 
-  return { state, analyze };
+  /** Shows a scan that has already finished. Nothing is fetched. */
+  const load = useCallback((finished: AnalysisState) => {
+    controller.current?.abort();
+    controller.current = null;
+    dispatch({ type: "load", state: finished });
+  }, []);
+
+  return { state, analyze, load };
 }

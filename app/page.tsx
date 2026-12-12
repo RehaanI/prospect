@@ -30,7 +30,7 @@ import {
 import { Dots } from "@/components/ui";
 import { chime, loadMuted, setMuted, unlock } from "@/lib/sound";
 import type { HeatPayload } from "@/lib/types";
-import { useAnalysis } from "@/lib/useAnalysis";
+import { scanInBackground, useAnalysis, type AnalysisState } from "@/lib/useAnalysis";
 
 const MapView = dynamic(() => import("@/components/MapView"), {
   ssr: false,
@@ -54,7 +54,7 @@ const LEGEND = [
 ];
 
 export default function Home() {
-  const { state, analyze } = useAnalysis();
+  const { state, analyze, load } = useAnalysis();
   const [address, setAddress] = useState("");
   const [businessType, setBusinessType] = useState("coffee shop");
   const [formError, setFormError] = useState<string | null>(null);
@@ -66,6 +66,9 @@ export default function Home() {
   const [heatShown, setHeatShown] = useState(false);
   const [heatLoading, setHeatLoading] = useState(false);
   const [heatError, setHeatError] = useState<string | null>(null);
+  // Full results for the best areas, worked out ahead of time so opening one is instant.
+  const [prescans, setPrescans] = useState<Record<string, AnalysisState | "loading" | "failed">>({});
+  const [instant, setInstant] = useState(false);
 
   useEffect(() => setMutedState(loadMuted()), []);
 
@@ -88,6 +91,7 @@ export default function Home() {
       setFormError(null);
       setSelectedId(null);
       setHeatShown(false); // the sonar takes over the map
+      setInstant(false);
       unlock(); // sound is only allowed once the user has tapped
       analyze(lat, lon, type);
     },
@@ -99,6 +103,40 @@ export default function Home() {
     setHeat((h) => (h && h.businessType.toLowerCase() !== type.toLowerCase() ? null : h));
     setHeatError(null);
   }, [type]);
+
+  // As soon as the best areas are known, scan each one fully in the background.
+  useEffect(() => {
+    if (!heat) {
+      setPrescans({});
+      return;
+    }
+    const ac = new AbortController();
+    setPrescans(Object.fromEntries(heat.top.map((t) => [`${t.lat},${t.lon}`, "loading" as const])));
+    heat.top.forEach(async (t, i) => {
+      const key = `${t.lat},${t.lon}`;
+      await new Promise((r) => setTimeout(r, i * 1500)); // a small stagger, to be gentle on the map servers
+      if (ac.signal.aborted) return;
+      try {
+        const done = await scanInBackground(t.lat, t.lon, heat.businessType, ac.signal);
+        if (!ac.signal.aborted) setPrescans((p) => ({ ...p, [key]: done.verdict ? done : "failed" }));
+      } catch {
+        if (!ac.signal.aborted) setPrescans((p) => ({ ...p, [key]: "failed" }));
+      }
+    });
+    return () => ac.abort();
+  }, [heat]);
+
+  /** Opens a best area: the finished result if there is one, otherwise a normal scan. */
+  function openSpot(lat: number, lon: number) {
+    const saved = prescans[`${lat},${lon}`];
+    if (saved === "loading") return; // nearly there: the card shows it is getting ready
+    if (!saved || saved === "failed") return run(lat, lon);
+    setFormError(null);
+    setSelectedId(null);
+    setHeatShown(false);
+    setInstant(true);
+    load(saved);
+  }
 
   async function showHeat() {
     if (!type) {
@@ -257,7 +295,17 @@ export default function Home() {
           </form>
 
           {heat && (
-            <BestSpots heat={heat} shown={heatShown} onToggle={() => setHeatShown((v) => !v)} onScan={run} busy={busy} />
+            <BestSpots
+              heat={heat}
+              shown={heatShown}
+              onToggle={() => setHeatShown((v) => !v)}
+              onScan={openSpot}
+              busy={busy}
+              ready={heat.top.map((t) => {
+                const p = prescans[`${t.lat},${t.lon}`];
+                return typeof p === "object" ? "ready" : (p ?? "loading");
+              })}
+            />
           )}
 
           {!started && !heat && (
@@ -338,6 +386,8 @@ export default function Home() {
           onReveal={setRevealed}
           running={running}
           heat={heatShown ? heat : null}
+          instant={instant}
+          onPickSpot={openSpot}
           searched={Boolean(state.competitors)}
         />
 

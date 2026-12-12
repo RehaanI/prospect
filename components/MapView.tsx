@@ -152,6 +152,10 @@ export interface MapViewProps {
   running: boolean;
   /** The city heat map to draw, or null when it is hidden. */
   heat: HeatPayload | null;
+  /** A numbered best area on the heat map was tapped. */
+  onPickSpot: (lat: number, lon: number) => void;
+  /** A finished scan is being shown: no sweep, every shop appears at once. */
+  instant: boolean;
   /** True once the list of nearby shops has arrived (it may be empty). */
   searched: boolean;
 }
@@ -167,6 +171,8 @@ export default function MapView({
   onReveal,
   running,
   heat,
+  onPickSpot,
+  instant,
   searched,
 }: MapViewProps) {
   const heatUrl = useMemo(() => (heat ? heatImage(heat) : ""), [heat]);
@@ -185,11 +191,17 @@ export default function MapView({
     setRevealed(new Set());
   }, [pin]);
 
+  useEffect(() => {
+    if (!instant) return;
+    revealedRef.current = new Set(competitors.map((c) => c.id));
+    setRevealed(new Set(revealedRef.current));
+  }, [instant, competitors, pin]);
+
   useEffect(() => onReveal(revealed), [revealed, onReveal]);
 
   const waiting = competitors.some((c) => !revealed.has(c.id));
   // The sonar turns while shops are still being looked for or revealed, then stops.
-  const scanning = Boolean(pin) && ((running && !searched) || waiting);
+  const scanning = Boolean(pin) && !instant && ((running && !searched) || waiting);
 
   useEffect(() => {
     if (!scanning || !pin) return;
@@ -278,11 +290,11 @@ export default function MapView({
               icon={SPOT_ICONS[i]}
               alt={`Best area ${i + 1}`}
               zIndexOffset={2000 - i}
-              eventHandlers={{ click: () => onPick(t.lat, t.lon) }}
+              eventHandlers={{ click: () => onPickSpot(t.lat, t.lon) }}
             >
               <Tooltip direction="top" offset={[0, -18]}>
                 {t.neighborhood || t.address}
-                <span className="text-muted"> score {t.score}. Tap to scan</span>
+                <span className="text-muted"> score {t.score}. Tap to open</span>
               </Tooltip>
             </Marker>
           ))}
